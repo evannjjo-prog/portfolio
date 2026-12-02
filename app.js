@@ -451,7 +451,7 @@
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Sections of this case study');
   document.body.appendChild(rail);
-  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','Reframing the problem':'Reframe','The deck':'The deck'};
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The starting point':'Starting point','Reframing the problem':'Reframe','The deck':'The deck'};
   let heads = [], links = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -480,7 +480,9 @@
   function update() {
     if (!heads.length) return;
     const vh = innerHeight;
-    rail.classList.toggle('show', heads[0].getBoundingClientRect().top < vh * 0.7);
+    const nx = document.querySelector('main:not([hidden]) .next');
+    const atEnd = nx && nx.getBoundingClientRect().top < vh * 0.75;
+    rail.classList.toggle('show', heads[0].getBoundingClientRect().top < vh * 0.7 && !atEnd);
     let cur = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) cur = i; });
     links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
