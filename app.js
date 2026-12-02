@@ -486,6 +486,11 @@
     let cur = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) cur = i; });
     links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+    const dark = [...document.querySelectorAll('main:not([hidden]) .statband, main:not([hidden]) .next')].map(b => b.getBoundingClientRect());
+    links.forEach(a => {
+      const r = a.getBoundingClientRect(), y = r.top + r.height / 2;
+      a.classList.toggle('on-dark', dark.some(d => y > d.top && y < d.bottom));
+    });
   }
 
   addEventListener('scroll', update, { passive: true });

@@ -770,5 +770,7 @@ main h2{scroll-margin-top:96px}
   .cover-row{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
   .cover-row img{flex:none;height:240px;width:auto;scroll-snap-align:start}
 }
-.rail{width:auto;min-width:150px;padding:12px 18px 12px 14px;border-radius:16px;background:color-mix(in srgb,#F7F6F1 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(20,22,27,.35),0 0 0 1px rgba(20,22,27,.06)}
 .rail a{color:#5F6470}
+.rail ol{border-left-color:rgba(128,128,128,.35)}
+.rail a.on-dark{color:rgba(246,242,231,.78)}
+.rail a.on-dark:hover,.rail a.on-dark[aria-current="true"]{color:#F0C66E}
