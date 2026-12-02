@@ -231,18 +231,7 @@
     }
   }
   if (!motion) return;
-  // card tilt + glare
   if (matchMedia('(hover: hover)').matches) {
-    for (const card of document.querySelectorAll('.card')) {
-      const g = document.createElement('span'); g.className = 'glare'; card.append(g);
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.transition = 'transform .12s ease-out, box-shadow .4s';
-        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg) translateY(-6px)`;
-        card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
-      });
-      card.addEventListener('pointerleave', () => { card.style.transition = ''; card.style.transform = ''; });
-    }
     // magnetic buttons
     for (const b of document.querySelectorAll('.btn')) {
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
@@ -514,4 +503,18 @@
   addEventListener('resize', update);
   addEventListener('hashchange', () => setTimeout(build, 50));
   build();
+}
+
+/* Skip link: move focus to the visible page's main content */
+{
+  const skip = document.querySelector('.skip');
+  if (skip) skip.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const main = document.querySelector('main[data-view]:not([hidden])');
+    if (!main) return;
+    const target = main.querySelector('h1') || main;
+    target.setAttribute('tabindex', '-1');
+    target.focus();
+    target.scrollIntoView({ block: 'start' });
+  });
 }

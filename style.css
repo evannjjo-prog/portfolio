@@ -707,3 +707,23 @@ main h2{scroll-margin-top:96px}
 .nm-l{font:600 150px/1 Manrope,system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
 .intro.gs .nm-dot,.intro.gs .nm-line{animation:none}
 .intro.gs .nm-dot{transform:none;animation:none}
+/* ===== Taste pass ===== */
+/* calm hover: 2px lift and a slight image zoom, no tilt */
+.card{transform-style:flat;will-change:auto;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.card:hover{transform:translateY(-2px)}
+.card .cover img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover img{transform:scale(1.03)}
+/* content is simply there: no fade-in on scroll */
+.reveal{opacity:1;transform:none;transition:none}
+.stagger>*{opacity:1;transform:none;transition:none}
+.wipe img,.wipe .cover-xl img{clip-path:none;transition:none}
+/* proof line in the hero */
+.proof{margin:14px 0 0;font-size:16px;font-weight:500;color:#E7D3A6}
+/* skip link */
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:10px;background:var(--gold);color:#14241D;font-weight:600;text-decoration:none;transition:top .15s}
+.skip:focus{top:16px;outline:2px solid #14241D;outline-offset:2px}
+/* 44px tap targets on touch screens */
+@media (hover:none),(max-width:700px){
+  .nav ul a,.nav .logo{min-height:44px;display:inline-flex;align-items:center}
+  .clients a,footer a,.contact a{min-height:44px;display:inline-flex;align-items:center}
+}
