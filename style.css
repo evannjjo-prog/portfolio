@@ -774,3 +774,16 @@ main h2{scroll-margin-top:96px}
 .rail ol{border-left-color:rgba(128,128,128,.35)}
 .rail a.on-dark{color:rgba(246,242,231,.78)}
 .rail a.on-dark:hover,.rail a.on-dark[aria-current="true"]{color:#F0C66E}
+
+/* ===== Light hero (option 3: ivory + green) ===== */
+header.glowbox:has(.floats){background:#F7F6F1;color:#16201C}
+header.glowbox:has(.floats) .glow{display:none}
+header.glowbox:has(.floats) h1{color:#16201C}
+header.glowbox:has(.floats) .eyebrow{color:#1F4D3F}
+header.glowbox:has(.floats) .lead{color:#5E6863}
+header.glowbox:has(.floats) .proof{color:#3F4943}
+header.glowbox:has(.floats) .hl{background-image:linear-gradient(100deg,#A87618 0%,#C8902E 50%,#A87618 100%)}
+header.glowbox:has(.floats) .hl::after{background:linear-gradient(90deg,#A87618,#C8902E)}
+header.glowbox:has(.floats) .btn:not(.ghost){background:#1F4D3F;border-color:#1F4D3F;color:#fff}
+header.glowbox:has(.floats) .btn.ghost{background:transparent;border-color:#1F4D3F;color:#1F4D3F}
+header.glowbox:has(.floats) .fl span{box-shadow:0 26px 50px -24px rgba(22,32,28,.45),0 0 0 5px #fff}
