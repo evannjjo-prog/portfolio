@@ -404,3 +404,51 @@
   addEventListener('hashchange', () => setTimeout(() => { collect(); check(); }, 80));
   addEventListener('introdone', check);
 })();
+
+/* Chapter rail for case studies */
+{
+  const studies = ['capstone', 'nur', 'pie', 'tasa'];
+  const rail = document.createElement('nav');
+  rail.className = 'rail';
+  rail.setAttribute('aria-label', 'Sections of this case study');
+  document.body.appendChild(rail);
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The deck':'The deck'};
+  let heads = [], links = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function build() {
+    const v = location.hash.slice(1);
+    rail.innerHTML = ''; heads = []; links = [];
+    if (!studies.includes(v)) { rail.classList.remove('show'); return; }
+    const main = document.querySelector(`main[data-view="${v}"]`);
+    heads = [...main.querySelectorAll('h2')].filter(h => !h.closest('.next'));
+    const ol = document.createElement('ol');
+    heads.forEach((h, i) => {
+      if (!h.id) h.id = `${v}-s${i}`;
+      const a = document.createElement('a');
+      a.href = '#' + v;
+      a.textContent = short[h.textContent.trim()] || h.textContent.trim().replace(/^The /, '');
+      a.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        h.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+      const li = document.createElement('li'); li.appendChild(a); ol.appendChild(li); links.push(a);
+    });
+    rail.appendChild(ol);
+    update();
+  }
+
+  function update() {
+    if (!heads.length) return;
+    const vh = innerHeight;
+    rail.classList.toggle('show', heads[0].getBoundingClientRect().top < vh * 0.7);
+    let cur = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  }
+
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  addEventListener('hashchange', () => setTimeout(build, 50));
+  build();
+}

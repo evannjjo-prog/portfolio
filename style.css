@@ -678,3 +678,27 @@ footer small{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(246,242
 .iter3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .iter3 img{width:100%;height:auto;border-radius:14px}
 @media (max-width:700px){.iter3{grid-template-columns:minmax(0,1fr);gap:32px}.iter3 figure img{max-width:340px;margin:0 auto;display:block}}
+/* ===== Case study presentation pass ===== */
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(36px,5vw,56px)}
+.glance>div{border-top:2px solid var(--green);padding-top:18px}
+.glance h3{font-size:15px;font-weight:600;color:var(--green);margin:0 0 8px;letter-spacing:0}
+.glance p{margin:0;font-size:17px;line-height:1.55;color:var(--ink,#1c1c1a)}
+.glance>div:last-child{border-top-color:var(--gold)}
+@media (max-width:800px){.glance{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* calmer motion inside case studies: content is simply there */
+body.capstone .reveal,body.nur .reveal,body.pie .reveal,body.tasa .reveal{opacity:1;transform:none;transition:none}
+
+/* chapter rail */
+.rail{position:fixed;left:clamp(16px,2vw,36px);top:50%;transform:translateY(-50%);z-index:40;display:none;width:150px;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.rail.show{opacity:1;pointer-events:auto}
+.rail ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.rail li{margin:0}
+.rail a{display:block;position:relative;padding:7px 0;font-size:14px;line-height:1.3;color:var(--mut);text-decoration:none;transition:color .2s}
+.rail a:hover{color:var(--green)}
+.rail a[aria-current="true"]{color:var(--green);font-weight:600}
+.rail a[aria-current="true"]::before{content:"";position:absolute;left:-16px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--gold)}
+.rail a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media (min-width:1400px){body.capstone .rail,body.nur .rail,body.pie .rail,body.tasa .rail{display:block}}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}}
+main h2{scroll-margin-top:96px}
