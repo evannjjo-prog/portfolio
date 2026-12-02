@@ -674,3 +674,4 @@ footer .fl-r a:hover{color:#D9A441;text-decoration:none}
 footer small{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(246,242,231,.12);font-size:12px;color:rgba(246,242,231,.5)}
 @media (max-width:640px){footer .wrap{grid-template-columns:1fr}}
 .headshot{box-shadow:0 0 0 6px #fff,0 24px 48px -24px rgba(20,36,29,.35) !important}
+.panel dd{margin:2px 0 0;color:var(--mut)}
