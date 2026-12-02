@@ -429,9 +429,9 @@
 
 (() => {
   const nav = document.querySelector('.nav'), pill = nav.querySelector('.wrap');
-  const darkSel = 'header.glowbox:has(.floats), .art, .statband, .next, footer, .lb.on';
+  const darkSel = '.art, .statband, .next, footer, .lb.on';
   let darkEls = [];
-  const collect = () => { try { darkEls = [...document.querySelectorAll(darkSel)]; } catch (e) { darkEls = [...document.querySelectorAll('.art, .statband, .next, footer')]; const h = document.querySelector('.floats'); if (h) darkEls.push(h.closest('header')); } };
+  const collect = () => { try { darkEls = [...document.querySelectorAll(darkSel)]; } catch (e) { darkEls = [...document.querySelectorAll('.art, .statband, .next, footer')];  } };
   const check = () => {
     const r = pill.getBoundingClientRect(), y = r.top + r.height / 2;
     const dark = darkEls.some(el => { if (!el.offsetParent && el.tagName !== 'FOOTER') return false; const b = el.getBoundingClientRect(); return b.height && b.top <= y && b.bottom >= y; });
@@ -451,7 +451,7 @@
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Sections of this case study');
   document.body.appendChild(rail);
-  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The starting point':'Starting point','Reframing the problem':'Reframe','The deck':'The deck'};
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The starting point':'Starting point','The research':'Research','Reframing the problem':'Reframe','The deck':'The deck'};
   let heads = [], links = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
