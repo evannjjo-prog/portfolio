@@ -58,13 +58,28 @@
     btns[1].disabled = g.scrollLeft >= max;
     document.querySelector('.gnav').hidden = max <= 0;
   };
-  btns.forEach(b => b.addEventListener('click', () => g.scrollBy({ left: b.dataset.dir * g.clientWidth * 0.8, behavior: 'smooth' })));
+  const smooth = window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glide = (to, dur, ease) => {
+    const max = g.scrollWidth - g.clientWidth;
+    to = Math.max(0, Math.min(max, to));
+    g.style.scrollSnapType = 'none';
+    gsap.to(g, { scrollLeft: to, duration: dur, ease, overwrite: true, onComplete: () => { g.style.scrollSnapType = ''; } });
+  };
+  btns.forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset.dir * g.clientWidth * 0.8;
+    if (smooth) glide(g.scrollLeft + d, 0.8, 'power3.inOut'); else g.scrollBy({ left: d, behavior: 'smooth' });
+  }));
   g.addEventListener('scroll', update, { passive: true });
   g.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const max = g.scrollWidth - g.clientWidth;
     if ((e.deltaY > 0 && g.scrollLeft < max - 1) || (e.deltaY < 0 && g.scrollLeft > 1)) {
       e.preventDefault();
+      if (smooth) {
+        g._target = (gsap.isTweening(g) && g._target != null ? g._target : g.scrollLeft) + e.deltaY * 1.4;
+        glide(g._target, 0.55, 'power2.out');
+        return;
+      }
       g.style.scrollSnapType = 'none';
       g.scrollLeft += e.deltaY;
       clearTimeout(g._snap);
@@ -74,17 +89,24 @@
   let drag = null;
   g.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, left: g.scrollLeft, moved: false };
+    if (smooth) gsap.killTweensOf(g);
+    drag = { x: e.clientX, left: g.scrollLeft, moved: false, lx: e.clientX, lt: performance.now(), v: 0 };
   });
   addEventListener('pointermove', (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x;
     if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; g.classList.add('dragging'); }
-    if (drag.moved) { e.preventDefault(); g.scrollLeft = drag.left - dx; }
+    if (drag.moved) {
+      e.preventDefault(); g.style.scrollSnapType = 'none'; g.scrollLeft = drag.left - dx;
+      const now = performance.now(), dt = now - drag.lt;
+      if (dt > 0) { drag.v = 0.8 * ((e.clientX - drag.lx) / dt) + 0.2 * drag.v; drag.lx = e.clientX; drag.lt = now; }
+    }
   });
   addEventListener('pointerup', () => {
     if (!drag) return;
     if (drag.moved) {
+      if (smooth && performance.now() - drag.lt < 80 && Math.abs(drag.v) > 0.1) glide(g.scrollLeft - drag.v * 420, 1.1, 'power3.out');
+      else g.style.scrollSnapType = '';
       g.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
       setTimeout(() => g.classList.remove('dragging'), 0);
     }
@@ -124,6 +146,19 @@
     lb.classList.add('on', 'multi');
     show(imgs.indexOf(img), false);
     lb.querySelector('button').focus();
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(() => {
+        const big = track.children[idx]?.querySelector('img');
+        if (!big) return;
+        const zoom = () => {
+          const a = img.getBoundingClientRect(), b = big.getBoundingClientRect();
+          if (!b.width) return;
+          gsap.fromTo(big, { x: (a.left + a.width / 2) - (b.left + b.width / 2), y: (a.top + a.height / 2) - (b.top + b.height / 2), scale: a.width / b.width }, { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' });
+          gsap.from(lb.querySelectorAll('.lbnav, .lbcount, figcaption'), { opacity: 0, duration: 0.4, delay: 0.25, clearProps: 'opacity' });
+        };
+        if (big.complete) zoom(); else big.addEventListener('load', zoom, { once: true });
+      });
+    }
   }, true);
   track.addEventListener('scroll', () => {
     const w = track.clientWidth;
@@ -246,7 +281,35 @@
       dot.setAttribute('cx', fb.x + fb.width + gap + r); dot.setAttribute('cy', 132 - r + 2);
       ln.setAttribute('x1', fb.x + 4); ln.setAttribute('x2', fb.x + fb.width + gap + r * 2);
     };
-    fit(); if (document.fonts) document.fonts.ready.then(fit);
+    fit();
+    let place = null;
+    if (window.gsap) {
+      const svg = d.querySelector('.nm svg'), t = d.querySelector('.nm-t');
+      const NS = 'http://www.w3.org/2000/svg';
+      const letters = [];
+      place = () => {
+        const chars = t.textContent;
+        let k = 0;
+        for (let i = 0; i < chars.length; i++) {
+          if (chars[i] === ' ') continue;
+          let el = letters[k];
+          if (!el) { el = document.createElementNS(NS, 'text'); el.setAttribute('class', 'nm-l'); el.textContent = chars[i]; svg.insertBefore(el, t); letters.push(el); }
+          const pt = t.getStartPositionOfChar(i);
+          el.setAttribute('x', pt.x); el.setAttribute('y', pt.y);
+          k++;
+        }
+      };
+      place();
+      d.classList.add('gs');
+      const dot = d.querySelector('.nm-dot'), ln = d.querySelector('.nm-line');
+      const lineLen = () => Math.abs(ln.x2.baseVal.value - ln.x1.baseVal.value) + 4;
+      gsap.timeline({ delay: 0.2 })
+        .fromTo(letters, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut', stagger: 0.085 })
+        .to(letters, { fillOpacity: 1, strokeOpacity: 0, duration: 0.55, ease: 'power1.out', stagger: 0.085 }, 0.75)
+        .fromTo(dot, { attr: { r: 0 } }, { attr: { r: 13 }, duration: 0.6, ease: 'back.out(3)' }, 1.55)
+        .fromTo(ln, { strokeDashoffset: () => lineLen(), strokeDasharray: () => lineLen() }, { strokeDashoffset: 0, duration: 0.85, ease: 'power3.inOut' }, 1.7);
+    }
+    if (document.fonts) document.fonts.ready.then(() => { fit(); if (place) place(); });
     const root = document.documentElement;
     root.style.setProperty('--d', '4.2s');
     root.style.overflow = 'hidden';

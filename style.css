@@ -702,3 +702,8 @@ body.capstone .reveal,body.nur .reveal,body.pie .reveal,body.tasa .reveal{opacit
 @media (min-width:1400px){body.capstone .rail,body.nur .rail,body.pie .rail,body.tasa .rail{display:block}}
 @media (prefers-reduced-motion:reduce){.rail{transition:none}}
 main h2{scroll-margin-top:96px}
+/* GSAP intro: letters are animated by script */
+.intro.gs .nm-t{visibility:hidden}
+.nm-l{font:600 150px/1 Manrope,system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
+.intro.gs .nm-dot,.intro.gs .nm-line{animation:none}
+.intro.gs .nm-dot{transform:none;animation:none}
