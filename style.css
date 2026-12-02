@@ -794,3 +794,7 @@ header.glowbox:has(.floats) .fl span{box-shadow:0 26px 50px -24px rgba(22,32,28,
 .iter6{row-gap:40px}
 .iter6 img{outline:1px solid var(--line);outline-offset:-1px}
 @media (min-width:701px) and (max-width:1000px){.iter6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.after-stack{display:grid;gap:20px}
+.after-top img{width:100%;height:auto;border-radius:14px;display:block}
+.after-row{margin:0}
+@media (max-width:700px){.after-row{overflow:visible;flex-direction:column}.after-row img{height:auto;width:100%}.after-row img[style*="0.714"]{max-width:280px;align-self:center}}
