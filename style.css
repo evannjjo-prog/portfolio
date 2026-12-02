@@ -727,3 +727,22 @@ main h2{scroll-margin-top:96px}
   .nav ul a,.nav .logo{min-height:44px;display:inline-flex;align-items:center}
   .clients a,footer a,.contact a{min-height:44px;display:inline-flex;align-items:center}
 }
+/* ===== Animation review pass (Emil Kowalski standards) ===== */
+/* non-clickable content does not move on hover */
+.panel:hover{transform:none;box-shadow:none}
+.stat:hover{transform:none;background:rgba(255,255,255,.12)}
+.panel,.stat{transition:none}
+/* clickable things: small lift, no tilt, under 300ms */
+.gallery figure:hover{transform:translateY(-2px)}
+.grid img:hover,.cover-row img:hover{transform:translateY(-2px)}
+.card .cover img{transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.card{transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+/* press feedback */
+.btn:active,.navcta:active{transform:scale(.97);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.card:active{transform:scale(.99);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+/* hover motion only with a real mouse: no sticky hover on touch */
+@media (hover:none),(pointer:coarse){
+  .card:hover,.gallery figure:hover,.grid img:hover,.cover-row img:hover,.navcta:hover,.clients a:hover,.btn:hover{transform:none}
+  .card:hover .cover img{transform:none}
+}
+.ripple{display:none}

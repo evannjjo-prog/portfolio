@@ -153,8 +153,8 @@
         const zoom = () => {
           const a = img.getBoundingClientRect(), b = big.getBoundingClientRect();
           if (!b.width) return;
-          gsap.fromTo(big, { x: (a.left + a.width / 2) - (b.left + b.width / 2), y: (a.top + a.height / 2) - (b.top + b.height / 2), scale: a.width / b.width }, { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' });
-          gsap.from(lb.querySelectorAll('.lbnav, .lbcount, figcaption'), { opacity: 0, duration: 0.4, delay: 0.25, clearProps: 'opacity' });
+          gsap.fromTo(big, { x: (a.left + a.width / 2) - (b.left + b.width / 2), y: (a.top + a.height / 2) - (b.top + b.height / 2), scale: a.width / b.width }, { x: 0, y: 0, scale: 1, duration: 0.45, ease: 'expo.out', clearProps: 'transform' });
+          gsap.from(lb.querySelectorAll('.lbnav, .lbcount, figcaption'), { opacity: 0, duration: 0.25, delay: 0.2, ease: 'power2.out', clearProps: 'opacity' });
         };
         if (big.complete) zoom(); else big.addEventListener('load', zoom, { once: true });
       });
@@ -232,11 +232,6 @@
   }
   if (!motion) return;
   if (matchMedia('(hover: hover)').matches) {
-    // magnetic buttons
-    for (const b of document.querySelectorAll('.btn')) {
-      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    }
     // glows follow the pointer
     addEventListener('pointermove', e => {
       const x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
@@ -295,7 +290,7 @@
       gsap.timeline({ delay: 0.2 })
         .fromTo(letters, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut', stagger: 0.085 })
         .to(letters, { fillOpacity: 1, strokeOpacity: 0, duration: 0.55, ease: 'power1.out', stagger: 0.085 }, 0.75)
-        .fromTo(dot, { attr: { r: 0 } }, { attr: { r: 13 }, duration: 0.6, ease: 'back.out(3)' }, 1.55)
+        .fromTo(dot, { attr: { r: 9 }, opacity: 0 }, { attr: { r: 13 }, opacity: 1, duration: 0.45, ease: 'back.out(2)' }, 1.55)
         .fromTo(ln, { strokeDashoffset: () => lineLen(), strokeDasharray: () => lineLen() }, { strokeDashoffset: 0, duration: 0.85, ease: 'power3.inOut' }, 1.7);
     }
     if (document.fonts) document.fonts.ready.then(() => { fit(); if (place) place(); });
@@ -393,14 +388,6 @@
 (() => {
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // click ripple
-  document.addEventListener('pointerdown', e => {
-    const el = e.target.closest('.btn, .navcta, .card'); if (!el || !motion) return;
-    const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
-    const rp = document.createElement('span'); rp.className = 'ripple';
-    rp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px;color:${el.matches('.card') ? '#D9A441' : '#fff'}`;
-    el.append(rp); setTimeout(() => rp.remove(), 700);
-  });
   if (!motion) return;
   // page wipe between views
   const views = ['capstone', 'nur', 'pie', 'tasa', 'resume'];
