@@ -675,3 +675,6 @@ footer small{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(246,242
 @media (max-width:640px){footer .wrap{grid-template-columns:1fr}}
 .headshot{box-shadow:0 0 0 6px #fff,0 24px 48px -24px rgba(20,36,29,.35) !important}
 .panel dd{margin:2px 0 0;color:var(--mut)}
+.iter3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.iter3 img{width:100%;height:auto;border-radius:14px}
+@media (max-width:700px){.iter3{grid-template-columns:minmax(0,1fr);gap:32px}.iter3 figure img{max-width:340px;margin:0 auto;display:block}}
