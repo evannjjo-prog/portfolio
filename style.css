@@ -764,3 +764,9 @@ main h2{scroll-margin-top:96px}
 .reframe>div:last-child p:not(.rf-l){color:var(--ink,#14161B)}
 .work-collapsed [data-more]{display:none}
 .more-wrap{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
+.cover-row{flex-wrap:nowrap;align-items:flex-start}
+.cover-row img{flex:var(--r,1) 1 0;width:0;min-width:0;height:auto;outline:1px solid var(--line);outline-offset:-1px}
+@media (max-width:700px){
+  .cover-row{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .cover-row img{flex:none;height:240px;width:auto;scroll-snap-align:start}
+}
