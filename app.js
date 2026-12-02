@@ -451,7 +451,7 @@
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Sections of this case study');
   document.body.appendChild(rail);
-  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The deck':'The deck'};
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','Reframing the problem':'Reframe','The deck':'The deck'};
   let heads = [], links = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
