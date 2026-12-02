@@ -460,7 +460,7 @@
     rail.innerHTML = ''; heads = []; links = [];
     if (!studies.includes(v)) { rail.classList.remove('show'); return; }
     const main = document.querySelector(`main[data-view="${v}"]`);
-    heads = [...main.querySelectorAll('h2')].filter(h => !h.closest('.next'));
+    heads = [...main.querySelectorAll('h2')].filter(h => !h.closest('.next') && !h.classList.contains('sr-only'));
     const ol = document.createElement('ol');
     heads.forEach((h, i) => {
       if (!h.id) h.id = `${v}-s${i}`;
