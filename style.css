@@ -798,3 +798,10 @@ header.glowbox:has(.floats) .fl span{box-shadow:0 26px 50px -24px rgba(22,32,28,
 .after-top img{width:100%;height:auto;border-radius:14px;display:block}
 .after-row{margin:0}
 @media (max-width:700px){.after-row{overflow:visible;flex-direction:column}.after-row img{height:auto;width:100%}.after-row img[style*="0.714"]{max-width:280px;align-self:center}}
+
+/* ===== Mobile nav: Resume visible, logo doubles as Home ===== */
+@media (max-width:640px){
+ .nav ul li:has(> a[href="#home"]){display:none}
+ .navcta{display:inline-flex;height:34px;padding:0 13px;font-size:13px}
+}
+@media (max-width:360px){.nav ul a{padding:8px 7px}.nav .wrap{padding-left:11px}}
