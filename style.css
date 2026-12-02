@@ -787,3 +787,7 @@ header.glowbox:has(.floats) .hl::after{background:linear-gradient(90deg,#A87618,
 header.glowbox:has(.floats) .btn:not(.ghost){background:#1F4D3F;border-color:#1F4D3F;color:#fff}
 header.glowbox:has(.floats) .btn.ghost{background:transparent;border-color:#1F4D3F;color:#1F4D3F}
 header.glowbox:has(.floats) .fl span{box-shadow:0 26px 50px -24px rgba(22,32,28,.45),0 0 0 5px #fff}
+.iter-row{display:flex;gap:24px;align-items:flex-start;margin-top:32px}
+.iter-row figure{flex:var(--r) 1 0;min-width:0}
+.iter-row img{width:100%;height:auto;border-radius:14px;outline:1px solid var(--line);outline-offset:-1px}
+@media (max-width:700px){.iter-row{flex-direction:column;gap:28px}.iter-row figure{flex:none;width:100%}.iter-row figure:last-child img{max-width:300px;display:block;margin:0 auto}}
