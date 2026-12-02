@@ -505,3 +505,13 @@
     target.scrollIntoView({ block: 'start' });
   });
 }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.more-btn');
+  if (!b) return;
+  const sec = b.closest('section');
+  const open = sec.classList.toggle('work-collapsed') === false;
+  b.setAttribute('aria-expanded', open);
+  b.textContent = open ? 'Show fewer' : `Show ${b.dataset.n} more pieces`;
+  if (!open) b.scrollIntoView({ block: 'center' });
+});

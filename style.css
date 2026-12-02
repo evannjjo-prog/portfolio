@@ -762,3 +762,5 @@ main h2{scroll-margin-top:96px}
 @media (max-width:700px){.reframe{grid-template-columns:minmax(0,1fr)}.rf-a{transform:rotate(90deg);justify-self:center}}
 .reframe{margin-bottom:24px}
 .reframe>div:last-child p:not(.rf-l){color:var(--ink,#14161B)}
+.work-collapsed [data-more]{display:none}
+.more-wrap{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
