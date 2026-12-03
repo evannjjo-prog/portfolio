@@ -467,7 +467,7 @@
       if (!h.id) h.id = `${v}-s${i}`;
       const a = document.createElement('a');
       a.href = '#' + v;
-      a.textContent = short[h.textContent.trim()] || h.textContent.trim().replace(/^The /, '');
+      a.textContent = short[h.textContent.trim()] || h.textContent.trim().replace(/^The /, '').replace(/^./, c => c.toUpperCase());
       a.addEventListener('click', (e) => {
         e.preventDefault(); e.stopPropagation();
         h.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });

@@ -931,3 +931,9 @@ html.luxe #about.band{background:var(--bg)}
 html.luxe header.glowbox{color:var(--ink)}
 html.luxe footer i{color:#B8892E}
 html.luxe footer small{color:var(--mut)}
+html.luxe body.capstone .statband{background:#E9F0F7 !important}
+html.luxe body.nur .statband{background:#F2EBE0 !important}
+html.luxe body.pie .statband{background:#F1E7DA !important}
+html.luxe body.tasa .statband{background:#F8E6D6 !important}
+html.luxe .statband .stat{background:rgba(255,255,255,.55)}
+html.luxe .statband p:not(.stat *){color:var(--mut) !important}
