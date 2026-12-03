@@ -942,3 +942,13 @@ html.luxe body.nur{--acc:#6B4F3A;--hx:#6B4F3A;--green:#6B4F3A}
 html.luxe body.pie{--acc:#5B3A26;--hx:#5B3A26;--green:#5B3A26}
 html.luxe body.tasa{--acc:#A4521F;--hx:#A4521F;--green:#A4521F}
 html.luxe .rail a:hover,html.luxe .rail a[aria-current="true"]{color:#1E3A5F}
+
+/* Light intro */
+html.luxe .intro{background:#F5F5F2}
+html.luxe .intro::after{background:radial-gradient(40% 36% at 50% 50%,rgba(245,245,242,.92),rgba(245,245,242,.5) 70%,transparent)}
+html.luxe .intro .ia{mix-blend-mode:multiply;filter:invert(1) grayscale(1) contrast(1.1)}
+html.luxe .intro small,html.luxe .intro em{color:#6B706C;text-shadow:none}
+html.luxe .intro .nm svg{filter:none}
+html.luxe :is(.nm-t,.nm-l){fill:#131715;stroke:#131715}
+html.luxe .nm-dot{fill:#B8892E}
+html.luxe .nm-line{stroke:#B8892E}
