@@ -958,3 +958,4 @@ html.luxe .nm-line{stroke:#B8892E}
 .hlw.on::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.hlw::after{transform:none;transition:none}}
 .hlw::after{bottom:-.005em}
+html.luxe .proof b{font-weight:600;color:var(--ink)}
