@@ -253,7 +253,7 @@
   try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
   if (motion && onHome && !seen) {
     const d = document.createElement('div'); d.className = 'intro'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = ['ink','horse','profile','cowboy'].map((n, k) => '<img class="ia ia' + (k + 1) + '" style="--n:' + k + '" src="img/intro-' + n + '.webp" alt="">').join('') + '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>UX &amp; visual designer · UC San Diego</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
+    d.innerHTML = ['ink','horse','batman','cowboy'].map((n, k) => '<img class="ia ia' + (k + 1) + '" style="--n:' + k + '" src="img/intro-' + n + '.webp" alt="">').join('') + '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>UX &amp; visual designer · UC San Diego</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
     document.body.append(d);
     const fit = () => {
       const t = d.querySelector('.nm-t'), dot = d.querySelector('.nm-dot'), ln = d.querySelector('.nm-line');
