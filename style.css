@@ -957,4 +957,4 @@ html.luxe .nm-line{stroke:#B8892E}
 .hlw::after{content:"";position:absolute;left:0;bottom:-.03em;height:.035em;width:var(--uw,100%);border-radius:99px;background:#B8892E;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
 .hlw.on::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.hlw::after{transform:none;transition:none}}
-.hlw::after{bottom:.04em}
+.hlw::after{bottom:-.005em}
