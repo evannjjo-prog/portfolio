@@ -937,3 +937,8 @@ html.luxe body.pie .statband{background:#F1E7DA !important}
 html.luxe body.tasa .statband{background:#F8E6D6 !important}
 html.luxe .statband .stat{background:rgba(255,255,255,.55)}
 html.luxe .statband p:not(.stat *){color:var(--mut) !important}
+html.luxe body.capstone{--acc:#00629B;--hx:#00629B;--green:#00629B}
+html.luxe body.nur{--acc:#6B4F3A;--hx:#6B4F3A;--green:#6B4F3A}
+html.luxe body.pie{--acc:#5B3A26;--hx:#5B3A26;--green:#5B3A26}
+html.luxe body.tasa{--acc:#A4521F;--hx:#A4521F;--green:#A4521F}
+html.luxe .rail a:hover,html.luxe .rail a[aria-current="true"]{color:#1E3A5F}
