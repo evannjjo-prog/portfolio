@@ -921,3 +921,8 @@ html.luxe .nav .progress{background:#1E3A5F}
 html.luxe a:focus-visible,html.luxe button:focus-visible{outline-color:#1E3A5F}
 html.luxe{--gold:#1E3A5F}
 html.luxe .cursor .dot{background:#1E3A5F}
+html.luxe{--gold:#B8892E}
+html.luxe header.glowbox:has(.floats) h1 .hl::after{background:#B8892E}
+html.luxe .rail a[aria-current="true"]::before{background:#B8892E}
+html.luxe .nav .navcta,html.luxe header.glowbox:has(.floats) .btn:not(.ghost),html.luxe .btn:not(.ghost){background:#1E3A5F;color:#fff}
+html.luxe .nav .navcta:hover,html.luxe .btn:not(.ghost):hover{box-shadow:0 10px 24px -12px rgba(30,58,95,.55)}
