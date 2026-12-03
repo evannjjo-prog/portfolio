@@ -818,3 +818,6 @@ body:is(.capstone,.nur,.pie,.tasa) header.glowbox{background:var(--bg)}
  .iter3>figure,.iter-row>figure{flex:0 0 78% !important;width:auto !important;scroll-snap-align:start}
  .iter3 figure img,.iter-row figure img,.iter-row figure:last-child img{max-width:none !important;width:100%;margin:0}
 }
+.iter4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.iter4 img{outline:1px solid var(--line);outline-offset:-1px}
+@media (min-width:701px) and (max-width:1000px){.iter4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
