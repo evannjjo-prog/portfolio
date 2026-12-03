@@ -821,3 +821,93 @@ body:is(.capstone,.nur,.pie,.tasa) header.glowbox{background:var(--bg)}
 .iter4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .iter4 img{outline:1px solid var(--line);outline-offset:-1px}
 @media (min-width:701px) and (max-width:1000px){.iter4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+
+/* ===== Luxe layer ===== */
+/* ===== Luxe preview: light, quiet, refined ===== */
+html.luxe{--bg:#F5F5F2;--ink:#131715;--mut:#6B706C;--line:rgba(19,23,21,.12);--surf:#EDEDE8;--acc:#1F4D3F}
+html.luxe body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* Nav: frosted white pill with hairline */
+html.luxe .nav .wrap{background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(19,23,21,.25)}
+html.luxe .nav .logo,html.luxe .nav ul a{color:var(--ink)}
+html.luxe .nav ul a{color:var(--mut)}
+html.luxe .nav ul a[aria-current],html.luxe .nav ul a.hot{color:var(--ink)}
+html.luxe .nav .pill{background:rgba(19,23,21,.05);border:1px solid transparent}
+html.luxe .nav .navcta{background:var(--ink);color:#fff}
+html.luxe .nav .navcta:hover{box-shadow:0 8px 20px -10px rgba(19,23,21,.5)}
+
+/* Hero: big, light-weight type, lots of air */
+html.luxe header.glowbox:has(.floats){background:var(--bg)}
+html.luxe header.glowbox:has(.floats) h1{color:var(--ink);font-weight:300;letter-spacing:-.045em;line-height:.98;font-size:clamp(52px,8vw,116px);max-width:13ch}
+html.luxe header.glowbox:has(.floats) h1 .hl{background:none;-webkit-text-fill-color:currentColor;color:inherit;font-weight:300}
+html.luxe header.glowbox:has(.floats) .eyebrow{color:var(--mut);font-weight:500;letter-spacing:0;text-transform:none;font-size:15px}
+html.luxe header.glowbox:has(.floats) .lead{color:var(--mut);font-size:clamp(17px,1.4vw,19px);line-height:1.6;max-width:44ch}
+html.luxe header.glowbox:has(.floats) .proof{color:var(--mut);opacity:.85}
+html.luxe header.glowbox:has(.floats) .btn,html.luxe .btn{background:var(--ink);color:#fff;border-radius:999px;font-weight:500;box-shadow:none}
+html.luxe header.glowbox:has(.floats) .btn.ghost,html.luxe .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+html.luxe .btn:hover{box-shadow:0 10px 24px -14px rgba(19,23,21,.45)}
+
+/* Floating images: soft, no white ring */
+html.luxe .fl span{border-radius:22px;box-shadow:0 40px 70px -40px rgba(19,23,21,.35)}
+
+/* Clients: quiet hairline strip */
+html.luxe .clients{background:var(--bg);border-block:1px solid var(--line)}
+html.luxe .clients a{font-weight:500;color:var(--mut)}
+html.luxe .clients a:hover{color:var(--ink)}
+html.luxe .clients a::after{background:var(--ink);height:1px}
+
+/* Section heads */
+html.luxe .band{background:var(--bg)}
+html.luxe #work.band.tint{background:var(--bg)}
+html.luxe .head{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+html.luxe .head h2,html.luxe .about h2{font-weight:300;letter-spacing:-.035em;font-size:clamp(40px,5vw,68px);color:var(--ink)}
+html.luxe .head p{color:var(--mut);max-width:42ch;margin:0}
+
+/* Project cards: image first, text sits quietly underneath */
+html.luxe .cards{gap:56px 32px}
+html.luxe .card{background:transparent;border-radius:0;overflow:visible;box-shadow:none !important;transform:none !important}
+html.luxe .card .glare{display:none}
+html.luxe .card .cover{border-radius:26px;overflow:hidden;background:var(--surf)}
+html.luxe .card .cover img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+html.luxe .card:hover .cover img{transform:scale(1.03)}
+html.luxe .card .chip{top:16px;left:16px;bottom:auto;background:rgba(255,255,255,.8);border:0;color:var(--ink);font-weight:500;font-size:12.5px}
+html.luxe .card .body{background:transparent;padding:22px 4px 0;gap:8px}
+html.luxe .card h3{font-weight:500;letter-spacing:-.02em;font-size:clamp(21px,1.8vw,25px);line-height:1.25}
+html.luxe .card .body p{font-size:15.5px;line-height:1.6}
+html.luxe .card .metric{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+html.luxe .card .metric strong{color:var(--ink);font-weight:400;font-size:24px}
+html.luxe .card .more{color:var(--ink);font-weight:500;font-size:15px}
+
+/* Art: light instead of a dark band */
+html.luxe .art{background:var(--surf);color:var(--ink)}
+html.luxe .art .head p{color:var(--mut)}
+html.luxe .art figcaption{color:var(--mut)}
+html.luxe .gnav button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+/* Footer: light with hairline */
+html.luxe footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
+html.luxe footer a{color:var(--ink)}
+
+html.luxe .nav .logo b,html.luxe .nav .logo i,html.luxe .nav .logo span{color:var(--acc)}
+html.luxe #work .head h2::after,html.luxe #about h2::after,html.luxe #art .head h2::after{display:none}
+html.luxe header.glowbox:has(.floats) .fl span{border-radius:22px;box-shadow:0 40px 70px -38px rgba(19,23,21,.38),0 0 0 1px rgba(19,23,21,.06)}
+html.luxe .card h3{max-width:none}
+/* Case studies */
+html.luxe .next{background:var(--surf) !important;color:var(--ink)}
+html.luxe .next a{color:var(--ink)}
+html.luxe .next h2{font-weight:300;letter-spacing:-.03em}
+html.luxe .next small{color:var(--mut)}
+html.luxe .next em{color:var(--ink)}
+html.luxe main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) h1{color:var(--ink);font-weight:300;letter-spacing:-.04em}
+html.luxe main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story h2::after{display:none}
+html.luxe .story h2{font-weight:400;letter-spacing:-.025em}
+html.luxe .panel{background:#fff;border:1px solid var(--line);box-shadow:none}
+html.luxe .statband{background:var(--surf) !important;color:var(--ink) !important}
+html.luxe .statband::before,html.luxe .statband::after{display:none}
+html.luxe .statband h2,html.luxe .statband .stat span{color:var(--mut) !important}
+html.luxe .statband .stat strong{color:var(--ink) !important;font-weight:300;letter-spacing:-.04em;background:none;-webkit-text-fill-color:currentColor}
+html.luxe .statband .stat{border-color:var(--line) !important}
+html.luxe .gallery figcaption{color:#fff}
+html.luxe footer .logo,html.luxe footer strong,html.luxe footer b{color:var(--ink) !important}
+html.luxe footer *{border-color:var(--line)}
+html.luxe .statband h2{color:var(--ink) !important;font-weight:300;letter-spacing:-.035em}

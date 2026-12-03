@@ -430,7 +430,7 @@
 
 (() => {
   const nav = document.querySelector('.nav'), pill = nav.querySelector('.wrap');
-  const darkSel = '.art, .statband, .next, footer, .lb.on';
+  const darkSel = '.lb.on';
   let darkEls = [];
   const collect = () => { try { darkEls = [...document.querySelectorAll(darkSel)]; } catch (e) { darkEls = [...document.querySelectorAll('.art, .statband, .next, footer')];  } };
   const check = () => {
@@ -487,7 +487,7 @@
     let cur = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) cur = i; });
     links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
-    const dark = [...document.querySelectorAll('main:not([hidden]) .statband, main:not([hidden]) .next')].map(b => b.getBoundingClientRect());
+    const dark = [];
     links.forEach(a => {
       const r = a.getBoundingClientRect(), y = r.top + r.height / 2;
       a.classList.toggle('on-dark', dark.some(d => y > d.top && y < d.bottom));
