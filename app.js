@@ -392,7 +392,7 @@
   if (!motion) return;
   // page wipe between views
   const views = ['capstone', 'nur', 'pie', 'tasa', 'resume'];
-  const colors = { capstone: '#00629B', nur: '#6B4F3A', pie: '#5B3A26', tasa: '#A4521F', resume: '#1E3A5F', home: '#1E3A5F' };
+  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', home: '#1E3A5F' };
   const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', home: 'Evan Jo' };
   const wipe = document.createElement('div'); wipe.className = 'pagewipe'; wipe.innerHTML = '<span></span>'; document.body.append(wipe);
   let busy = false;

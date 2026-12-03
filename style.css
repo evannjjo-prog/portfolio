@@ -926,3 +926,8 @@ html.luxe header.glowbox:has(.floats) h1 .hl::after{background:#B8892E}
 html.luxe .rail a[aria-current="true"]::before{background:#B8892E}
 html.luxe .nav .navcta,html.luxe header.glowbox:has(.floats) .btn:not(.ghost),html.luxe .btn:not(.ghost){background:#1E3A5F;color:#fff}
 html.luxe .nav .navcta:hover,html.luxe .btn:not(.ghost):hover{box-shadow:0 10px 24px -12px rgba(30,58,95,.55)}
+html.luxe body:is(.capstone,.nur,.pie,.tasa){--ink:#131715;--mut:#6B706C;--surf:#EDEDE8;--line:rgba(19,23,21,.12);--acc:#1E3A5F;--tint:#EDEDE8;--hx:#1E3A5F}
+html.luxe #about.band{background:var(--bg)}
+html.luxe header.glowbox{color:var(--ink)}
+html.luxe footer i{color:#B8892E}
+html.luxe footer small{color:var(--mut)}
