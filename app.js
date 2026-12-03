@@ -342,10 +342,18 @@
   const words = ['clear.', 'human.', 'simple.', 'obvious.'];
   let i = 0;
   hl.textContent = words[0];
+  const w = document.createElement('span'); w.className = 'hlw';
+  hl.parentNode.insertBefore(w, hl); w.appendChild(hl);
+  const fitLine = () => w.style.setProperty('--uw', hl.offsetWidth + 'px');
+  fitLine(); if (document.fonts) document.fonts.ready.then(fitLine);
+  addEventListener('resize', fitLine);
+  const draw = () => w.classList.add('on');
+  if (document.querySelector('.intro')) addEventListener('introdone', () => setTimeout(draw, 450), { once: true });
+  else setTimeout(draw, 700);
   const step = () => {
     hl.classList.add('swap');
     setTimeout(() => {
-      i++; hl.textContent = words[i]; hl.classList.remove('swap');
+      i++; hl.textContent = words[i]; hl.classList.remove('swap'); fitLine();
       if (i < words.length - 1) setTimeout(step, 850); else setTimeout(() => hl.classList.add('settled'), 250);
     }, 330);
   };
