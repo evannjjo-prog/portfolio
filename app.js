@@ -359,7 +359,7 @@
   const pill = document.createElement('span'); pill.className = 'pill'; ul.prepend(pill);
   const bar = document.querySelector('.progress'); if (bar) nav.querySelector('.wrap').append(bar);
   const place = a => {
-    if (!a) { pill.style.opacity = 0; return; }
+    if (!a || !a.offsetWidth) { pill.style.opacity = 0; pill.style.width = '0px'; return; }
     pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
   };
   const current = () => links.find(a => a.hasAttribute('aria-current'));
@@ -367,6 +367,7 @@
     a.addEventListener('pointerenter', () => { links.forEach(l => l.classList.toggle('hot', l === a)); place(a); });
   });
   ul.addEventListener('pointerleave', () => { links.forEach(l => l.classList.remove('hot')); place(current()); });
+  addEventListener('resize', () => place(current()));
   new MutationObserver(() => place(current())).observe(ul, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
   // scroll spy on the homepage
   const spy = () => {
