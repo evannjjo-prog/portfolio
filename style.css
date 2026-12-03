@@ -911,3 +911,5 @@ html.luxe .gallery figcaption{color:#fff}
 html.luxe footer .logo,html.luxe footer strong,html.luxe footer b{color:var(--ink) !important}
 html.luxe footer *{border-color:var(--line)}
 html.luxe .statband h2{color:var(--ink) !important;font-weight:300;letter-spacing:-.035em}
+html.luxe header.glowbox:has(.floats) h1 .hl::after{height:.035em;bottom:-.03em}
+html.luxe header.glowbox:has(.floats) h1{margin-bottom:.42em}
