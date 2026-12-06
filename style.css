@@ -1016,3 +1016,16 @@ html.luxe .proof b{font-weight:600;color:var(--ink)}
  .numbers li:nth-child(3){padding-left:0;border-left:0}
  .numbers li:nth-child(n+3){padding-top:22px}
 }
+/* Case studies: same plain treatment */
+main:not([data-view=home]) .glowbox .hero{text-align:left;padding-top:clamp(110px,12vw,150px);padding-bottom:clamp(32px,4vw,48px)}
+main:not([data-view=home]) .glowbox .hero h1{margin:16px 0 22px;max-width:20ch}
+main:not([data-view=home]) .glowbox .hero .lead{margin:0;max-width:46ch}
+.statband::before,.statband::after{display:none!important}
+.statband{background:var(--acc)}
+.stats{gap:0}
+.stat{background:none!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:8px 28px!important;text-align:left}
+.stat:first-child{border-left:0!important;padding-left:0!important}
+.statband h2{text-align:left}
+.statband .note,.statband p,.statband .wrap>p{text-align:left!important;margin-left:0!important}
+@media (max-width:900px){.stat{border-left:0!important;border-top:1px solid var(--line)!important;padding:20px 0!important}.stat:first-child{border-top:0!important}}
+main:not([data-view=home]) .glowbox .hero h1{font-size:clamp(40px,5vw,68px)}
