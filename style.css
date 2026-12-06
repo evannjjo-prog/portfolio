@@ -1086,3 +1086,13 @@ h1{letter-spacing:-.035em}
 .grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd))>*{width:min-content}
 .grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd)) img{height:230px;width:auto;max-width:none}
 }
+
+/* ui-ux-pro-max pass: contrast, touch targets, press feedback, text wrapping */
+html.luxe,html.luxe body:is(.capstone,.nur,.pie,.tasa){--mut:#5C615D}
+.stat span{opacity:1}
+button,[role=button],summary{cursor:pointer}
+a,button,summary{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+.navcta{position:relative}
+@media (max-width:860px){.navcta::after{content:"";position:absolute;inset:-5px -4px}}
