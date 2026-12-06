@@ -3,7 +3,7 @@
 (() => {
   if (!window.gsap) return;
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  const ease = 'power3.out';
+  const ease = 'expo.out';
 
   // Wrap the "obvious question" text so it can be struck through
   for (const p of document.querySelectorAll('.reframe > div:first-child p:not(.rf-l)')) {
@@ -14,7 +14,7 @@
     // Hero entrance, once
     gsap.timeline({ defaults: { ease } })
       .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas',
-        { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity,visibility' })
+        { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06, clearProps: 'transform,opacity,visibility' })
       .from('.h2-shot img', { scale: 1.06, autoAlpha: 0, duration: 1.1, clearProps: 'all' }, 0.15);
 
     // The moment: in each "Reframing the problem" block, strike the obvious question,

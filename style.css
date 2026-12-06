@@ -1041,3 +1041,26 @@ main:not([data-view=home]) .glowbox .hero h1{font-size:clamp(40px,5vw,68px)}
 .btn:active{transform:translateY(1px) scale(.98)}
 /* Reframe moment: the obvious question gets struck, the real one lights up */
 .reframe>div:first-child p:not(.rf-l) span.strike{background:linear-gradient(currentColor,currentColor) 0 55%/0% 1.5px no-repeat}
+/* Impeccable + Emil pass */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+/* Decisions as ruled rows instead of a grid of same-size cards */
+.decisions,.decisions:has(>li:nth-child(4)){display:block;max-width:1080px}
+.decisions li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;background:none;border-radius:0;padding:28px 0;border-top:1px solid var(--line)}
+.decisions li:last-child{border-bottom:1px solid var(--line)}
+.decisions li:hover{transform:none!important}
+.decisions h3{margin:0;font-size:22px}
+.decisions dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:820px){.decisions li,.decisions dl{grid-template-columns:minmax(0,1fr)}}
+/* Motion: exact properties, strong ease-out, UI under 300ms, press feedback */
+.card,.panel,.stat,.clients a,.gallery figure{transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.card .cover img,.h2-shot img,.grid img,.cover-row img{transition:transform 260ms var(--ease-out),box-shadow 260ms var(--ease-out)}
+.btn{transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out),filter 200ms var(--ease-out)}
+.btn:hover{transform:none}
+.btn:active,.navcta:active{transform:scale(.97)}
+/* Browser surfaces themed from the palette */
+::selection{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;accent-color:var(--acc);caret-color:var(--acc)}
+a{text-underline-offset:.2em;text-decoration-thickness:1px}
+.numbers strong,.stat strong,.meta dd{font-variant-numeric:tabular-nums}
+h1{letter-spacing:-.035em}
