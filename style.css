@@ -1029,3 +1029,15 @@ main:not([data-view=home]) .glowbox .hero .lead{margin:0;max-width:46ch}
 .statband .note,.statband p,.statband .wrap>p{text-align:left!important;margin-left:0!important}
 @media (max-width:900px){.stat{border-left:0!important;border-top:1px solid var(--line)!important;padding:20px 0!important}.stat:first-child{border-top:0!important}}
 main:not([data-view=home]) .glowbox .hero h1{font-size:clamp(40px,5vw,68px)}
+/* Taste pass: quiet hover layer, nothing tilts, small lifts */
+.card:hover,.panel:hover,.decisions li:hover,.stat:hover,.clients a:hover{transform:translateY(-2px)!important}
+.card:hover .cover img,.h2-shot:hover img{transform:scale(1.025)!important}
+.h2-shot{display:block;overflow:hidden;border-radius:20px}
+.grid img:hover,.cover-row img:hover{transform:scale(1.02)!important}
+.gallery figure:hover{transform:translateY(-2px)!important;rotate:none!important}
+.decisions li{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn{transition:transform .15s ease,box-shadow .3s,filter .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+/* Reframe moment: the obvious question gets struck, the real one lights up */
+.reframe>div:first-child p:not(.rf-l) span.strike{background:linear-gradient(currentColor,currentColor) 0 55%/0% 1.5px no-repeat}

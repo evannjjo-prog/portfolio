@@ -1,44 +1,36 @@
-/* GSAP motion: quiet fade-ups and count-ups. Skipped entirely for reduced motion. */
+/* GSAP motion, kept to two things: the home hero enters once on load, and one moment per
+   case study (the reframe). Nothing else moves because the page scrolled. Off for reduced motion. */
 (() => {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
+  if (!window.gsap) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   const ease = 'power3.out';
 
+  // Wrap the "obvious question" text so it can be struck through
+  for (const p of document.querySelectorAll('.reframe > div:first-child p:not(.rf-l)')) {
+    p.innerHTML = `<span class="strike">${p.innerHTML}</span>`;
+  }
+
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    // Home hero, on load
-    const heroText = document.querySelectorAll('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas');
-    const tl = gsap.timeline({ defaults: { ease } });
-    tl.from(heroText, { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity,visibility' })
-      .from('.h2-shot', { y: 28, autoAlpha: 0, scale: 0.985, duration: 1, clearProps: 'all' }, 0.2);
+    // Hero entrance, once
+    gsap.timeline({ defaults: { ease } })
+      .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas',
+        { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity,visibility' })
+      .from('.h2-shot img', { scale: 1.06, autoAlpha: 0, duration: 1.1, clearProps: 'all' }, 0.15);
 
-    // Count up a number while keeping its prefix and suffix (494K, +277%, 6K+)
-    const countUp = el => {
-      const raw = el.textContent.trim();
-      const m = raw.match(/^([^\d]*)([\d,.]+)(.*)$/);
-      if (!m) return;
-      const [, pre, num, post] = m;
-      const end = parseFloat(num.replace(/,/g, ''));
-      const dec = (num.split('.')[1] || '').length;
-      const obj = { v: 0 };
-      el.style.minWidth = el.offsetWidth + 'px';
-      gsap.to(obj, { v: end, duration: 1.4, ease: 'power2.out',
-        onUpdate: () => { el.textContent = pre + obj.v.toFixed(dec) + post; },
-        onComplete: () => { el.textContent = raw; } });
-    };
-    ScrollTrigger.create({ trigger: '.numbers', start: 'top 92%', once: true,
-      onEnter: () => document.querySelectorAll('.numbers strong').forEach(countUp) });
-
-    // Everything else fades up as it scrolls in, in small staggered groups
-    const items = gsap.utils.toArray(
-      '.numbers > li, .head, .cards > *, .quote, .about > div, .story .narrow, .glance > div, .decisions > li, .stats > *, .charts > *, .reframe > div, .iter-row > *, .next a'
-    ).filter(el => !el.closest('.home-hero .hero2'));
-    gsap.set(items, { autoAlpha: 0, y: 22 });
-    ScrollTrigger.batch(items, {
-      start: 'top 92%', once: true,
-      onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, ease, stagger: 0.07, overwrite: true, clearProps: 'transform' })
-    });
-
-    // Views are swapped by hash, so recalculate positions after each switch
+    // The moment: in each "Reframing the problem" block, strike the obvious question,
+    // nudge the arrow, then bring up the real question
+    if (!window.ScrollTrigger) return;
+    for (const box of document.querySelectorAll('.reframe')) {
+      const strike = box.querySelector('.strike');
+      const arrow = box.querySelector('.rf-a');
+      const real = box.querySelector('div:last-child');
+      gsap.set(real, { autoAlpha: 0.35 });
+      const tl = gsap.timeline({ paused: true, defaults: { ease } })
+        .to(strike, { backgroundSize: '100% 1.5px', duration: 0.6 })
+        .fromTo(arrow, { x: -6 }, { x: 0, duration: 0.4 }, '-=0.2')
+        .to(real, { autoAlpha: 1, duration: 0.6, clearProps: 'opacity,visibility' }, '-=0.2');
+      ScrollTrigger.create({ trigger: box, start: 'top 75%', once: true, onEnter: () => tl.play() });
+    }
     const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
     addEventListener('hashchange', refresh);
     addEventListener('load', refresh);
