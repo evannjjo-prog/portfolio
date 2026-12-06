@@ -985,3 +985,34 @@ html.luxe .proof b{font-weight:600;color:var(--ink)}
 .decisions dt{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
 .decisions dd{margin:0;font-size:16px;line-height:1.5}
 .glance .xyz p{font-weight:500}
+/* ===== Real-site pass (Dec 2026): plainer hero, no glow blobs or gradient text ===== */
+.glow{display:none!important}
+.hl{background:none!important;-webkit-text-fill-color:currentColor;color:var(--acc);animation:none!important}
+.hl::after{background:var(--acc)!important;height:.07em;animation:none!important;transform:scaleX(1)!important}
+.split .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.home-hero{padding:clamp(110px,13vw,150px) 0 clamp(40px,5vw,64px)}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero2 h1{margin:16px 0 22px;max-width:13ch;text-align:left;font-size:clamp(44px,6vw,84px)}
+.hero2 .eyebrow{text-align:left}
+.hero2 .lead{font-size:clamp(18px,1.7vw,21px);color:var(--mut);max-width:34ch;margin:0;line-height:1.5;text-align:left}
+.hero2 .ctas{justify-content:flex-start;margin-top:30px}
+.h2-shot{display:block;color:var(--mut);text-decoration:none}
+.h2-shot img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 48px -28px rgba(20,22,27,.35);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.h2-shot:hover img{transform:translateY(-4px)}
+.h2-shot span{display:block;margin-top:12px;font-size:14px;font-weight:500}
+.h2-shot:hover span{color:var(--ink)}
+.numbers{list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.numbers li{padding:22px 20px 0 0}
+.numbers li+li{padding-left:20px;border-left:1px solid var(--line)}
+.numbers strong{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.numbers span{display:block;margin-top:8px;font-size:15px;color:var(--mut);line-height:1.4;max-width:24ch}
+.quote{margin:0 auto;max-width:860px;text-align:left}
+.quote blockquote{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.quote figcaption{margin-top:22px;display:flex;flex-direction:column;gap:2px;font-size:16px}
+.quote figcaption span{color:var(--mut)}
+@media (max-width:900px){
+ .hero2{grid-template-columns:minmax(0,1fr)}
+ .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .numbers li:nth-child(3){padding-left:0;border-left:0}
+ .numbers li:nth-child(n+3){padding-top:22px}
+}
