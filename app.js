@@ -253,7 +253,7 @@
   try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
   if (motion && onHome && !seen) {
     const d = document.createElement('div'); d.className = 'intro'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = ['ink','horse','batman','cowboy'].map((n, k) => '<img class="ia ia' + (k + 1) + '" style="--n:' + k + '" src="img/intro-' + n + '.webp" alt="">').join('') + '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>UX &amp; visual designer · UC San Diego</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
+    d.innerHTML = '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>UX &amp; product designer · UC San Diego</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
     document.body.append(d);
     const fit = () => {
       const t = d.querySelector('.nm-t'), dot = d.querySelector('.nm-dot'), ln = d.querySelector('.nm-line');
@@ -287,7 +287,7 @@
       d.classList.add('gs');
       const dot = d.querySelector('.nm-dot'), ln = d.querySelector('.nm-line');
       const lineLen = () => Math.abs(ln.x2.baseVal.value - ln.x1.baseVal.value) + 4;
-      gsap.timeline({ delay: 0.2 })
+      gsap.timeline({ delay: 0.15 }).timeScale(1.5)
         .fromTo(letters, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut', stagger: 0.085 })
         .to(letters, { fillOpacity: 1, strokeOpacity: 0, duration: 0.55, ease: 'power1.out', stagger: 0.085 }, 0.75)
         .fromTo(dot, { attr: { r: 9 }, opacity: 0 }, { attr: { r: 13 }, opacity: 1, duration: 0.45, ease: 'back.out(2)' }, 1.55)
@@ -295,7 +295,7 @@
     }
     if (document.fonts) document.fonts.ready.then(() => { fit(); if (place) place(); });
     const root = document.documentElement;
-    root.style.setProperty('--d', '4.2s');
+    root.style.setProperty('--d', '2.8s');
     root.style.overflow = 'hidden';
     const evs = ['keydown', 'wheel', 'touchmove', 'scroll'];
     let left = false;
@@ -311,7 +311,7 @@
       setTimeout(() => { d.remove(); root.style.setProperty('--d', '0s'); }, 2600);
     };
     const skipEv = () => leave(true);
-    const auto = setTimeout(() => leave(false), 3900);
+    const auto = setTimeout(() => leave(false), 2400);
     d.addEventListener('click', skipEv, { once: true });
     for (const ev of evs) addEventListener(ev, skipEv, { once: true, passive: true });
     d.addEventListener('wheel', e => e.preventDefault(), { passive: false });
