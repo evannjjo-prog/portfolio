@@ -1065,3 +1065,24 @@ a{text-underline-offset:.2em;text-decoration-thickness:1px}
 .numbers strong,.stat strong,.meta dd{font-variant-numeric:tabular-nums}
 h1{letter-spacing:-.035em}
 .cover-row.work-row{justify-content:flex-start;margin-top:4px}
+
+/* Even rows pass: rows with mixed image shapes share one height */
+.grid.pair{display:flex;gap:20px;align-items:flex-start}
+.grid.pair>div{flex:var(--r,1) 1 var(--b,0px);min-width:0}
+.grid.pair .grid{gap:20px}
+.grid.keep img{aspect-ratio:1;object-fit:cover}
+@media (max-width:860px){
+.grid.ratio[style]{grid-template-columns:2fr 1fr!important}
+.grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;scrollbar-width:thin}
+.grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd))>*{flex:none;width:44%;scroll-snap-align:start}
+}
+@media (max-width:620px){
+.grid.pair{flex-direction:column}
+.grid.pair>div{flex:none;width:100%}
+.grid.pair>.p-old{width:62%}
+.grid.stackm{--n:1!important}
+}
+@media (max-width:860px){
+.grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd))>*{width:min-content}
+.grid:not(.keep):not(.pair):not(.ratio):not(.stackm):has(> :nth-child(3)):has(> :last-child:nth-child(odd)) img{height:230px;width:auto;max-width:none}
+}
