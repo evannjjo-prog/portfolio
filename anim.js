@@ -11,8 +11,8 @@
   }
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    // Hero entrance, once (skipped in the brutalist experiment, which is instant by design)
-    if (!document.documentElement.classList.contains('brutal')) gsap.timeline({ defaults: { ease } })
+    // Hero entrance, once
+    gsap.timeline({ defaults: { ease } })
       .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas',
         { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06, clearProps: 'transform,opacity,visibility' })
       .from('.h2-shot img', { scale: 1.06, autoAlpha: 0, duration: 1.1, clearProps: 'all' }, 0.15);
