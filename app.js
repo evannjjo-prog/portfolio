@@ -19,7 +19,7 @@
       if ((view !== 'home' && view !== 'resume' && t === 'work') || (view === 'resume' && t === 'about') || (view === 'home' && (t === h || (t === 'home' && !homeSections.includes(h))))) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Portfolio', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo' };
     document.title = titles[view];
     if (view === 'home' && homeSections.includes(h)) {
       requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
