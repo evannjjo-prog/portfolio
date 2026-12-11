@@ -1210,7 +1210,7 @@ html[data-hero=hello] .h2-hello .hl::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.scrib path{animation:none;stroke-dashoffset:0}}
 
 /* signature under About */
-.about .sign{font:600 clamp(38px,4vw,52px)/1 var(--hand);color:var(--acc);margin:6px 0 0;rotate:-4deg;transform-origin:left;letter-spacing:-.05em}
+.about .sign{display:block;width:clamp(130px,13vw,170px);height:auto;margin:10px 0 0 -6px}
 
 /* art like pinned sketchbook pages: a little crooked, straightens on hover */
 html.luxe .gallery figure{transition:rotate .25s ease-out,translate .25s ease-out}
