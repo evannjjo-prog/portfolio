@@ -1179,3 +1179,21 @@ html[data-hero=hello] .home-hero .wrap{position:relative;z-index:1}
 @keyframes hlpulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.peek-tip{transition:none}.hl.pulse::after{animation:none}}
 :root,html.luxe{--rule:rgba(19,23,21,.24)}
+
+/* ===== section dividers: soft sheets + a hand-drawn stroke instead of rules ===== */
+html.luxe .head{border-top:0;padding-top:0}
+html.luxe #work.band.tint,html.luxe #about.band{background:#fff;border-radius:clamp(28px,4vw,48px);margin:0 clamp(8px,1.6vw,20px);box-shadow:0 1px 0 rgba(19,23,21,.04),0 30px 60px -48px rgba(19,23,21,.25)}
+html.luxe #about.band{background:#EFEEE8}
+html.luxe .band+.band{margin-top:clamp(8px,1.6vw,20px)}
+html.luxe .head h2,html.luxe .about>div>h2{position:relative;padding-bottom:22px}
+html.luxe #work .head h2::after,html.luxe #art .head h2::after,html.luxe #about .about>div>h2::after{content:"";display:block;margin:0;border-radius:0;position:absolute;left:2px;bottom:0;width:clamp(96px,10vw,140px);height:14px;background:var(--acc);opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M2 9.5C20 5 34 4 52 6.2S88 10.5 104 7.4 128 3.6 138 5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M8 11.6C30 8.6 60 9.6 84 10.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M2 9.5C20 5 34 4 52 6.2S88 10.5 104 7.4 128 3.6 138 5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M8 11.6C30 8.6 60 9.6 84 10.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html.luxe .numbers{border-top:0}
+html.luxe .numbers li+li{border-left:1px solid var(--line)}
+html.luxe footer{border-top:0}
+html.luxe #work .head h2::after,html.luxe #about .about>div>h2::after,html.luxe #art .head h2::after{display:block}
+html.luxe #about .about>div:last-child>h2::after{display:none}
+html.luxe .clients{border-block:0;background:transparent}
+html.luxe .art{background:#fff;border-radius:clamp(28px,4vw,48px);margin:clamp(8px,1.6vw,20px) clamp(8px,1.6vw,20px) 0}
+html.luxe #about.band{margin-bottom:0}
