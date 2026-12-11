@@ -13,7 +13,7 @@
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // Hero entrance, once
     gsap.timeline({ defaults: { ease } })
-      .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas',
+      .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas, .trail-hint',
         { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06, clearProps: 'transform,opacity,visibility' })
       .from('.hx-reframe, .hx-sketch .sk', { scale: 1.02, autoAlpha: 0, duration: 1.1, clearProps: 'transform,opacity,visibility' }, 0.15);
 

@@ -31,9 +31,9 @@
     }
   }
 
-  if (mode === 'trail') {
+  if (mode === 'trail' || mode === 'hello') {
     const hero = document.querySelector('.home-hero'), layer = hero && hero.querySelector('.hx-trail'); if (!layer) return;
-    const lead = hero.querySelector('.ctas');
+    const lead = hero.querySelector(mode === 'hello' ? '.h2-hello .ctas' : '.h2-text .ctas');
     if (lead) lead.insertAdjacentHTML('afterend', `<p class="trail-hint">${matchMedia('(hover: none)').matches ? 'Tap around' : 'Move your cursor around'} to see some of the work.</p>`);
     const srcs = ['cap-12','tasa-post1','nur-faq1','pie-f5','tasa-logo-final','cap-22','nur-ca1','pie-l4','art-ink','tasa-post3','nur-product-front','pie-i1','cap-14','tasa-card-front','art-stilllife']
       .map((n) => { const im = new Image(); im.src = `img/${n}.webp`; return im.src; });
