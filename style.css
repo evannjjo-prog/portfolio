@@ -1197,3 +1197,4 @@ html.luxe #about .about>div:last-child>h2::after{display:none}
 html.luxe .clients{border-block:0;background:transparent}
 html.luxe .art{background:#fff;border-radius:clamp(28px,4vw,48px);margin:clamp(8px,1.6vw,20px) clamp(8px,1.6vw,20px) 0}
 html.luxe #about.band{margin-bottom:0}
+html.luxe #art+#about.band{margin-top:clamp(8px,1.6vw,20px)}
