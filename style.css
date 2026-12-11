@@ -1198,3 +1198,32 @@ html.luxe .clients{border-block:0;background:transparent}
 html.luxe .art{background:#fff;border-radius:clamp(28px,4vw,48px);margin:clamp(8px,1.6vw,20px) clamp(8px,1.6vw,20px) 0}
 html.luxe #about.band{margin-bottom:0}
 html.luxe #art+#about.band{margin-top:clamp(8px,1.6vw,20px)}
+
+/* ===== personality: hand-drawn touches from the sketchbook ===== */
+:root{--hand:"Caveat","Bradley Hand","Segoe Print",cursive;--gold:#B8892E}
+html[data-hero=hello] .h2-hello .hl::after{display:none!important}
+.peek-btn{position:relative}
+.scrib{position:absolute;left:-14%;top:-12%;width:128%;height:128%;overflow:visible;pointer-events:none}
+.scrib path{fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;animation:scrib .9s cubic-bezier(.6,.1,.3,1) 1.1s forwards}
+@keyframes scrib{to{stroke-dashoffset:0}}
+.hand-note{position:absolute;left:96%;top:-70%;display:flex;align-items:flex-end;gap:2px;font:600 clamp(24px,2.3vw,32px)/1 var(--hand);letter-spacing:0;color:var(--gold);white-space:nowrap;rotate:-6deg;opacity:0;animation:hnIn .4s ease-out 2s forwards;pointer-events:none}
+.hand-note svg{width:42px;height:28px;margin-bottom:-14px;order:-1}
+.hand-note path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hn-t{display:none}
+@media (hover:none){.hn-h{display:none}.hn-t{display:inline}}
+@keyframes hnIn{to{opacity:1}}
+.peek:hover .hand-note,.peek:focus-within .hand-note{animation:none;opacity:0;transition:opacity .15s}
+@media (max-width:640px){.hand-note{display:none}}
+.h2-hello .peek{margin:0 .2em}
+@media (prefers-reduced-motion:reduce){.scrib path{animation:none;stroke-dashoffset:0}.hand-note{animation:none;opacity:1}}
+
+/* signature under About */
+.about .sign{font:600 clamp(38px,4vw,52px)/1 var(--hand);color:var(--acc);margin:6px 0 0;rotate:-4deg;transform-origin:left;letter-spacing:0}
+
+/* art like pinned sketchbook pages: a little crooked, straightens on hover */
+html.luxe .gallery figure{transition:rotate .25s ease-out,translate .25s ease-out}
+html.luxe .gallery figure:nth-child(odd){rotate:-1.6deg}
+html.luxe .gallery figure:nth-child(even){rotate:1.3deg;translate:0 10px}
+html.luxe .gallery figure:hover{rotate:0deg;translate:0 -2px}
+html.luxe .gallery{padding-block:14px 22px}
+@media (prefers-reduced-motion:reduce){html.luxe .gallery figure{transition:none}}

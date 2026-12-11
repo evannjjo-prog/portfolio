@@ -19,11 +19,6 @@
     show(0); auto();
   }
 
-  if (mode === 'hello') {
-    // One quiet hint: the "real" underline pulses twice after load so people know it can be hovered or tapped
-    const hl = document.querySelector('.peek .hl');
-    if (hl && !reduce) setTimeout(() => hl.classList.add('pulse'), 2200);
-  }
 
   if (mode === 'sketch') {
     const sk = document.querySelector('.sk'); if (!sk) return;
