@@ -1152,7 +1152,6 @@ html[data-hero=trail] .trail-hint{display:block;margin-top:18px;font-size:14px;f
 .h2-hello{display:none}
 html[data-hero=hello] .h2-hello{display:block;text-align:center;max-width:980px;margin:0 auto}
 html[data-hero=hello] .h2-text{display:none}
-html[data-hero=hello] .hx-trail{display:block}
 html[data-hero=hello] .hero2{grid-template-columns:minmax(0,1fr)}
 html[data-hero=hello] .home-hero{position:relative;overflow:hidden}
 html[data-hero=hello] .home-hero .wrap{position:relative;z-index:1}
@@ -1164,5 +1163,18 @@ html[data-hero=hello] .home-hero .wrap{position:relative;z-index:1}
 .hi-sub{display:block;margin-top:.45em;font-size:.42em;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-weight:500}
 .h2-hello .lead{margin:0 auto;max-width:44ch;text-align:center}
 .h2-hello .ctas{justify-content:center;margin-top:30px}
-html[data-hero=hello] .trail-hint{display:block;margin-top:18px;font-size:14px;font-weight:600;color:var(--mut);text-align:center}
 @media (prefers-reduced-motion:reduce){.hi-wave{animation:none}}
+
+/* hello: quiet interactions (hover or tap only) */
+.h2-hello h1:hover .hi-wave{animation:wave 1.2s ease-in-out 1}
+.peek{position:relative;display:inline-block}
+.peek-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;letter-spacing:inherit}
+.peek-btn:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+.peek-tip{position:absolute;left:50%;top:calc(100% + 12px);width:min(300px,80vw);translate:-50% -6px;opacity:0;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(20,22,27,.35);text-align:left;font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;transition:opacity 180ms ease-out,translate 180ms cubic-bezier(.2,.7,.2,1);z-index:5}
+.peek-tip small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.peek-tip s{display:block;color:var(--mut);margin-bottom:6px}
+.peek-tip b{display:block;font-weight:600;color:var(--ink)}
+.peek:hover .peek-tip,.peek:focus-within .peek-tip{opacity:1;translate:-50% 0;pointer-events:auto}
+.hl.pulse::after{animation:hlpulse 1.4s ease-in-out 2}
+@keyframes hlpulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.peek-tip{transition:none}.hl.pulse::after{animation:none}}

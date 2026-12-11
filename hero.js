@@ -19,6 +19,12 @@
     show(0); auto();
   }
 
+  if (mode === 'hello') {
+    // One quiet hint: the "real" underline pulses twice after load so people know it can be hovered or tapped
+    const hl = document.querySelector('.peek .hl');
+    if (hl && !reduce) setTimeout(() => hl.classList.add('pulse'), 2200);
+  }
+
   if (mode === 'sketch') {
     const sk = document.querySelector('.sk'); if (!sk) return;
     const input = sk.querySelector('input');
@@ -31,9 +37,9 @@
     }
   }
 
-  if (mode === 'trail' || mode === 'hello') {
+  if (mode === 'trail') {
     const hero = document.querySelector('.home-hero'), layer = hero && hero.querySelector('.hx-trail'); if (!layer) return;
-    const lead = hero.querySelector(mode === 'hello' ? '.h2-hello .ctas' : '.h2-text .ctas');
+    const lead = hero.querySelector('.h2-text .ctas');
     if (lead) lead.insertAdjacentHTML('afterend', `<p class="trail-hint">${matchMedia('(hover: none)').matches ? 'Tap around' : 'Move your cursor around'} to see some of the work.</p>`);
     const srcs = ['cap-12','tasa-post1','nur-faq1','pie-f5','tasa-logo-final','cap-22','nur-ca1','pie-l4','art-ink','tasa-post3','nur-product-front','pie-i1','cap-14','tasa-card-front','art-stilllife']
       .map((n) => { const im = new Image(); im.src = `img/${n}.webp`; return im.src; });
