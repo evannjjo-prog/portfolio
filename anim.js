@@ -15,7 +15,7 @@
     gsap.timeline({ defaults: { ease } })
       .from('.hero2 .eyebrow, .hero2 h1, .hero2 .lead, .hero2 .ctas',
         { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06, clearProps: 'transform,opacity,visibility' })
-      .from('.h2-shot img', { scale: 1.06, autoAlpha: 0, duration: 1.1, clearProps: 'all' }, 0.15);
+      .from('.hx-reframe, .hx-sketch .sk', { scale: 1.02, autoAlpha: 0, duration: 1.1, clearProps: 'transform,opacity,visibility' }, 0.15);
 
     // The moment: in each "Reframing the problem" block, strike the obvious question,
     // nudge the arrow, then bring up the real question
