@@ -1096,3 +1096,18 @@ h1,h2,h3{text-wrap:balance}
 p,dd,li{text-wrap:pretty}
 .navcta{position:relative}
 @media (max-width:860px){.navcta::after{content:"";position:absolute;inset:-5px -4px}}
+
+/* closing invite on case studies */
+.invite{margin-top:clamp(56px,7vw,96px);margin-bottom:clamp(56px,7vw,96px);display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+.invite h2{font-size:clamp(26px,3vw,40px)}
+.invite p{color:var(--mut);margin-top:10px;max-width:52ch}
+.invite .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.invite .btn:active{transform:scale(.97)}
+
+/* off the clock strip in About */
+.life{margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid var(--line)}
+.life-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:24px}
+.life-head h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}
+.life .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.life .tags li{padding:8px 14px;border-radius:999px;background:var(--surf,#fff);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.life .cover-row{overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start}.life .cover-row img{flex:none;width:auto;height:200px;scroll-snap-align:start}}
