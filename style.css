@@ -1189,3 +1189,14 @@ html.luxe .card h3{letter-spacing:-.015em}
 }
 html.luxe .card .body p{font-weight:400}
 html.luxe header.glowbox h1,html.luxe .head h2,html.luxe .about h2{font-weight:500;letter-spacing:-.035em}
+
+/* ===== personal + stylish pass (Dec 12): sketchbook paper, a second ink (Lakers gold), one of Evan's own doodles ===== */
+:root,html.luxe{--gold2:#E3A92B}
+html.luxe body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.luxe #work .head h2::after,html.luxe #art .head h2::after,html.luxe #about .about>div>h2::after{background:var(--gold2)}
+::selection{background:#F6D88A;color:var(--ink)}
+.hs-wrap{position:relative;display:inline-block}
+.doodle-bear{position:absolute;right:-22%;bottom:-4%;width:38%;height:auto;rotate:8deg;transform-origin:bottom center;pointer-events:none;transition:rotate .3s cubic-bezier(.2,.7,.2,1)}
+.hs-wrap:hover .doodle-bear{rotate:-4deg}
+@media (max-width:640px){.doodle-bear{right:-14%;width:34%}}
+@media (prefers-reduced-motion:reduce){.doodle-bear{transition:none}}
