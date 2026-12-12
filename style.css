@@ -12,7 +12,7 @@ body.pie{--ink:#1C1714;--mut:#6B6158;--surf:#F5EFE6;--line:#E6DCCF;--acc:#5B3A26
 body.tasa{--ink:#2A1A14;--mut:#6E5A4E;--surf:#F6ECE2;--line:#EADBCD;--acc:#A4521F;--g1:#E39A5B;--g2:#B86A3A;--g3:#F3D2B3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--acc);text-decoration:none;font-weight:600}
 a:hover{text-decoration:underline}
@@ -528,7 +528,7 @@ body:not(.capstone):not(.nur):not(.pie):not(.tasa) .progress{display:none !impor
 /* ===== Intro name: drawn in like a sketch ===== */
 .intro b.nm{display:block;width:min(86vw,760px);padding:0;overflow:visible;text-shadow:none;font-size:inherit;letter-spacing:0}
 .intro .nm svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 30px rgba(16,26,21,.85))}
-.nm-t{font:600 150px/1 Manrope,system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.nm-t{font:600 150px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}
 .nm-dot{fill:#D9A441;transform-box:fill-box;transform-origin:center;transform:scale(0)}
 .nm-line{stroke:#D9A441;stroke-width:3;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500}
 @media (prefers-reduced-motion:no-preference){
@@ -704,7 +704,7 @@ body.capstone .reveal,body.nur .reveal,body.pie .reveal,body.tasa .reveal{opacit
 main h2{scroll-margin-top:96px}
 /* GSAP intro: letters are animated by script */
 .intro.gs .nm-t{visibility:hidden}
-.nm-l{font:600 150px/1 Manrope,system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
+.nm-l{font:600 150px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-6px;fill:#F6F2E7;fill-opacity:0;stroke:#F6F2E7;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
 .intro.gs .nm-dot,.intro.gs .nm-line{animation:none}
 .intro.gs .nm-dot{transform:none;animation:none}
 /* ===== Taste pass ===== */
@@ -1177,3 +1177,15 @@ html.luxe .gallery figure:nth-child(even){rotate:1.3deg;translate:0 10px}
 html.luxe .gallery figure:hover{rotate:0deg;translate:0 -2px}
 html.luxe .gallery{padding-block:14px 22px}
 @media (prefers-reduced-motion:reduce){html.luxe .gallery figure{transition:none}}
+
+/* ===== frontend-design pass (Dec 12): one typeface with character, featured first case study, quieter chrome ===== */
+.hl,.h2-hello .hl{color:inherit!important}
+html.luxe .card h3{letter-spacing:-.015em}
+@media (min-width:900px){
+  html.luxe .cards>.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,3.5vw,52px);align-items:center}
+  html.luxe .cards>.card:first-child .body{padding:0}
+  html.luxe .cards>.card:first-child h3{font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.025em}
+  html.luxe .cards>.card:first-child .body p{font-size:17px}
+}
+html.luxe .card .body p{font-weight:400}
+html.luxe header.glowbox h1,html.luxe .head h2,html.luxe .about h2{font-weight:500;letter-spacing:-.035em}
