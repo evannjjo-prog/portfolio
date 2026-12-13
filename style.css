@@ -1403,3 +1403,7 @@ body.pg-home footer{display:block}
 .notebook p:last-of-type{margin-bottom:0}
 @media (max-width:760px){.s-me{top:auto}.d-stars{left:auto}}
 @media (max-width:760px){.s-me{display:none}.d-stars{top:-22px;right:2%;width:40px}.sk-hero,.home-more,#about{overflow-x:clip}}
+/* refine: no colored stickers, one palette */
+.d-ball{position:absolute;z-index:3;width:56px;height:56px;bottom:18px;left:-34px;rotate:-14deg;stroke-width:2.4}
+.t-br{rotate:-38deg}
+@media (max-width:760px){.d-ball{left:auto;right:-8px;bottom:auto;top:-22px;width:46px;height:46px}}
