@@ -1440,3 +1440,4 @@ html.luxe body #work.band.tint{background:#FFFEFA}
 .grow{position:fixed;inset:0;z-index:80;pointer-events:none;background:#F4F1E8 url(img/paper.webp);background-size:640px;will-change:clip-path}
 .grow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .grow img{inset:auto}
+.grow img{will-change:transform,opacity;max-width:none;max-height:none}

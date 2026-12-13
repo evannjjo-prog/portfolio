@@ -435,21 +435,30 @@
   // clicking a card grows that card to fill the screen, then the page it links to fades in from it
   const expand = (card, go) => {
     busy = true;
+    const D = 760, ez = 'cubic-bezier(.32,.72,0,1)';
     const r = card.getBoundingClientRect(), img = card.querySelector('img');
     const box = document.createElement('div'); box.className = 'grow'; box.setAttribute('aria-hidden', 'true');
     const rad = getComputedStyle(card).borderRadius || '24px';
-    if (img) { const pic = document.createElement('img'); pic.src = img.currentSrc || img.src; pic.alt = ''; box.append(pic); }
     document.body.append(box);
     const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${rad})`;
-    const grow = box.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 560, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    const pic = box.querySelector('img');
-    if (pic) {
-      const ir = img.getBoundingClientRect();
-      pic.animate([{ left: ir.left + 'px', top: ir.top + 'px', width: ir.width + 'px', height: ir.height + 'px', opacity: 1 }, { opacity: 1, offset: .5 }, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    const grow = box.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: D, easing: ez, fill: 'forwards' });
+    if (img) {
+      // the photo keeps its crop and only scales evenly (transform only), so it never stretches
+      const ir = img.getBoundingClientRect(), k = Math.max(innerWidth / ir.width, innerHeight / ir.height);
+      const w = ir.width * k, h = ir.height * k, x = (innerWidth - w) / 2, y = (innerHeight - h) / 2;
+      const pic = document.createElement('img'); pic.src = img.currentSrc || img.src; pic.alt = '';
+      Object.assign(pic.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', transformOrigin: '0 0', objectPosition: getComputedStyle(img).objectPosition });
+      box.append(pic);
+      const t0 = `translate(${ir.left - x}px, ${ir.top - y}px) scale(${1 / k})`;
+      pic.animate([{ transform: t0 }, { transform: 'none' }], { duration: D, easing: ez, fill: 'forwards' });
+      pic.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
     }
-    grow.finished.then(() => { go(); return new Promise(res => setTimeout(res, 60)); })
-      .then(() => box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }).finished)
-      .then(() => { box.remove(); busy = false; });
+    grow.finished.then(() => {
+      go();
+      const m = document.querySelector('main:not([hidden])');
+      if (m) m.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+      return box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' }).finished;
+    }).then(() => { box.remove(); busy = false; });
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
