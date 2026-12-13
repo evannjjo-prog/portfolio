@@ -1421,21 +1421,6 @@ html.luxe body #work.band.tint{background:#FFFEFA}
 .crumple-crease svg{display:block}
 .crumple-crease{mix-blend-mode:normal}
 /* sketchbook page turn */
-.flip{position:fixed;inset:0;z-index:80;pointer-events:none;perspective:2200px;perspective-origin:0 50%}
-.flip-leaf{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;background:#F4F1E8 url(img/paper.webp);background-size:640px;backface-visibility:hidden;box-shadow:0 0 40px rgba(30,26,23,.25);will-change:transform}
-.flip-leaf > main{display:block}
-.flip-shade{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(30,26,23,0) 0%,rgba(30,26,23,.08) 55%,rgba(30,26,23,.32) 100%)}
-.flip-under{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,26,23,.28),rgba(30,26,23,0) 60%)}
-.flip{perspective:2600px;perspective-origin:50% 50%}
-.flip-leaf *{animation:none !important;transition:none !important}
-.flip-leaf .reveal{opacity:1 !important;transform:none !important}
-.flip-leaf{box-shadow:none}
-.flip-under{opacity:0;background:linear-gradient(90deg,rgba(30,26,23,.22),rgba(30,26,23,0) 55%)}
-.flip-shade{background:linear-gradient(90deg,rgba(30,26,23,0) 0%,rgba(30,26,23,.06) 50%,rgba(30,26,23,.28) 100%)}
-.flip-base{position:absolute;inset:0;overflow:hidden;background:#F4F1E8 url(img/paper.webp);background-size:640px}
-.flip-base > main{display:block}
-.flip-base *{animation:none !important;transition:none !important}
-.flip-base .reveal{opacity:1 !important;transform:none !important}
 /* card expand */
 .grow{position:fixed;inset:0;z-index:80;pointer-events:none;background:#F4F1E8 url(img/paper.webp);background-size:640px;will-change:clip-path}
 .grow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
