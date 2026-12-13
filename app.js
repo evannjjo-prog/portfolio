@@ -1,6 +1,5 @@
 {
-  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume'];
-  const homeSections = ['work', 'art', 'about'];
+  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const views = document.querySelectorAll('[data-view]');
   const lb = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
@@ -9,29 +8,26 @@
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('stagger')) setTimeout(() => e.target.classList.add('done'), 900 + e.target.children.length * 80); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
+  const bodyClass = { home: 'pg-home', work: 'pg-work', about: 'pg-about', playground: 'artpage' };
   function route() {
     const h = location.hash.slice(1);
     const view = studies.includes(h) ? h : 'home';
     for (const v of views) v.hidden = v.dataset.view !== view;
-    document.body.className = view === 'home' ? '' : view;
+    document.body.className = view in bodyClass ? bodyClass[view] : view;
+    const navFor = ['capstone', 'nur', 'pie', 'tasa'].includes(view) ? 'work' : view === 'resume' ? 'about' : view;
     for (const a of document.querySelectorAll('.nav ul a')) {
-      const t = a.getAttribute('href').slice(1);
-      if ((view !== 'home' && view !== 'resume' && t === 'work') || (view === 'resume' && t === 'about') || (view === 'home' && (t === h || (t === 'home' && !homeSections.includes(h))))) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('href').slice(1) === navFor) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
     document.title = titles[view];
-    if (view === 'home' && homeSections.includes(h)) {
-      requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
     const active = document.querySelector(`[data-view="${view}"]`);
     for (const el of active.querySelectorAll('.reveal:not(.in)')) io.observe(el);
   }
 
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.zoom, .grid img, .gallery img');
+    const img = e.target.closest('.zoom, .grid img, .gallery img, .gfx img, .play img');
     if (img && !img.closest('a')) {
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt;
@@ -378,15 +374,7 @@
   addEventListener('resize', () => place(current()));
   new MutationObserver(() => place(current())).observe(ul, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
   // scroll spy on the homepage
-  const spy = () => {
-    nav.classList.toggle('compact', scrollY > 40);
-    const home = document.querySelector('main[data-view="home"]');
-    if (!home || home.hidden) return;
-    let id = 'home';
-    for (const s of ['work', 'art', 'about']) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top < innerHeight * .45) id = s; }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = 'about';
-    for (const a of links) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  };
+  const spy = () => { nav.classList.toggle('compact', scrollY > 40); };
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', () => place(current()));
   addEventListener('hashchange', () => setTimeout(() => { spy(); place(current()); }, 60));
@@ -399,25 +387,115 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!motion) return;
   // page wipe between views
-  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume'];
-  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', home: '#1E3A5F' };
-  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', home: 'Evan Jo' };
-  const wipe = document.createElement('div'); wipe.className = 'pagewipe'; wipe.innerHTML = '<span></span>'; document.body.append(wipe);
+  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
+  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
+  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
+  // sketchbook page turn between views. Going forward, the current page lifts off to the left;
+  // going back to an earlier page, the earlier page swings back in over the current one.
   let busy = false;
+  const order = { home: 0, work: 1, capstone: 1.5, nur: 1.5, pie: 1.5, tasa: 1.5, playground: 2, about: 3, resume: 3.5 };
+  const viewOf = () => { const h = location.hash.slice(1); return views.includes(h) ? h : 'home'; };
+  let shown = viewOf();
+  addEventListener('hashchange', () => { shown = viewOf(); });
+  const T = 980, ease = 'cubic-bezier(.65,0,.35,1)';
+  const snap = y => {
+    const cur = document.querySelector('main:not([hidden])'); if (!cur) return null;
+    const page = cur.cloneNode(true); page.removeAttribute('hidden'); page.removeAttribute('data-view');
+    for (const el of page.querySelectorAll('[id]')) el.removeAttribute('id');
+    page.style.transform = `translateY(${-y}px)`; return page;
+  };
+  const sheet = (page, cls) => { const d = document.createElement('div'); d.className = cls; d.append(page); return d; };
+  const turn = (back, go) => {
+    const old = snap(scrollY); if (!old) { go(); return; }
+    busy = true;
+    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
+    const under = document.createElement('i'); under.className = 'flip-under';
+    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    const done = () => { stage.remove(); busy = false; };
+    if (!back) {
+      const leaf = sheet(old, 'flip-leaf'); leaf.append(sh); stage.append(under, leaf); document.body.append(stage);
+      go();
+      leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+      sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
+      under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+    } else {
+      // the current page stays put underneath while the earlier page swings back in on top
+      const base = sheet(old, 'flip-base'); stage.append(base, under); document.body.append(stage);
+      const start = () => requestAnimationFrame(() => {
+        const nw = snap(0); if (!nw) { done(); return; }
+        const leaf = sheet(nw, 'flip-leaf'); leaf.append(sh); stage.append(leaf);
+        leaf.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+        sh.animate([{ opacity: .35 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+        under.animate([{ opacity: 0 }, { opacity: .6, offset: .7 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+      });
+      addEventListener('hashchange', start, { once: true });
+      go();
+    }
+  };
+  // clicking a card grows that card to fill the screen, then the page it links to fades in from it
+  const expand = (card, go) => {
+    busy = true;
+    const D = 760, ez = 'cubic-bezier(.32,.72,0,1)';
+    const r = card.getBoundingClientRect(), img = card.querySelector('img');
+    const box = document.createElement('div'); box.className = 'grow'; box.setAttribute('aria-hidden', 'true');
+    const rad = getComputedStyle(card).borderRadius || '24px';
+    document.body.append(box);
+    const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${rad})`;
+    const grow = box.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: D, easing: ez, fill: 'forwards' });
+    if (img) {
+      // the photo keeps its crop and only scales evenly (transform only), so it never stretches
+      const ir = img.getBoundingClientRect(), k = Math.max(innerWidth / ir.width, innerHeight / ir.height);
+      const w = ir.width * k, h = ir.height * k, x = (innerWidth - w) / 2, y = (innerHeight - h) / 2;
+      const pic = document.createElement('img'); pic.src = img.currentSrc || img.src; pic.alt = '';
+      Object.assign(pic.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', transformOrigin: '0 0', objectPosition: getComputedStyle(img).objectPosition });
+      box.append(pic);
+      const t0 = `translate(${ir.left - x}px, ${ir.top - y}px) scale(${1 / k})`;
+      pic.animate([{ transform: t0 }, { transform: 'none' }], { duration: D, easing: ez, fill: 'forwards' });
+      pic.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
+    }
+    grow.finished.then(() => {
+      go();
+      const m = document.querySelector('main:not([hidden])');
+      if (m) m.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+      return box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' }).finished;
+    }).then(() => { box.remove(); busy = false; });
+  };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
     const h = a.getAttribute('href').slice(1) || 'home';
-    const cur = views.find(v => document.body.classList.contains(v)) || 'home';
-    const target = views.includes(h) ? h : 'home';
+    const cur = viewOf(), target = views.includes(h) ? h : 'home';
     if (target === cur) return;
-    e.preventDefault(); busy = true;
-    wipe.style.background = colors[target]; wipe.querySelector('span').textContent = names[target];
-    wipe.classList.remove('out'); wipe.classList.add('in');
-    setTimeout(() => {
-      location.hash = h === 'home' ? 'home' : h;
-      setTimeout(() => { wipe.classList.remove('in'); wipe.classList.add('out'); setTimeout(() => { wipe.classList.remove('out'); busy = false; }, 420); }, 60);
-    }, 330);
+    e.preventDefault();
+    const go = () => { location.hash = h === 'home' ? 'home' : h; };
+    const card = a.closest('.card, .feat, .tile');
+    if (card) expand(card, go); else turn(order[target] < order[cur], go);
   }, true);
+  // browser back and forward buttons: popstate fires before the view changes, so the old page can still be captured
+  addEventListener('popstate', () => {
+    const target = viewOf(); if (busy || target === shown) return;
+    const back = order[target] < order[shown];
+    const old = snap(scrollY); if (!old) return;
+    busy = true;
+    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
+    const under = document.createElement('i'); under.className = 'flip-under';
+    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    const done = () => { stage.remove(); busy = false; };
+    if (!back) {
+      const leaf = sheet(old, 'flip-leaf'); leaf.append(sh); stage.append(under, leaf); document.body.append(stage);
+      leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+      sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
+      under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+    } else {
+      const base = sheet(old, 'flip-base'); stage.append(base, under); document.body.append(stage);
+      addEventListener('hashchange', () => requestAnimationFrame(() => {
+        const nw = snap(0); if (!nw) { done(); return; }
+        const leaf = sheet(nw, 'flip-leaf'); leaf.append(sh); stage.append(leaf);
+        leaf.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+        sh.animate([{ opacity: .35 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+        under.animate([{ opacity: 0 }, { opacity: .6, offset: .7 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+      }), { once: true });
+    }
+  });
   // parallax on big covers
   const covers = [...document.querySelectorAll('.cover-xl img')];
   const par = () => {
@@ -531,3 +609,94 @@ document.addEventListener('click', (e) => {
   b.textContent = open ? 'Show fewer' : `Show ${b.dataset.n} more pieces`;
   if (!open) b.scrollIntoView({ block: 'center' });
 });
+
+/* Art playground: an endless canvas you can drag, scroll or arrow around */
+for (const sec of document.querySelectorAll('.play')) {
+  const view = sec.querySelector('.play-view');
+  const tpl = sec.querySelector('template');
+  if (view && tpl) {
+    const world = view.querySelector('.play-world');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const figs = [...tpl.content.querySelectorAll('figure')];
+    const S = Math.max(.62, Math.min(1, innerWidth / 1100));
+    const COLS = figs.length > 30 ? 6 : 5, CWID = Math.round(240 * S), GAP = Math.round(14 * S), PAD = 7;
+    // tight masonry: each piece goes in the shortest column, full column width
+    const cols = Array.from({ length: COLS }, () => ({ h: 0, items: [] }));
+    figs.forEach(f => {
+      const img = f.querySelector('img');
+      const h = Math.round((CWID - PAD * 2) * img.height / img.width) + PAD * 2;
+      const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
+      c.items.push({ f, h }); c.h += h + GAP;
+    });
+    const H = Math.max(...cols.map(c => c.h)), W = COLS * (CWID + GAP);
+    const tile = document.createElement('div');
+    tile.className = 'play-tile';
+    tile.style.width = W + 'px'; tile.style.height = H + 'px';
+    const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    let n = 0;
+    cols.forEach((c, ci) => {
+      // spread any leftover height so every column wraps seamlessly
+      const extra = (H - c.h) / c.items.length;
+      let y = ci % 2 ? Math.round(H * .35) : 0;
+      c.items.forEach(({ f, h }) => {
+        const fig = f.cloneNode(true);
+        fig.style.width = CWID + 'px';
+        fig.style.left = ci * (CWID + GAP) + 'px';
+        fig.style.top = Math.round(y % H) + 'px';
+        fig.style.rotate = ((rnd(++n) - .5) * 3).toFixed(1) + 'deg';
+        tile.append(fig); y += h + GAP + extra;
+      });
+    });
+    // tiles around the viewport; panning wraps by one tile so the edge never shows
+    for (let y = -1; y <= 2; y++) for (let x = -1; x <= 2; x++) {
+      const t = tile.cloneNode(true);
+      t.style.left = x * W + 'px'; t.style.top = y * H + 'px';
+      if (x || y) t.setAttribute('aria-hidden', 'true'), t.querySelectorAll('img').forEach(im => im.alt = '');
+      world.append(t);
+    }
+    let px = -W / 2 + 40, py = -H / 3, vx = 0, vy = 0, raf = 0;
+    const draw = () => {
+      const ox = ((px % W) + W) % W - W, oy = ((py % H) + H) % H - H;
+      world.style.transform = `translate3d(${ox}px,${oy}px,0)`;
+    };
+    const glide = () => {
+      vx *= .93; vy *= .93; px += vx; py += vy; draw();
+      raf = Math.abs(vx) + Math.abs(vy) > .2 ? requestAnimationFrame(glide) : 0;
+    };
+    let down = null, moved = 0, last = null;
+    view.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      cancelAnimationFrame(raf); raf = 0;
+      down = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; vx = vy = 0;
+      view.setPointerCapture(e.pointerId); view.classList.add('grabbing');
+    });
+    view.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - last.x, dy = e.clientY - last.y, now = performance.now(), dt = Math.max(1, now - last.t);
+      px += dx; py += dy; moved += Math.abs(dx) + Math.abs(dy);
+      vx = dx * 16 / dt; vy = dy * 16 / dt;
+      last = { x: e.clientX, y: e.clientY, t: now }; draw();
+    });
+    const up = () => {
+      if (!down) return; down = null; view.classList.remove('grabbing');
+      if (!reduce && moved > 6) raf = requestAnimationFrame(glide);
+    };
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    // a drag shouldn't open the lightbox
+    view.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+    view.addEventListener('wheel', e => {
+      e.preventDefault(); cancelAnimationFrame(raf); raf = 0;
+      const k = e.deltaMode === 1 ? 32 : 1;
+      px -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * k;
+      if (!(e.shiftKey && !e.deltaX)) py -= e.deltaY * k;
+      draw();
+    }, { passive: false });
+    view.addEventListener('keydown', e => {
+      const step = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[e.key];
+      if (!step) return; e.preventDefault(); px += step[0]; py += step[1]; draw();
+    });
+    addEventListener('resize', draw);
+    addEventListener('hashchange', () => setTimeout(draw, 60));
+    draw();
+  }
+}
