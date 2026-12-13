@@ -1,0 +1,48 @@
+/* Blueprint theme preview: html.bp */
+html.bp{--bp:#123E73;--bp-d:#0C2D57;--ink:#EEF4FF;--mut:rgba(226,236,255,.74);--line:rgba(226,236,255,.34);--rule:rgba(226,236,255,.4);--surf:transparent;--paper:transparent;--acc:#EEF4FF;--bpl:rgba(226,236,255,.55);--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+html.bp body,html.bp body.capstone,html.bp body.nur,html.bp body.pie,html.bp body.tasa{--ink:#EEF4FF;--mut:rgba(226,236,255,.74);--line:rgba(226,236,255,.34);--surf:transparent;--acc:#EEF4FF}
+html.luxe.bp body{background-color:var(--bp);background-image:linear-gradient(rgba(226,236,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.13) 1px,transparent 1px),linear-gradient(rgba(226,236,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.055) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;background-attachment:fixed;color:var(--ink)}
+html.bp ::selection{background:#EEF4FF;color:var(--bp)}
+/* surfaces become line drawings */
+html.luxe.bp body #about.band,html.luxe.bp body .band.next,html.luxe.bp body #work.band.tint,html.luxe.bp .graphics.band,html.luxe.bp .art,html.luxe.bp .next,html.luxe.bp .statband{background:transparent !important;box-shadow:none;color:var(--ink) !important}
+html.luxe.bp .nav .wrap{background:var(--bp);background-image:inherit;border-bottom:1px solid var(--line)}
+html.bp .card,html.bp .feat,html.bp .tile,html.bp .panel,html.bp .callout,html.bp .decisions li,html.bp .reframe>div,html.bp .play-label,html.bp .peek-tip,html.luxe.bp .panel,html.bp .story.tinted .panel{background:rgba(18,62,115,.72) !important;border:1px solid var(--bpl) !important;border-radius:4px !important;box-shadow:none !important;color:var(--ink)}
+html.bp .card .body{background:transparent}
+html.bp .feat,html.bp .tile,html.bp .card{position:relative;overflow:visible}
+html.bp .feat::before,html.bp .tile::before,html.bp .card::before{content:"";position:absolute;inset:-7px;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/14px 1px,linear-gradient(var(--ink),var(--ink)) 0 0/1px 14px,linear-gradient(var(--ink),var(--ink)) 100% 0/14px 1px,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 14px,linear-gradient(var(--ink),var(--ink)) 0 100%/14px 1px,linear-gradient(var(--ink),var(--ink)) 0 100%/1px 14px,linear-gradient(var(--ink),var(--ink)) 100% 100%/14px 1px,linear-gradient(var(--ink),var(--ink)) 100% 100%/1px 14px;background-repeat:no-repeat;opacity:.8}
+html.bp .card img,html.bp .feat img,html.bp .tile img,html.luxe.bp .card .cover{border-radius:2px !important}
+html.bp .feat img,html.bp .tile img{outline:1px solid var(--bpl);outline-offset:-1px}
+html.bp .t-play img{background:transparent}
+/* polaroids, tape, torn paper, notebook */
+html.bp .tape{display:none}
+html.bp .polaroid,html.bp .play-tile figure{background:transparent;border:1px solid var(--bpl);box-shadow:none;border-radius:2px}
+html.bp .polaroid figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+html.bp .torn{-webkit-mask:none;mask:none;rotate:0deg !important}
+html.bp .notebook,html.bp .lined,html.bp .about-quote.torn,html.bp .results .numbers.torn{background:rgba(18,62,115,.72) !important;background-image:none !important;border:1px dashed var(--bpl);box-shadow:none;rotate:0deg}
+/* handwriting and logos go white */
+html.bp .hi-img,html.bp .logo-img,html.bp .sign,html.bp .logos img,html.bp .lg{filter:brightness(0) invert(1)}
+html.luxe.bp .logos .lg{opacity:.92}
+html.bp .scrib path{stroke:#EEF4FF}
+/* annotations in mono */
+html.bp .scrawl,html.bp .hand-tag{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut) !important;rotate:0deg}
+html.bp .scrawl::before,html.bp .hand-tag::before{content:"— "}
+html.bp .scrawl .arrow{display:none}
+html.bp .about-quote blockquote{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:clamp(22px,2.4vw,30px)}
+html.luxe.bp .notebook h2,html.luxe.bp #work .head h2,html.luxe.bp .play-label h1{color:var(--ink)}
+html.bp h1,html.bp h2,html.bp h3,html.bp h4{color:var(--ink)}
+html.bp .tag,html.bp .btn,html.bp .navcta{background:transparent !important;color:var(--ink) !important;border:1px solid var(--ink) !important;border-radius:3px !important}
+html.bp .btn:hover,html.bp .navcta:hover{background:var(--ink) !important;color:var(--bp) !important}
+html.bp .nav ul a{color:var(--mut)}html.bp .nav ul a[aria-current],html.bp .nav ul a:hover{color:var(--ink);background:transparent}
+html.bp .logo::after{color:#EEF4FF}
+html.bp a{color:var(--ink)}
+html.bp .resume-page{border-radius:2px}
+/* footer: title block */
+html.luxe.bp body footer{background:var(--bp-d);border-top:1px solid var(--line);color:var(--mut)}
+html.bp footer .wrap{position:relative}
+html.bp footer .wrap::after{content:"DRAWN BY E. JO  |  SHEET 01  |  SCALE 1:1  |  REV 2026.12";display:block;margin-top:18px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--mut);border:1px solid var(--line);padding:10px 12px;width:max-content;max-width:100%}
+html.luxe.bp body{background-attachment:scroll}
+html.luxe.bp .card .chip{background:var(--bp);color:var(--ink);border:1px solid var(--bpl);border-radius:2px;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+html.bp .contact a,html.luxe.bp .contact a{color:var(--ink) !important}
+html.bp .polaroid,html.bp .p-big,html.bp .about-me{rotate:0deg !important;transform:none}
+html.luxe.bp .card .cover,html.bp .card .cover img{border-radius:2px 2px 0 0 !important}
+html.bp .q-wrap,html.bp .about-quote,html.bp .quote{rotate:0deg !important;transform:none}
