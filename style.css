@@ -1447,3 +1447,16 @@ html.luxe .play-label h1{font-family:"Schibsted Grotesk",system-ui,sans-serif;fo
 html.luxe .logos .lg{opacity:1}
 html.luxe .logos .lg:hover{opacity:.8}
 html.luxe .s-logos{color:#1E3A5F}
+/* nav: full width bar, big stylized name on the left, links spread to the right */
+html.luxe .nav{top:0;left:0;right:0}
+html.luxe .nav .wrap{max-width:none;width:100%;margin:0;display:flex;align-items:center;gap:clamp(16px,3vw,48px);padding:12px clamp(20px,3.2vw,48px);border:0;border-radius:0;box-shadow:none;background:#F4F1E8 url(img/paper.webp) repeat fixed;background-size:640px}
+html.luxe .nav .logo{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:900;font-size:clamp(26px,2.7vw,38px);letter-spacing:-.055em;line-height:1;color:#1E3A5F;margin-right:auto;white-space:nowrap}
+html.luxe .nav ul{flex:0 1 46%;display:flex;justify-content:space-between;margin:0}
+html.luxe .nav ul a{font-size:16px;font-weight:500;color:var(--ink)}
+html.luxe .nav ul a:hover,html.luxe .nav ul a[aria-current]{color:#1E3A5F}
+@media (max-width:800px){
+  html.luxe .nav .wrap{padding:10px 16px;gap:10px}
+  html.luxe .nav .logo{font-size:22px}
+  html.luxe .nav ul{flex:0 0 auto;gap:2px}
+  html.luxe .nav ul a{font-size:13.5px;padding:8px 7px}
+}
