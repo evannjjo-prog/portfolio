@@ -1460,3 +1460,15 @@ html.luxe .nav ul a:hover,html.luxe .nav ul a[aria-current]{color:#1E3A5F}
   html.luxe .nav ul{flex:0 0 auto;gap:2px}
   html.luxe .nav ul a{font-size:13.5px;padding:8px 7px}
 }
+/* nav name in Evan's own handwriting, gold dot after it */
+html.luxe .nav .logo{display:inline-flex;align-items:flex-end}
+html.luxe .nav .logo-img{display:block;height:clamp(30px,3vw,44px);width:auto}
+html.luxe .nav .logo::after{font-family:"Schibsted Grotesk",sans-serif;font-weight:900;font-size:clamp(26px,2.7vw,38px);line-height:.6;margin-left:2px}
+@media (max-width:800px){html.luxe .nav .logo-img{height:26px}html.luxe .nav .logo::after{font-size:24px}}
+/* even spacing: same gap between every link and the Resume button */
+html.luxe .nav{--ng:clamp(20px,3.4vw,52px)}
+html.luxe .nav ul{flex:0 0 auto;justify-content:flex-start;gap:var(--ng)}
+html.luxe .nav ul a{padding-inline:0}
+html.luxe .nav .wrap{gap:var(--ng)}
+html.luxe .nav .logo::after{line-height:1;margin-left:1px;translate:0 -.08em}
+@media (max-width:800px){html.luxe .nav{--ng:14px}html.luxe .nav ul{gap:var(--ng)}html.luxe .nav ul a{padding-inline:0}}
