@@ -120,3 +120,18 @@ html.bp .cover-xl,html.bp .cover-xl img{border-radius:2px !important}
 html.bp .cover-xl{outline:1px solid var(--bl);outline-offset:6px}
 @media (max-width:760px){html.bp .sk-photos{margin-top:46px}}
 html.bp .feat img,html.bp .feat .media,html.bp .feat figure{border-radius:1px !important}
+/* round 3: a little more blue */
+html.bp{--gridP:linear-gradient(rgba(28,78,138,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.15) 1px,transparent 1px),linear-gradient(rgba(28,78,138,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.07) 1px,transparent 1px)}
+html.bp .feat,html.bp .about-quote.torn,html.luxe.bp .statband,html.bp .play-label,html.luxe.bp .nav .wrap{--ink:#EEF4FF;--mut:rgba(226,236,255,.78);--acc:#EEF4FF;--line:rgba(226,236,255,.4);--bl:rgba(226,236,255,.6);color:var(--ink) !important;background-color:var(--bp) !important;background-image:var(--gridB) !important;background-size:120px 120px,120px 120px,24px 24px,24px 24px !important;border-color:rgba(226,236,255,.5) !important}
+html.bp .feat h2,html.bp .feat h3,html.bp .feat p,html.bp .feat a,html.bp .about-quote *,html.bp .play-label *,html.luxe.bp .statband *{color:inherit}
+html.bp .feat p,html.bp .about-quote cite,html.bp .about-quote span,html.bp .play-label p{color:var(--mut) !important}
+html.bp .feat .metric{background:linear-gradient(90deg,rgba(226,236,255,.6) 0 14px,transparent 14px 18px,rgba(226,236,255,.6) 18px 20px,transparent 20px 24px) top left/24px 1px repeat-x}
+html.bp .feat::after{background:var(--bp);color:#EEF4FF;border-color:var(--bp)}
+html.bp .feat::before{--c:var(--bp)}
+html.luxe.bp .nav .wrap{border-bottom:0}
+html.bp .nav .logo-img{filter:brightness(0) invert(1)}
+html.bp .logo::after{color:#EEF4FF}
+html.bp .nav ul a,html.bp .nav.on-dark ul a{color:rgba(226,236,255,.78)}html.bp .nav ul a[aria-current],html.bp .nav ul a:hover,html.bp .nav ul a.hot{color:#fff}
+html.bp .nav .navcta{color:#EEF4FF !important}html.bp .nav .navcta:hover{background:#EEF4FF !important;color:var(--bp) !important}
+html.bp .home-hero{margin-top:0}
+html.bp .home-hero,html.bp header.glowbox{margin:0 !important}
