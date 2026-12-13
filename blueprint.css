@@ -142,3 +142,22 @@ html.luxe.bp .nav.bp-sep .wrap{border-bottom-color:#F3F1EA !important;box-shadow
 /* one shared grid origin for every blue sheet, so lines run straight across the nav and sections */
 html.luxe.bp .nav .wrap,html.bp .home-hero,html.bp header.glowbox,html.bp .notebook,html.bp .results .numbers,html.luxe.bp body footer,html.bp .feat,html.bp .about-quote.torn,html.luxe.bp .statband,html.bp .play-label{background-attachment:fixed !important;background-position:0 0 !important}
 html.bp .feat::after{background:#F3F1EA !important;color:#1C4E8A !important;border:1.5px solid #1C4E8A !important;line-height:25px}
+
+/* Playground: blueprint x-ray on hover (tap on touch) */
+html.bp .play-tile figure{background-color:var(--card)}
+html.bp .play-tile figure img{transition:filter .22s ease-out,opacity .22s ease-out}
+html.bp .play-tile figure::before,html.bp .play-tile figure::after{position:absolute;left:7px;right:7px;pointer-events:none;opacity:0;transition:opacity .2s ease-out;font:500 10px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#EEF4FF;text-transform:uppercase;z-index:1}
+html.bp .play-tile figure::before{content:attr(data-w) " PX";top:16px;height:14px;text-align:center;
+  background:linear-gradient(90deg,#EEF4FF 0 calc(50% - 34px),transparent 0 calc(50% + 34px),#EEF4FF 0) center/calc(100% - 20px) 1px no-repeat,linear-gradient(#EEF4FF,#EEF4FF) 10px 0/1px 100% no-repeat,linear-gradient(#EEF4FF,#EEF4FF) calc(100% - 10px) 0/1px 100% no-repeat}
+html.bp .play-tile figure::after{content:attr(data-t) "  ·  " attr(data-w) " × " attr(data-h);bottom:14px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.bp .play-tile figure:is(.xray){background-color:#1C4E8A !important;border-color:#1C4E8A !important}
+html.bp .play-tile figure.xray img{filter:grayscale(1) invert(1) contrast(1.5) brightness(.95);mix-blend-mode:screen}
+html.bp .play-tile figure.xray::before,html.bp .play-tile figure.xray::after{opacity:1}
+@media (hover:hover){
+  html.bp .play-view:not(.grabbing) .play-tile figure:hover{background-color:#1C4E8A !important;border-color:#1C4E8A !important}
+  html.bp .play-view:not(.grabbing) .play-tile figure:hover img{filter:grayscale(1) invert(1) contrast(1.5) brightness(.95);mix-blend-mode:screen}
+  html.bp .play-view:not(.grabbing) .play-tile figure:hover::before,html.bp .play-view:not(.grabbing) .play-tile figure:hover::after{opacity:1}
+}
+html.bp .play-tile figure::before{top:7px;height:24px;line-height:24px;background-color:#1C4E8A;background-size:calc(100% - 20px) 1px,1px 10px,1px 10px;background-position:center,10px center,calc(100% - 10px) center}
+html.bp .play-tile figure::after{bottom:7px;height:24px;line-height:24px;background:#1C4E8A}
+html.bp .play-tile figure::after{content:attr(data-t)}

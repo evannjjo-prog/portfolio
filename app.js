@@ -591,6 +591,7 @@ for (const sec of document.querySelectorAll('.play')) {
         fig.style.left = ci * (CWID + GAP) + 'px';
         fig.style.top = Math.round(y % H) + 'px';
         fig.style.rotate = ((rnd(++n) - .5) * 3).toFixed(1) + 'deg';
+        { const im = fig.querySelector('img'); fig.dataset.w = im.getAttribute('width'); fig.dataset.h = im.getAttribute('height'); fig.dataset.t = im.alt; }
         tile.append(fig); y += h + GAP + extra;
       });
     });
@@ -629,6 +630,13 @@ for (const sec of document.querySelectorAll('.play')) {
       if (!reduce && moved > 6) raf = requestAnimationFrame(glide);
     };
     view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    // blueprint x-ray: on touch screens the first tap shows it, the second opens the piece
+    if (matchMedia('(hover: none)').matches) view.addEventListener('click', e => {
+      const f = e.target.closest('.play-tile figure');
+      if (!f || moved > 6 || f.classList.contains('xray')) return;
+      for (const o of world.querySelectorAll('figure.xray')) o.classList.remove('xray');
+      f.classList.add('xray'); e.stopPropagation(); e.preventDefault();
+    }, true);
     // a drag shouldn't open the lightbox
     view.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
     view.addEventListener('wheel', e => {
