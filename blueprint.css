@@ -170,3 +170,5 @@ html.bp .card .clogo-nur img{height:22px}
 html.bp .card .clogo-capstone img,html.bp .card .clogo-pie img{height:40px}
 html.bp .card:hover .clogo img{transform:none !important;scale:1 !important}
 @media (max-width:600px){html.bp .card .clogo{width:70px;height:46px;right:10px;bottom:10px}html.bp .card .clogo img{height:27px}html.bp .card .clogo-nur img{height:17px}html.bp .card .clogo-capstone img,html.bp .card .clogo-pie img{height:32px}}
+/* roomier text inside the Work cards */
+html.luxe.bp .card .body{padding:24px clamp(20px,2.6vw,32px) 28px}
