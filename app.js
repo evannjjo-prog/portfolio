@@ -417,13 +417,13 @@
       const t = Math.min(dx ? (W / 2) / Math.abs(dx) : 1e9, dy ? (H / 2) / Math.abs(dy) : 1e9);
       edge.push([cx + dx * t, cy + dy * t]);
       const m = t * (.5 + Math.random() * .22); mid.push([cx + dx * m, cy + dy * m]);
-      const r = Math.min(W, H) * (.13 + Math.random() * .05); ball.push([cx + dx * r, cy + dy * r]);
+      const r = Math.min(W, H) * (.15 + Math.random() * .035); ball.push([cx + dx * r, cy + dy * r]);
     }
     const poly = pts => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
     const ease = 'cubic-bezier(.55,0,.35,1)';
     const a1 = sheet.animate([{ clipPath: poly(edge), transform: 'none' }, { clipPath: poly(mid), transform: 'rotate(-4deg) scale(.96)', offset: .45 }, { clipPath: poly(ball), transform: 'rotate(8deg) scale(.9)' }], { duration: 380, easing: ease, fill: 'forwards' });
-    crease.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
-    inner.animate([{ transform: 'none', filter: 'none' }, { transform: 'scale(.55)', filter: 'contrast(1.05) brightness(.97)' }], { duration: 380, easing: ease, fill: 'forwards' });
+    crease.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    inner.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.7)', opacity: .35, offset: .3 }, { transform: 'scale(.5)', opacity: 0, offset: .55 }, { transform: 'scale(.5)', opacity: 0 }], { duration: 380, easing: ease, fill: 'forwards' });
     a1.finished.then(() => sheet.animate([{ transform: 'rotate(8deg) scale(.9)', opacity: 1 }, { transform: `translate(${W * .38}px, ${H * .75}px) rotate(160deg) scale(.7)`, opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished).then(() => { sheet.remove(); busy = false; });
     return sheet;
   };
