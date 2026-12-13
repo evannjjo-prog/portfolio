@@ -390,35 +390,103 @@
   const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
   const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
-  // sketchbook page turn between views: the real current page lifts and flips over from the right edge
+  // sketchbook page turn between views. Going forward, the current page lifts off to the left;
+  // going back to an earlier page, the earlier page swings back in over the current one.
   let busy = false;
-  const crumple = () => {
+  const order = { home: 0, work: 1, capstone: 1.5, nur: 1.5, pie: 1.5, tasa: 1.5, playground: 2, about: 3, resume: 3.5 };
+  const viewOf = () => { const h = location.hash.slice(1); return views.includes(h) ? h : 'home'; };
+  let shown = viewOf();
+  addEventListener('hashchange', () => { shown = viewOf(); });
+  const T = 980, ease = 'cubic-bezier(.65,0,.35,1)';
+  const snap = y => {
     const cur = document.querySelector('main:not([hidden])'); if (!cur) return null;
-    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
-    const leaf = document.createElement('div'); leaf.className = 'flip-leaf';
     const page = cur.cloneNode(true); page.removeAttribute('hidden'); page.removeAttribute('data-view');
     for (const el of page.querySelectorAll('[id]')) el.removeAttribute('id');
-    page.style.transform = `translateY(${-scrollY}px)`;
-    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    page.style.transform = `translateY(${-y}px)`; return page;
+  };
+  const sheet = (page, cls) => { const d = document.createElement('div'); d.className = cls; d.append(page); return d; };
+  const turn = (back, go) => {
+    const old = snap(scrollY); if (!old) { go(); return; }
+    busy = true;
+    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
     const under = document.createElement('i'); under.className = 'flip-under';
-    leaf.append(page, sh); stage.append(under, leaf); document.body.append(stage);
-    const T = 980, ease = 'cubic-bezier(.65,0,.35,1)';
-    const a1 = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' });
-    sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
-    under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
-    a1.finished.then(() => { stage.remove(); busy = false; });
-    return stage;
+    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    const done = () => { stage.remove(); busy = false; };
+    if (!back) {
+      const leaf = sheet(old, 'flip-leaf'); leaf.append(sh); stage.append(under, leaf); document.body.append(stage);
+      go();
+      leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+      sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
+      under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+    } else {
+      // the current page stays put underneath while the earlier page swings back in on top
+      const base = sheet(old, 'flip-base'); stage.append(base, under); document.body.append(stage);
+      const start = () => requestAnimationFrame(() => {
+        const nw = snap(0); if (!nw) { done(); return; }
+        const leaf = sheet(nw, 'flip-leaf'); leaf.append(sh); stage.append(leaf);
+        leaf.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+        sh.animate([{ opacity: .35 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+        under.animate([{ opacity: 0 }, { opacity: .6, offset: .7 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+      });
+      addEventListener('hashchange', start, { once: true });
+      go();
+    }
+  };
+  // clicking a card grows that card to fill the screen, then the page it links to fades in from it
+  const expand = (card, go) => {
+    busy = true;
+    const r = card.getBoundingClientRect(), img = card.querySelector('img');
+    const box = document.createElement('div'); box.className = 'grow'; box.setAttribute('aria-hidden', 'true');
+    const rad = getComputedStyle(card).borderRadius || '24px';
+    if (img) { const pic = document.createElement('img'); pic.src = img.currentSrc || img.src; pic.alt = ''; box.append(pic); }
+    document.body.append(box);
+    const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${rad})`;
+    const grow = box.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 560, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    const pic = box.querySelector('img');
+    if (pic) {
+      const ir = img.getBoundingClientRect();
+      pic.animate([{ left: ir.left + 'px', top: ir.top + 'px', width: ir.width + 'px', height: ir.height + 'px', opacity: 1 }, { opacity: 1, offset: .5 }, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    }
+    grow.finished.then(() => { go(); return new Promise(res => setTimeout(res, 60)); })
+      .then(() => box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }).finished)
+      .then(() => { box.remove(); busy = false; });
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
     const h = a.getAttribute('href').slice(1) || 'home';
-    const cur = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
-    const target = views.includes(h) ? h : 'home';
+    const cur = viewOf(), target = views.includes(h) ? h : 'home';
     if (target === cur) return;
-    e.preventDefault(); busy = true;
-    if (!crumple()) busy = false;
-    location.hash = h === 'home' ? 'home' : h;
+    e.preventDefault();
+    const go = () => { location.hash = h === 'home' ? 'home' : h; };
+    const card = a.closest('.card, .feat, .tile');
+    if (card) expand(card, go); else turn(order[target] < order[cur], go);
   }, true);
+  // browser back and forward buttons: popstate fires before the view changes, so the old page can still be captured
+  addEventListener('popstate', () => {
+    const target = viewOf(); if (busy || target === shown) return;
+    const back = order[target] < order[shown];
+    const old = snap(scrollY); if (!old) return;
+    busy = true;
+    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
+    const under = document.createElement('i'); under.className = 'flip-under';
+    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    const done = () => { stage.remove(); busy = false; };
+    if (!back) {
+      const leaf = sheet(old, 'flip-leaf'); leaf.append(sh); stage.append(under, leaf); document.body.append(stage);
+      leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+      sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
+      under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+    } else {
+      const base = sheet(old, 'flip-base'); stage.append(base, under); document.body.append(stage);
+      addEventListener('hashchange', () => requestAnimationFrame(() => {
+        const nw = snap(0); if (!nw) { done(); return; }
+        const leaf = sheet(nw, 'flip-leaf'); leaf.append(sh); stage.append(leaf);
+        leaf.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' }).finished.then(done);
+        sh.animate([{ opacity: .35 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+        under.animate([{ opacity: 0 }, { opacity: .6, offset: .7 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+      }), { once: true });
+    }
+  });
   // parallax on big covers
   const covers = [...document.querySelectorAll('.cover-xl img')];
   const par = () => {
