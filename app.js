@@ -390,8 +390,43 @@
   const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
   const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
-  const wipe = document.createElement('div'); wipe.className = 'pagewipe'; wipe.innerHTML = '<span></span>'; document.body.append(wipe);
+  // paper crumple between views: the current page crumples into a ball and gets tossed
   let busy = false;
+  const crumple = () => {
+    const cur = document.querySelector('main:not([hidden])'); if (!cur) return null;
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, N = 36;
+    const sheet = document.createElement('div'); sheet.className = 'crumple'; sheet.setAttribute('aria-hidden', 'true'); sheet.inert = true;
+    const page = cur.cloneNode(true); page.removeAttribute('hidden'); page.removeAttribute('data-view');
+    for (const el of page.querySelectorAll('[id]')) el.removeAttribute('id');
+    page.style.transform = `translateY(${-scrollY}px)`;
+    const inner = document.createElement('div'); inner.className = 'crumple-page'; inner.append(page);
+    // crease lines
+    let lines = '';
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * Math.PI, x = cx + (Math.random() - .5) * W * .8, y = cy + (Math.random() - .5) * H * .8, L = Math.max(W, H);
+      const x1 = x - Math.cos(a) * L, y1 = y - Math.sin(a) * L, x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L, mx = x + (Math.random() - .5) * 120, my = y + (Math.random() - .5) * 120;
+      lines += `<polyline points="${x1},${y1} ${mx},${my} ${x2},${y2}" stroke="rgba(30,26,23,.16)" stroke-width="1.4" fill="none"/><polyline points="${x1 + 1.5},${y1 + 1.5} ${mx + 1.5},${my + 1.5} ${x2 + 1.5},${y2 + 1.5}" stroke="rgba(255,255,255,.7)" stroke-width="1.2" fill="none"/>`;
+    }
+    const crease = document.createElement('div'); crease.className = 'crumple-crease';
+    crease.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="cr-shade"><stop offset="0" stop-color="rgba(30,26,23,0)"/><stop offset="1" stop-color="rgba(30,26,23,.28)"/></radialGradient></defs>${lines}<rect width="${W}" height="${H}" fill="url(#cr-shade)"/></svg>`;
+    sheet.append(inner, crease); document.body.append(sheet);
+    // polygons: the screen edge, a wrinkled mid-shape, then a small ball, all with matching angles
+    const edge = [], mid = [], ball = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a);
+      const t = Math.min(dx ? (W / 2) / Math.abs(dx) : 1e9, dy ? (H / 2) / Math.abs(dy) : 1e9);
+      edge.push([cx + dx * t, cy + dy * t]);
+      const m = t * (.5 + Math.random() * .22); mid.push([cx + dx * m, cy + dy * m]);
+      const r = Math.min(W, H) * (.13 + Math.random() * .05); ball.push([cx + dx * r, cy + dy * r]);
+    }
+    const poly = pts => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
+    const ease = 'cubic-bezier(.55,0,.35,1)';
+    const a1 = sheet.animate([{ clipPath: poly(edge), transform: 'none' }, { clipPath: poly(mid), transform: 'rotate(-4deg) scale(.96)', offset: .45 }, { clipPath: poly(ball), transform: 'rotate(8deg) scale(.9)' }], { duration: 380, easing: ease, fill: 'forwards' });
+    crease.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
+    inner.animate([{ transform: 'none', filter: 'none' }, { transform: 'scale(.55)', filter: 'contrast(1.05) brightness(.97)' }], { duration: 380, easing: ease, fill: 'forwards' });
+    a1.finished.then(() => sheet.animate([{ transform: 'rotate(8deg) scale(.9)', opacity: 1 }, { transform: `translate(${W * .38}px, ${H * .75}px) rotate(160deg) scale(.7)`, opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished).then(() => { sheet.remove(); busy = false; });
+    return sheet;
+  };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
     const h = a.getAttribute('href').slice(1) || 'home';
@@ -399,12 +434,8 @@
     const target = views.includes(h) ? h : 'home';
     if (target === cur) return;
     e.preventDefault(); busy = true;
-    wipe.style.background = colors[target]; wipe.querySelector('span').textContent = names[target];
-    wipe.classList.remove('out'); wipe.classList.add('in');
-    setTimeout(() => {
-      location.hash = h === 'home' ? 'home' : h;
-      setTimeout(() => { wipe.classList.remove('in'); wipe.classList.add('out'); setTimeout(() => { wipe.classList.remove('out'); busy = false; }, 420); }, 60);
-    }, 330);
+    if (!crumple()) busy = false;
+    location.hash = h === 'home' ? 'home' : h;
   }, true);
   // parallax on big covers
   const covers = [...document.querySelectorAll('.cover-xl img')];

@@ -1407,3 +1407,15 @@ body.pg-home footer{display:block}
 .d-ball{position:absolute;z-index:3;width:56px;height:56px;bottom:18px;left:-34px;rotate:-14deg;stroke-width:2.4}
 .t-br{rotate:-38deg}
 @media (max-width:760px){.d-ball{left:auto;right:-8px;bottom:auto;top:-22px;width:46px;height:46px}}
+/* worn sketchbook paper background */
+html.luxe body{background:#F4F1E8 url(img/paper.webp) repeat;background-size:640px}
+html.luxe body footer,html.luxe body header.glowbox,html.luxe body .band.results{background:transparent}
+html.luxe body #about.band{background:#EAE6DA url(img/paper.webp) repeat;background-size:640px;background-blend-mode:multiply}
+html.luxe body .band.next{background:#ECE8DD url(img/paper.webp) repeat;background-size:640px;background-blend-mode:multiply}
+html.luxe body #work.band.tint{background:#FFFEFA}
+/* paper crumple page transition */
+.crumple{position:fixed;inset:0;z-index:80;pointer-events:none;background:#F4F1E8 url(img/paper.webp);background-size:640px;will-change:clip-path,transform}
+.crumple-page{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.crumple-page > main{display:block}
+.crumple-crease{position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
+.crumple-crease svg{display:block}
