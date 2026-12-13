@@ -390,56 +390,27 @@
   const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
   const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
-  // paper crumple between views: the current page crumples into a ball and gets tossed
+  // sketchbook page turn between views: the real current page lifts and flips over from the right edge
   let busy = false;
   const crumple = () => {
     const cur = document.querySelector('main:not([hidden])'); if (!cur) return null;
-    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, N = 36;
-    const sheet = document.createElement('div'); sheet.className = 'crumple'; sheet.setAttribute('aria-hidden', 'true'); sheet.inert = true;
+    const stage = document.createElement('div'); stage.className = 'flip'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
+    const leaf = document.createElement('div'); leaf.className = 'flip-leaf';
     const page = cur.cloneNode(true); page.removeAttribute('hidden'); page.removeAttribute('data-view');
     for (const el of page.querySelectorAll('[id]')) el.removeAttribute('id');
     page.style.transform = `translateY(${-scrollY}px)`;
-    const inner = document.createElement('div'); inner.className = 'crumple-page'; inner.append(page);
-    // crumpled paper facets: a jittered triangle mesh, each facet lit or shaded like folded paper
-    const facets = (cols, jit, strength) => {
-      const rows = Math.round(cols * H / W), cw = W / cols, ch = H / rows, P = [];
-      for (let y = 0; y <= rows; y++) { P[y] = []; for (let x = 0; x <= cols; x++) P[y][x] = [x * cw + (x && x < cols ? (Math.random() - .5) * cw * jit : 0), y * ch + (y && y < rows ? (Math.random() - .5) * ch * jit : 0)]; }
-      let out = '';
-      const tri = (p, q, r) => {
-        const nx = (q[1] - p[1]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[1] - p[1]);
-        const lit = Math.sin(nx * 0.013 + Math.random() * 6.28), a = (Math.abs(lit) * strength).toFixed(3);
-        out += `<path d="M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${q[0].toFixed(0)} ${q[1].toFixed(0)}L${r[0].toFixed(0)} ${r[1].toFixed(0)}Z" fill="${lit > 0 ? '#fff' : '#3a332c'}" fill-opacity="${lit > 0 ? a * .9 : a}" stroke="#3a332c" stroke-opacity="${(strength * .35).toFixed(3)}" stroke-width=".8"/>`;
-      };
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const A = P[y][x], B = P[y][x + 1], C = P[y + 1][x], D = P[y + 1][x + 1];
-        if (Math.random() < .5) { tri(A, B, D); tri(A, D, C); } else { tri(A, B, C); tri(B, D, C); }
-      }
-      return out;
-    };
-    const R = Math.min(W, H) * .17;
-    const mk = (cls, inner) => { const d = document.createElement('div'); d.className = 'crumple-crease ' + cls; d.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`; return d; };
-    const crease = mk('c1', facets(7, .9, .22));
-    const crease2 = mk('c2', facets(16, 1, .3));
-    const shade = mk('c3', `<defs><radialGradient id="cr-ball" cx="${cx}" cy="${cy}" r="${R * 1.15}" fx="${cx - R * .35}" fy="${cy - R * .4}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#3a332c" stop-opacity="0"/><stop offset="1" stop-color="#3a332c" stop-opacity=".45"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#cr-ball)"/>`);
-    sheet.append(inner, crease, crease2, shade); document.body.append(sheet);
-    // polygons: the screen edge, a wrinkled mid-shape, then a small ball, all with matching angles
-    const edge = [], mid = [], ball = [];
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2 - Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a);
-      const t = Math.min(dx ? (W / 2) / Math.abs(dx) : 1e9, dy ? (H / 2) / Math.abs(dy) : 1e9);
-      edge.push([cx + dx * t, cy + dy * t]);
-      const m = t * (.5 + Math.random() * .22); mid.push([cx + dx * m, cy + dy * m]);
-      const r = Math.min(W, H) * (.15 + Math.random() * .035); ball.push([cx + dx * r, cy + dy * r]);
-    }
-    const poly = pts => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
-    const ease = 'cubic-bezier(.5,0,.3,1)', T = 720;
-    const a1 = sheet.animate([{ clipPath: poly(edge), transform: 'none' }, { clipPath: poly(mid), transform: 'rotate(-5deg) scale(.95)', offset: .45 }, { clipPath: poly(ball), transform: 'rotate(10deg) scale(.9)' }], { duration: T, easing: ease, fill: 'forwards' });
-    crease.animate([{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1 }], { duration: T, fill: 'forwards' });
-    crease2.animate([{ opacity: 0, transform: 'scale(1.15)' }, { opacity: 0, offset: .25 }, { opacity: 1, transform: 'scale(1)' }], { duration: T, easing: ease, fill: 'forwards' });
-    shade.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: T, fill: 'forwards' });
-    inner.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.75)', opacity: .3, offset: .3 }, { transform: 'scale(.55)', opacity: 0, offset: .5 }, { transform: 'scale(.55)', opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
-    a1.finished.then(() => new Promise(r => setTimeout(r, 90))).then(() => sheet.animate([{ transform: 'rotate(10deg) scale(.9)' }, { transform: `translate(${W * .3}px, ${-H * .06}px) rotate(70deg) scale(.82)`, offset: .35 }, { transform: `translate(${W * .45}px, ${H * .8}px) rotate(170deg) scale(.7)` }], { duration: 520, easing: 'cubic-bezier(.45,0,.7,.6)', fill: 'forwards' }).finished).then(() => { sheet.remove(); busy = false; });
-    return sheet;
+    const sh = document.createElement('i'); sh.className = 'flip-shade';
+    const under = document.createElement('i'); under.className = 'flip-under';
+    leaf.append(page, sh); stage.append(under, leaf); document.body.append(stage);
+    const T = 760, ease = 'cubic-bezier(.45,.05,.25,1)';
+    const a1 = leaf.animate([
+      { transform: 'rotateY(0deg)' },
+      { transform: 'rotateY(-14deg) skewY(-1deg)', offset: .25 },
+      { transform: 'rotateY(-92deg) skewY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' });
+    sh.animate([{ opacity: 0 }, { opacity: .55, offset: .55 }, { opacity: .9 }], { duration: T, easing: ease, fill: 'forwards' });
+    under.animate([{ opacity: 1 }, { opacity: .8, offset: .4 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+    a1.finished.then(() => { stage.remove(); busy = false; });
+    return stage;
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
