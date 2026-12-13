@@ -161,3 +161,5 @@ html.bp .play-tile figure.xray::before,html.bp .play-tile figure.xray::after{opa
 html.bp .play-tile figure::before{top:7px;height:24px;line-height:24px;background-color:#1C4E8A;background-size:calc(100% - 20px) 1px,1px 10px,1px 10px;background-position:center,10px center,calc(100% - 10px) center}
 html.bp .play-tile figure::after{bottom:7px;height:24px;line-height:24px;background:#1C4E8A}
 html.bp .play-tile figure::after{content:attr(data-t)}
+/* pencil cursor: small and static; links, buttons and the Playground keep their own cursors */
+@media (hover:hover) and (pointer:fine){html.bp body{cursor:url(img/cursor-pencil.svg) 2 24,auto}}
