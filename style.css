@@ -1321,3 +1321,9 @@ body.pg-home footer{display:block}
 .life .polaroid img{aspect-ratio:1}
 .life .polaroid:nth-child(4n+1){rotate:-3deg}.life .polaroid:nth-child(4n+2){rotate:2deg;translate:0 12px}.life .polaroid:nth-child(4n+3){rotate:-1deg}.life .polaroid:nth-child(4n){rotate:3deg;translate:0 8px}
 @media (max-width:600px){.life .polaroid{flex:0 0 62%}}
+.sk-photos.one{display:flex;justify-content:center;align-items:center;height:auto}
+.sk-photos .p-big{position:relative;width:min(400px,100%);rotate:2.5deg;padding:12px 12px 40px}
+.sk-photos .p-big img{aspect-ratio:4/5}
+.about-me img{aspect-ratio:3/4}
+.about-me{width:min(260px,100%)}
+@media (max-width:760px){.sk-photos.one{height:auto;justify-content:flex-start}.sk-photos .p-big{width:min(300px,78vw)}}
