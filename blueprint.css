@@ -139,3 +139,5 @@ html.bp .nav .navcta{background:#fff !important;color:#1C4E8A !important;border-
 html.bp .nav .navcta:hover{background:#E3ECF8 !important;color:#1C4E8A !important;border-color:#E3ECF8 !important}
 html.luxe.bp .nav .wrap{border-bottom:2px solid transparent !important;transition:border-color .2s ease-out,box-shadow .2s ease-out}
 html.luxe.bp .nav.bp-sep .wrap{border-bottom-color:#F3F1EA !important;box-shadow:0 1px 0 rgba(28,78,138,.35) !important}
+/* one shared grid origin for every blue sheet, so lines run straight across the nav and sections */
+html.luxe.bp .nav .wrap,html.bp .home-hero,html.bp header.glowbox,html.bp .notebook,html.bp .results .numbers,html.luxe.bp body footer,html.bp .feat,html.bp .about-quote.torn,html.luxe.bp .statband,html.bp .play-label{background-attachment:fixed !important;background-position:0 0 !important}
