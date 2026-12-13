@@ -1,5 +1,4 @@
 /* Blueprint theme: html.bp. Paper drafting sheets with blue blueprint panels. */
-.tblock{display:none}
 html.bp{--bp:#1C4E8A;--bp-d:#153E70;--sheet:#F3F1EA;--card:#FBFAF6;--ink:#15294A;--mut:#4F5E76;--acc:#1C4E8A;--line:rgba(28,78,138,.34);--rule:rgba(28,78,138,.34);--surf:transparent;--paper:transparent;--bl:rgba(28,78,138,.55);--wl:#EEF4FF;--wm:rgba(226,236,255,.76);--wline:rgba(226,236,255,.5);--mono:"IBM Plex Mono",ui-monospace,monospace;
   --gridP:linear-gradient(rgba(28,78,138,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.11) 1px,transparent 1px),linear-gradient(rgba(28,78,138,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.05) 1px,transparent 1px);
   --gridB:linear-gradient(rgba(226,236,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.15) 1px,transparent 1px),linear-gradient(rgba(226,236,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.06) 1px,transparent 1px)}
@@ -88,33 +87,14 @@ html.bp .resume-page{border-radius:1px}
 /* ---------- footer title block ---------- */
 html.luxe.bp body footer{margin:0;border-top:0}
 html.bp footer a,html.luxe.bp body footer .fl-r a{color:var(--ink)}
-html.bp .tblock{display:grid;grid-template-columns:1.6fr 1fr 1fr .7fr 1fr;border:1px solid var(--line);margin-top:22px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-html.bp .tblock>div{padding:9px 12px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;color:var(--ink)}
-html.bp .tblock>div:first-child{border-left:0}
-html.bp .tblock span{color:var(--mut);font-size:9.5px}
-html.bp .tb-sheet b::after{content:"01 HOME"}
-html.bp body:has(main[data-view=work]:not([hidden])) .tb-sheet b::after{content:"02 WORK"}
-html.bp body:has(main[data-view=playground]:not([hidden])) .tb-sheet b::after{content:"03 PLAYGROUND"}
-html.bp body:has(main[data-view=about]:not([hidden])) .tb-sheet b::after{content:"04 ABOUT"}
-html.bp body:has(main[data-view=capstone]:not([hidden])) .tb-sheet b::after{content:"02.1 PRICE CENTER"}
-html.bp body:has(main[data-view=nur]:not([hidden])) .tb-sheet b::after{content:"02.2 NUR"}
-html.bp body:has(main[data-view=tasa]:not([hidden])) .tb-sheet b::after{content:"02.3 TASA"}
-html.bp body:has(main[data-view=pie]:not([hidden])) .tb-sheet b::after{content:"02.4 PIE"}
-html.bp body:has(main[data-view=resume]:not([hidden])) .tb-sheet b::after{content:"05 RESUME"}
-html.bp .tblock b{font-weight:500}
 
 @media (max-width:760px){
   html.bp .home-hero,html.bp header.glowbox{margin:0 6px}
   html.bp .home-hero::before,html.bp header.glowbox::before{inset:8px}
   html.bp .home-hero::after,html.bp header.glowbox::after{width:38px;height:50px;right:18px;bottom:18px}
   html.bp .sk-photos::after{right:-22px}
-  html.bp .tblock{grid-template-columns:1fr 1fr}
-  html.bp .tblock>div{border-left:0;border-top:1px solid var(--line)}
-  html.bp .tblock>div:first-child{grid-column:1/-1;border-top:0}
-  html.bp .tblock>div:nth-child(even){border-right:1px solid var(--line)}
 }
 html.bp .logos{margin-top:clamp(26px,3vw,40px)}
-html.bp .tblock{width:100%}
 html.bp .feat{margin-bottom:12px}
 html.bp .cover-xl,html.bp .cover-xl img{border-radius:2px !important}
 html.bp .cover-xl{outline:1px solid var(--bl);outline-offset:6px}
