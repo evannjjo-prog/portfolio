@@ -1,6 +1,6 @@
 {
-  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art'];
-  const homeSections = ['work', 'graphics', 'about'];
+  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art', 'graphics'];
+  const homeSections = ['work', 'about'];
   const views = document.querySelectorAll('[data-view]');
   const lb = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
@@ -13,13 +13,13 @@
     const h = location.hash.slice(1);
     const view = studies.includes(h) ? h : 'home';
     for (const v of views) v.hidden = v.dataset.view !== view;
-    document.body.className = view === 'home' ? '' : view === 'art' ? 'artpage' : view;
+    document.body.className = view === 'home' ? '' : view === 'art' ? 'artpage' : view === 'graphics' ? 'artpage gfxpage' : view;
     for (const a of document.querySelectorAll('.nav ul a')) {
       const t = a.getAttribute('href').slice(1);
-      if ((view === 'art' && t === 'art') || (view !== 'home' && view !== 'resume' && view !== 'art' && t === 'work') || (view === 'resume' && t === 'about') || (view === 'home' && (t === h || (t === 'home' && !homeSections.includes(h))))) a.setAttribute('aria-current', 'page');
+      if (((view === 'art' || view === 'graphics') && t === view) || (view !== 'home' && view !== 'resume' && view !== 'art' && view !== 'graphics' && t === 'work') || (view === 'resume' && t === 'about') || (view === 'home' && (t === h || (t === 'home' && !homeSections.includes(h))))) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', art: 'Art · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', art: 'Art · Evan Jo', graphics: 'Graphics · Evan Jo' };
     document.title = titles[view];
     if (view === 'home' && homeSections.includes(h)) {
       requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
@@ -383,7 +383,7 @@
     const home = document.querySelector('main[data-view="home"]');
     if (!home || home.hidden) return;
     let id = '';
-    for (const s of ['work', 'graphics', 'about']) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top < innerHeight * .45) id = s; }
+    for (const s of ['work', 'about']) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top < innerHeight * .45) id = s; }
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = 'about';
     for (const a of links) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   };
@@ -399,15 +399,15 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!motion) return;
   // page wipe between views
-  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art'];
-  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', art: '#1E3A5F', home: '#1E3A5F' };
-  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', art: 'Art', home: 'Evan Jo' };
+  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art', 'graphics'];
+  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', art: '#1E3A5F', graphics: '#1E3A5F', home: '#1E3A5F' };
+  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', art: 'Art', graphics: 'Graphics', home: 'Evan Jo' };
   const wipe = document.createElement('div'); wipe.className = 'pagewipe'; wipe.innerHTML = '<span></span>'; document.body.append(wipe);
   let busy = false;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
     const h = a.getAttribute('href').slice(1) || 'home';
-    const cur = document.body.classList.contains('artpage') ? 'art' : views.find(v => document.body.classList.contains(v)) || 'home';
+    const cur = document.body.classList.contains('gfxpage') ? 'graphics' : document.body.classList.contains('artpage') ? 'art' : views.find(v => document.body.classList.contains(v)) || 'home';
     const target = views.includes(h) ? h : 'home';
     if (target === cur) return;
     e.preventDefault(); busy = true;
@@ -532,22 +532,10 @@ document.addEventListener('click', (e) => {
   if (!open) b.scrollIntoView({ block: 'center' });
 });
 
-/* Graphics: show all */
-{
-  const btn = document.querySelector('.gfx-more');
-  if (btn) btn.addEventListener('click', () => {
-    const box = btn.previousElementSibling;
-    const open = box.classList.toggle('all');
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Show fewer' : `Show all ${box.children.length}`;
-    if (!open) document.getElementById('graphics').scrollIntoView();
-  });
-}
-
 /* Art playground: an endless canvas you can drag, scroll or arrow around */
-{
-  const view = document.querySelector('.play-view');
-  const tpl = document.getElementById('play-items');
+for (const sec of document.querySelectorAll('.play')) {
+  const view = sec.querySelector('.play-view');
+  const tpl = sec.querySelector('template');
   if (view && tpl) {
     const world = view.querySelector('.play-world');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
