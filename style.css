@@ -1472,3 +1472,6 @@ html.luxe .nav ul a{padding-inline:0}
 html.luxe .nav .wrap{gap:var(--ng)}
 html.luxe .nav .logo::after{line-height:1;margin-left:1px;translate:0 -.08em}
 @media (max-width:800px){html.luxe .nav{--ng:14px}html.luxe .nav ul{gap:var(--ng)}html.luxe .nav ul a{padding-inline:0}}
+/* all-caps handwritten EVAN JO is wider and shorter, size by height */
+html.luxe .nav .logo-img{height:clamp(24px,2.3vw,34px)}
+@media (max-width:800px){html.luxe .nav .logo-img{height:20px}}
