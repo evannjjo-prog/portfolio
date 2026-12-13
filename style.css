@@ -1265,3 +1265,12 @@ body.artpage #art-pieces .gnav{display:none}
 .play-label h1{font-family:var(--hand);font-weight:700;font-size:44px;line-height:1;color:var(--acc);margin:0 0 4px}
 .play-label p{margin:0;font-size:14.5px;line-height:1.4;color:var(--mut)}
 body.artpage footer{display:none}
+
+/* ===== separate pages (Dec 13): Home, Work, Playground, About ===== */
+body.pg-home main[data-view=home]{min-height:100svh;display:flex;flex-direction:column}
+body.pg-home .sk-hero{flex:1;display:flex;align-items:center}
+body.pg-home .sk-hero>.wrap{width:100%}
+body.pg-home footer{display:none}
+body.pg-work main[data-view=work],body.pg-about main[data-view=about]{padding-top:clamp(84px,9vw,110px)}
+html.luxe body.pg-work #work.band,html.luxe body.pg-about #about.band{margin-top:0}
+body.pg-work .results.band{padding-bottom:clamp(56px,7vw,96px)}

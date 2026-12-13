@@ -1,6 +1,5 @@
 {
-  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art', 'graphics'];
-  const homeSections = ['work', 'about'];
+  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const views = document.querySelectorAll('[data-view]');
   const lb = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
@@ -9,23 +8,20 @@
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('stagger')) setTimeout(() => e.target.classList.add('done'), 900 + e.target.children.length * 80); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
+  const bodyClass = { home: 'pg-home', work: 'pg-work', about: 'pg-about', playground: 'artpage' };
   function route() {
     const h = location.hash.slice(1);
     const view = studies.includes(h) ? h : 'home';
     for (const v of views) v.hidden = v.dataset.view !== view;
-    document.body.className = view === 'home' ? '' : view === 'art' ? 'artpage' : view === 'graphics' ? 'artpage gfxpage' : view;
+    document.body.className = view in bodyClass ? bodyClass[view] : view;
+    const navFor = ['capstone', 'nur', 'pie', 'tasa'].includes(view) ? 'work' : view === 'resume' ? 'about' : view;
     for (const a of document.querySelectorAll('.nav ul a')) {
-      const t = a.getAttribute('href').slice(1);
-      if (((view === 'art' || view === 'graphics') && t === view) || (view !== 'home' && view !== 'resume' && view !== 'art' && view !== 'graphics' && t === 'work') || (view === 'resume' && t === 'about') || (view === 'home' && (t === h || (t === 'home' && !homeSections.includes(h))))) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('href').slice(1) === navFor) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', art: 'Art · Evan Jo', graphics: 'Graphics · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
     document.title = titles[view];
-    if (view === 'home' && homeSections.includes(h)) {
-      requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
     const active = document.querySelector(`[data-view="${view}"]`);
     for (const el of active.querySelectorAll('.reveal:not(.in)')) io.observe(el);
   }
@@ -378,15 +374,7 @@
   addEventListener('resize', () => place(current()));
   new MutationObserver(() => place(current())).observe(ul, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
   // scroll spy on the homepage
-  const spy = () => {
-    nav.classList.toggle('compact', scrollY > 40);
-    const home = document.querySelector('main[data-view="home"]');
-    if (!home || home.hidden) return;
-    let id = '';
-    for (const s of ['work', 'about']) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top < innerHeight * .45) id = s; }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = 'about';
-    for (const a of links) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  };
+  const spy = () => { nav.classList.toggle('compact', scrollY > 40); };
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', () => place(current()));
   addEventListener('hashchange', () => setTimeout(() => { spy(); place(current()); }, 60));
@@ -399,15 +387,15 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!motion) return;
   // page wipe between views
-  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'art', 'graphics'];
-  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', art: '#1E3A5F', graphics: '#1E3A5F', home: '#1E3A5F' };
-  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', art: 'Art', graphics: 'Graphics', home: 'Evan Jo' };
+  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
+  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
+  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
   const wipe = document.createElement('div'); wipe.className = 'pagewipe'; wipe.innerHTML = '<span></span>'; document.body.append(wipe);
   let busy = false;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || busy || e.defaultPrevented) return;
     const h = a.getAttribute('href').slice(1) || 'home';
-    const cur = document.body.classList.contains('gfxpage') ? 'graphics' : document.body.classList.contains('artpage') ? 'art' : views.find(v => document.body.classList.contains(v)) || 'home';
+    const cur = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
     const target = views.includes(h) ? h : 'home';
     if (target === cur) return;
     e.preventDefault(); busy = true;
@@ -541,7 +529,7 @@ for (const sec of document.querySelectorAll('.play')) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = [...tpl.content.querySelectorAll('figure')];
     const S = Math.max(.62, Math.min(1, innerWidth / 1100));
-    const COLS = 5, CWID = Math.round(240 * S), GAP = Math.round(14 * S), PAD = 7;
+    const COLS = figs.length > 30 ? 6 : 5, CWID = Math.round(240 * S), GAP = Math.round(14 * S), PAD = 7;
     // tight masonry: each piece goes in the shortest column, full column width
     const cols = Array.from({ length: COLS }, () => ({ h: 0, items: [] }));
     figs.forEach(f => {
