@@ -566,32 +566,39 @@ for (const sec of document.querySelectorAll('.play')) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = [...tpl.content.querySelectorAll('figure')];
     const S = Math.max(.62, Math.min(1, innerWidth / 1100));
-    const COLS = figs.length > 30 ? 6 : 5, CWID = Math.round(240 * S), GAP = Math.round(14 * S), PAD = 7;
-    // tight masonry: each piece goes in the shortest column, full column width
-    const cols = Array.from({ length: COLS }, () => ({ h: 0, items: [] }));
-    figs.forEach(f => {
-      const img = f.querySelector('img');
-      const h = Math.round((CWID - PAD * 2) * img.height / img.width) + PAD * 2;
-      const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
-      c.items.push({ f, h }); c.h += h + GAP;
-    });
+    const COLS = figs.length > 30 ? 6 : 5, CWID = Math.round(240 * S), GAP = Math.max(8, Math.round(10 * S)), PAD = 7;
+    // tight masonry with even gaps: try many orders and keep the one whose columns end closest together
+    const hs = figs.map(f => { const img = f.querySelector('img'); return Math.round((CWID - PAD * 2) * img.height / img.width) + PAD * 2; });
+    const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    const pack = order => {
+      const cols = Array.from({ length: COLS }, () => ({ h: 0, items: [] }));
+      order.forEach(i => { const c = cols.reduce((a, b) => (b.h < a.h ? b : a)); c.items.push({ f: figs[i], h: hs[i] }); c.h += hs[i] + GAP; });
+      return cols;
+    };
+    let cols = pack(figs.map((_, i) => i)), spread = Infinity, seed = 1;
+    for (let t = 0; t < 400; t++) {
+      const order = figs.map((_, i) => i);
+      if (t) for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd(seed++) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      const c = pack(order), hh = c.map(x => x.h), sp = Math.max(...hh) - Math.min(...hh);
+      if (sp < spread) { spread = sp; cols = c; }
+    }
     const H = Math.max(...cols.map(c => c.h)), W = COLS * (CWID + GAP);
     const tile = document.createElement('div');
     tile.className = 'play-tile';
     tile.style.width = W + 'px'; tile.style.height = H + 'px';
-    const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
     let n = 0;
     cols.forEach((c, ci) => {
-      // spread any leftover height so every column wraps seamlessly
-      const extra = (H - c.h) / c.items.length;
+      // the last few px of difference are taken up by the pieces themselves, so every gap stays the same
+      const slack = H - c.h, k = c.items.length;
       let y = ci % 2 ? Math.round(H * .35) : 0;
-      c.items.forEach(({ f, h }) => {
+      c.items.forEach(({ f, h }, ii) => {
+        const extra = Math.floor(slack / k) + (ii < slack % k ? 1 : 0);
         const fig = f.cloneNode(true);
         fig.style.width = CWID + 'px';
         fig.style.left = ci * (CWID + GAP) + 'px';
-        fig.style.top = Math.round(y % H) + 'px';
+        fig.style.top = (y % H) + 'px';
         fig.style.rotate = ((rnd(++n) - .5) * 3).toFixed(1) + 'deg';
-        { const im = fig.querySelector('img'); fig.dataset.w = im.getAttribute('width'); fig.dataset.h = im.getAttribute('height'); fig.dataset.t = im.alt; }
+        fig.style.height = (h + extra) + 'px'; // exact box height keeps every gap equal
         tile.append(fig); y += h + GAP + extra;
       });
     });
