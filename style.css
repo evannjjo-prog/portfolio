@@ -1438,3 +1438,5 @@ html.luxe body footer .fl-l b i{color:#D9A441}
 html.luxe body footer .fl-r a{color:#F6F2E7}
 html.luxe body footer .fl-r a:hover{color:#D9A441}
 html.luxe body footer small{color:rgba(246,242,231,.6);border-top:1px solid rgba(246,242,231,.16)}
+/* hero greeting in Evan's own handwriting */
+.sk-hi .hi-img{display:block;width:clamp(250px,31vw,450px);height:auto;margin:0 0 0 -.06em}
