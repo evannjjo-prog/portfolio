@@ -163,3 +163,10 @@ html.bp .play-tile figure::after{bottom:7px;height:24px;line-height:24px;backgro
 html.bp .play-tile figure::after{content:attr(data-t)}
 /* pencil cursor everywhere (links and buttons too); only the Playground drag canvas keeps grab */
 @media (hover:hover) and (pointer:fine){html.bp body,html.bp body *{cursor:url(img/cursor-pencil.svg) 2 24,auto !important}html.bp .play-view,html.bp .play-view *{cursor:grab !important}html.bp .play-view.grabbing,html.bp .play-view.grabbing *{cursor:grabbing !important}}
+/* client logo plate on each Selected Work card */
+html.bp .card .clogo{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:center;width:88px;height:58px;padding:0;box-sizing:border-box;background:var(--card);border:1px solid var(--bp);border-radius:1px}
+html.bp .card .clogo img{height:34px;width:auto;border-radius:0 !important;transition:none}
+html.bp .card .clogo-nur img{height:22px}
+html.bp .card .clogo-capstone img,html.bp .card .clogo-pie img{height:40px}
+html.bp .card:hover .clogo img{transform:none !important;scale:1 !important}
+@media (max-width:600px){html.bp .card .clogo{width:70px;height:46px;right:10px;bottom:10px}html.bp .card .clogo img{height:27px}html.bp .card .clogo-nur img{height:17px}html.bp .card .clogo-capstone img,html.bp .card .clogo-pie img{height:32px}}
