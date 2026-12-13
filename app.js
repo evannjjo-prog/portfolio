@@ -647,3 +647,28 @@ for (const sec of document.querySelectorAll('.play')) {
     draw();
   }
 }
+
+// blueprint: show a light line under the nav only while a blue section scrolls beneath it
+(() => {
+  if (!document.documentElement.classList.contains('bp')) return;
+  const nav = document.querySelector('.nav'); if (!nav) return;
+  const BLUE = '.home-hero, header.glowbox, .notebook, .results .numbers, .feat, .about-quote, .statband, .play-label, footer';
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    let on = false;
+    if (scrollY > 2) {
+      const y = nav.getBoundingClientRect().bottom + 3;
+      for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const el = document.elementFromPoint(innerWidth * x, y);
+        if (el && el.closest(BLUE)) { on = true; break; }
+      }
+    }
+    nav.classList.toggle('bp-sep', on);
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(check); };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  addEventListener('hashchange', () => setTimeout(check, 250));
+  check();
+})();
