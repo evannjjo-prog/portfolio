@@ -1181,11 +1181,5 @@ html.luxe .gallery{padding-block:14px 22px}
 /* ===== frontend-design pass (Dec 12): one typeface with character, featured first case study, quieter chrome ===== */
 .hl,.h2-hello .hl{color:inherit!important}
 html.luxe .card h3{letter-spacing:-.015em}
-@media (min-width:900px){
-  html.luxe .cards>.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,3.5vw,52px);align-items:center}
-  html.luxe .cards>.card:first-child .body{padding:0}
-  html.luxe .cards>.card:first-child h3{font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.025em}
-  html.luxe .cards>.card:first-child .body p{font-size:17px}
-}
 html.luxe .card .body p{font-weight:400}
 html.luxe header.glowbox h1,html.luxe .head h2,html.luxe .about h2{font-weight:500;letter-spacing:-.035em}
