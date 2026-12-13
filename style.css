@@ -1429,3 +1429,6 @@ html.luxe body #work.band.tint{background:#FFFEFA}
 .flip{perspective:2600px;perspective-origin:50% 50%}
 .flip-leaf *{animation:none !important;transition:none !important}
 .flip-leaf .reveal{opacity:1 !important;transform:none !important}
+.flip-leaf{box-shadow:none}
+.flip-under{opacity:0;background:linear-gradient(90deg,rgba(30,26,23,.22),rgba(30,26,23,0) 55%)}
+.flip-shade{background:linear-gradient(90deg,rgba(30,26,23,0) 0%,rgba(30,26,23,.06) 50%,rgba(30,26,23,.28) 100%)}

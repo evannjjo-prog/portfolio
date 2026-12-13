@@ -402,13 +402,10 @@
     const sh = document.createElement('i'); sh.className = 'flip-shade';
     const under = document.createElement('i'); under.className = 'flip-under';
     leaf.append(page, sh); stage.append(under, leaf); document.body.append(stage);
-    const T = 760, ease = 'cubic-bezier(.45,.05,.25,1)';
-    const a1 = leaf.animate([
-      { transform: 'rotateY(0deg)' },
-      { transform: 'rotateY(-14deg) skewY(-1deg)', offset: .25 },
-      { transform: 'rotateY(-92deg) skewY(0deg)' }], { duration: T, easing: ease, fill: 'forwards' });
-    sh.animate([{ opacity: 0 }, { opacity: .55, offset: .55 }, { opacity: .9 }], { duration: T, easing: ease, fill: 'forwards' });
-    under.animate([{ opacity: 1 }, { opacity: .8, offset: .4 }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+    const T = 980, ease = 'cubic-bezier(.65,0,.35,1)';
+    const a1 = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)' }], { duration: T, easing: ease, fill: 'forwards' });
+    sh.animate([{ opacity: 0 }, { opacity: .35 }], { duration: T, easing: ease, fill: 'forwards' });
+    under.animate([{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: 0 }], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
     a1.finished.then(() => { stage.remove(); busy = false; });
     return stage;
   };
