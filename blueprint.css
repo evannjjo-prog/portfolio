@@ -137,3 +137,4 @@ html.bp .intro.out{filter:none}
 html.bp .intro::before{display:none}
 html.bp .nav .navcta{background:#fff !important;color:#1C4E8A !important;border-color:#fff !important}
 html.bp .nav .navcta:hover{background:#E3ECF8 !important;color:#1C4E8A !important;border-color:#E3ECF8 !important}
+html.luxe.bp .nav .wrap{border-bottom:2px solid #F3F1EA !important;box-shadow:0 1px 0 rgba(28,78,138,.35) !important}
