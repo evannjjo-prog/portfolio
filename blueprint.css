@@ -135,3 +135,5 @@ html.bp .intro small::before{content:"DWG. 00  |  "}
 html.bp .intro.out{filter:none}
 @media (prefers-reduced-motion:reduce){html.bp .intro::after{clip-path:none;animation:none}html.bp .intro::before{animation:none;background-size:100% 1px,1px 100%}}
 html.bp .intro::before{display:none}
+html.bp .nav .navcta{background:#fff !important;color:#1C4E8A !important;border-color:#fff !important}
+html.bp .nav .navcta:hover{background:#E3ECF8 !important;color:#1C4E8A !important;border-color:#E3ECF8 !important}
