@@ -1205,9 +1205,9 @@ html.luxe header.glowbox h1,html.luxe .head h2,html.luxe .about h2{font-weight:5
 .logos .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px clamp(32px,6vw,84px);padding-block:clamp(14px,2vw,26px) clamp(30px,4vw,48px)}
 .logos .lg{display:inline-flex;align-items:center;min-height:48px;opacity:.72;transition:opacity 180ms ease-out,translate 180ms ease-out}
 .logos .lg:hover{opacity:1;translate:0 -2px;text-decoration:none}
-.logos .lg img{height:40px;width:auto}
-.logos .lg[href="#nur"] img{height:30px}
-.logos .lg-text span{font-size:clamp(17px,1.7vw,21px);font-weight:700;letter-spacing:-.02em;color:#1E2A40;border:1.5px dashed rgba(30,42,64,.35);border-radius:10px;padding:6px 12px}
+.logos .lg img{height:clamp(40px,4vw,54px);width:auto}
+.logos .lg[href="#nur"] img{height:clamp(30px,3vw,40px)}
+.logos .lg-ucsd img,.logos .lg-pie img{height:clamp(44px,4.4vw,60px)}
 
 /* numbers after the work */
 html.luxe .results.band{padding-block:clamp(40px,5vw,72px)}
