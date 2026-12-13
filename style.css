@@ -1419,3 +1419,4 @@ html.luxe body #work.band.tint{background:#FFFEFA}
 .crumple-page > main{display:block}
 .crumple-crease{position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
 .crumple-crease svg{display:block}
+.crumple-crease{mix-blend-mode:normal}

@@ -400,16 +400,28 @@
     for (const el of page.querySelectorAll('[id]')) el.removeAttribute('id');
     page.style.transform = `translateY(${-scrollY}px)`;
     const inner = document.createElement('div'); inner.className = 'crumple-page'; inner.append(page);
-    // crease lines
-    let lines = '';
-    for (let i = 0; i < 16; i++) {
-      const a = Math.random() * Math.PI, x = cx + (Math.random() - .5) * W * .8, y = cy + (Math.random() - .5) * H * .8, L = Math.max(W, H);
-      const x1 = x - Math.cos(a) * L, y1 = y - Math.sin(a) * L, x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L, mx = x + (Math.random() - .5) * 120, my = y + (Math.random() - .5) * 120;
-      lines += `<polyline points="${x1},${y1} ${mx},${my} ${x2},${y2}" stroke="rgba(30,26,23,.16)" stroke-width="1.4" fill="none"/><polyline points="${x1 + 1.5},${y1 + 1.5} ${mx + 1.5},${my + 1.5} ${x2 + 1.5},${y2 + 1.5}" stroke="rgba(255,255,255,.7)" stroke-width="1.2" fill="none"/>`;
-    }
-    const crease = document.createElement('div'); crease.className = 'crumple-crease';
-    crease.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="cr-shade"><stop offset="0" stop-color="rgba(30,26,23,0)"/><stop offset="1" stop-color="rgba(30,26,23,.28)"/></radialGradient></defs>${lines}<rect width="${W}" height="${H}" fill="url(#cr-shade)"/></svg>`;
-    sheet.append(inner, crease); document.body.append(sheet);
+    // crumpled paper facets: a jittered triangle mesh, each facet lit or shaded like folded paper
+    const facets = (cols, jit, strength) => {
+      const rows = Math.round(cols * H / W), cw = W / cols, ch = H / rows, P = [];
+      for (let y = 0; y <= rows; y++) { P[y] = []; for (let x = 0; x <= cols; x++) P[y][x] = [x * cw + (x && x < cols ? (Math.random() - .5) * cw * jit : 0), y * ch + (y && y < rows ? (Math.random() - .5) * ch * jit : 0)]; }
+      let out = '';
+      const tri = (p, q, r) => {
+        const nx = (q[1] - p[1]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[1] - p[1]);
+        const lit = Math.sin(nx * 0.013 + Math.random() * 6.28), a = (Math.abs(lit) * strength).toFixed(3);
+        out += `<path d="M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${q[0].toFixed(0)} ${q[1].toFixed(0)}L${r[0].toFixed(0)} ${r[1].toFixed(0)}Z" fill="${lit > 0 ? '#fff' : '#3a332c'}" fill-opacity="${lit > 0 ? a * .9 : a}" stroke="#3a332c" stroke-opacity="${(strength * .35).toFixed(3)}" stroke-width=".8"/>`;
+      };
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const A = P[y][x], B = P[y][x + 1], C = P[y + 1][x], D = P[y + 1][x + 1];
+        if (Math.random() < .5) { tri(A, B, D); tri(A, D, C); } else { tri(A, B, C); tri(B, D, C); }
+      }
+      return out;
+    };
+    const R = Math.min(W, H) * .17;
+    const mk = (cls, inner) => { const d = document.createElement('div'); d.className = 'crumple-crease ' + cls; d.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`; return d; };
+    const crease = mk('c1', facets(7, .9, .22));
+    const crease2 = mk('c2', facets(16, 1, .3));
+    const shade = mk('c3', `<defs><radialGradient id="cr-ball" cx="${cx}" cy="${cy}" r="${R * 1.15}" fx="${cx - R * .35}" fy="${cy - R * .4}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#3a332c" stop-opacity="0"/><stop offset="1" stop-color="#3a332c" stop-opacity=".45"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#cr-ball)"/>`);
+    sheet.append(inner, crease, crease2, shade); document.body.append(sheet);
     // polygons: the screen edge, a wrinkled mid-shape, then a small ball, all with matching angles
     const edge = [], mid = [], ball = [];
     for (let i = 0; i < N; i++) {
@@ -420,11 +432,13 @@
       const r = Math.min(W, H) * (.15 + Math.random() * .035); ball.push([cx + dx * r, cy + dy * r]);
     }
     const poly = pts => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
-    const ease = 'cubic-bezier(.55,0,.35,1)';
-    const a1 = sheet.animate([{ clipPath: poly(edge), transform: 'none' }, { clipPath: poly(mid), transform: 'rotate(-4deg) scale(.96)', offset: .45 }, { clipPath: poly(ball), transform: 'rotate(8deg) scale(.9)' }], { duration: 380, easing: ease, fill: 'forwards' });
-    crease.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
-    inner.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.7)', opacity: .35, offset: .3 }, { transform: 'scale(.5)', opacity: 0, offset: .55 }, { transform: 'scale(.5)', opacity: 0 }], { duration: 380, easing: ease, fill: 'forwards' });
-    a1.finished.then(() => sheet.animate([{ transform: 'rotate(8deg) scale(.9)', opacity: 1 }, { transform: `translate(${W * .38}px, ${H * .75}px) rotate(160deg) scale(.7)`, opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished).then(() => { sheet.remove(); busy = false; });
+    const ease = 'cubic-bezier(.5,0,.3,1)', T = 720;
+    const a1 = sheet.animate([{ clipPath: poly(edge), transform: 'none' }, { clipPath: poly(mid), transform: 'rotate(-5deg) scale(.95)', offset: .45 }, { clipPath: poly(ball), transform: 'rotate(10deg) scale(.9)' }], { duration: T, easing: ease, fill: 'forwards' });
+    crease.animate([{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1 }], { duration: T, fill: 'forwards' });
+    crease2.animate([{ opacity: 0, transform: 'scale(1.15)' }, { opacity: 0, offset: .25 }, { opacity: 1, transform: 'scale(1)' }], { duration: T, easing: ease, fill: 'forwards' });
+    shade.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: T, fill: 'forwards' });
+    inner.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.75)', opacity: .3, offset: .3 }, { transform: 'scale(.55)', opacity: 0, offset: .5 }, { transform: 'scale(.55)', opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+    a1.finished.then(() => new Promise(r => setTimeout(r, 90))).then(() => sheet.animate([{ transform: 'rotate(10deg) scale(.9)' }, { transform: `translate(${W * .3}px, ${-H * .06}px) rotate(70deg) scale(.82)`, offset: .35 }, { transform: `translate(${W * .45}px, ${H * .8}px) rotate(170deg) scale(.7)` }], { duration: 520, easing: 'cubic-bezier(.45,0,.7,.6)', fill: 'forwards' }).finished).then(() => { sheet.remove(); busy = false; });
     return sheet;
   };
   document.addEventListener('click', e => {
