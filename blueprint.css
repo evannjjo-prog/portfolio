@@ -142,17 +142,3 @@ html.luxe.bp .nav.bp-sep .wrap{border-bottom-color:#F3F1EA !important;box-shadow
 /* one shared grid origin for every blue sheet, so lines run straight across the nav and sections */
 html.luxe.bp .nav .wrap,html.bp .home-hero,html.bp header.glowbox,html.bp .notebook,html.bp .results .numbers,html.luxe.bp body footer,html.bp .feat,html.bp .about-quote.torn,html.luxe.bp .statband,html.bp .play-label{background-attachment:fixed !important;background-position:0 0 !important}
 html.bp .feat::after{background:#F3F1EA !important;color:#1C4E8A !important;border:1.5px solid #1C4E8A !important;line-height:25px}
-
-/* Playground: blueprint grid that moves with the canvas, pick up and snap pieces */
-html.bp .play{background:var(--sheet)}
-html.bp .play-view{background-image:linear-gradient(rgba(28,78,138,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.16) 1px,transparent 1px),linear-gradient(rgba(28,78,138,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-html.bp .play-tile figure{transition:scale .18s ease-out,box-shadow .18s ease-out}
-html.bp .play-tile figure.lifted{scale:1.04;box-shadow:0 22px 40px -18px rgba(21,41,74,.45) !important;cursor:grabbing;z-index:50 !important}
-html.bp .play-tile figure.settle{transition:left .2s cubic-bezier(.2,.8,.2,1),top .2s cubic-bezier(.2,.8,.2,1),scale .18s ease-out}
-html.bp .play-view.holding{cursor:grabbing}
-.play-ghost{position:absolute;border:1.5px dashed #1C4E8A;background:rgba(28,78,138,.06);pointer-events:none;z-index:4}
-.play-dim{position:absolute;margin-top:-26px;height:14px;pointer-events:none;z-index:60;text-align:center;font:500 10.5px/14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#1C4E8A;white-space:nowrap;
-  background:linear-gradient(#1C4E8A,#1C4E8A) 0 0/1px 100% no-repeat,linear-gradient(#1C4E8A,#1C4E8A) 100% 0/1px 100% no-repeat}
-.play-dim::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#1C4E8A;z-index:-1}
-.play-dim{display:flex;justify-content:center;isolation:isolate}
-.play-dim span{background:#F3F1EA;padding:0 6px}

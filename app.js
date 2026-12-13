@@ -575,8 +575,7 @@ for (const sec of document.querySelectorAll('.play')) {
       const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
       c.items.push({ f, h }); c.h += h + GAP;
     });
-    const G = 24; // blueprint grid step: tiles are whole grid cells so pieces can snap
-    const H = Math.ceil(Math.max(...cols.map(c => c.h)) / G) * G, W = Math.ceil(COLS * (CWID + GAP) / G) * G;
+    const H = Math.max(...cols.map(c => c.h)), W = COLS * (CWID + GAP);
     const tile = document.createElement('div');
     tile.className = 'play-tile';
     tile.style.width = W + 'px'; tile.style.height = H + 'px';
@@ -592,7 +591,6 @@ for (const sec of document.querySelectorAll('.play')) {
         fig.style.left = ci * (CWID + GAP) + 'px';
         fig.style.top = Math.round(y % H) + 'px';
         fig.style.rotate = ((rnd(++n) - .5) * 3).toFixed(1) + 'deg';
-        fig.dataset.i = n;
         tile.append(fig); y += h + GAP + extra;
       });
     });
@@ -607,65 +605,27 @@ for (const sec of document.querySelectorAll('.play')) {
     const draw = () => {
       const ox = ((px % W) + W) % W - W, oy = ((py % H) + H) % H - H;
       world.style.transform = `translate3d(${ox}px,${oy}px,0)`;
-      view.style.backgroundPosition = `${ox}px ${oy}px`;
     };
     const glide = () => {
       vx *= .93; vy *= .93; px += vx; py += vy; draw();
       raf = Math.abs(vx) + Math.abs(vy) > .2 ? requestAnimationFrame(glide) : 0;
     };
     let down = null, moved = 0, last = null;
-    // pick up a piece: hold it for a moment, drag it around, and it snaps onto the grid
-    let held = null, holdT = 0, zTop = 5;
-    const ghost = document.createElement('div'); ghost.className = 'play-ghost'; ghost.setAttribute('aria-hidden', 'true');
-    const dim = document.createElement('div'); dim.className = 'play-dim'; dim.setAttribute('aria-hidden', 'true');
-    const snap = v => Math.round(v / G) * G;
-    const showGuides = () => {
-      const f = held.fig, l = parseFloat(f.style.left), t = parseFloat(f.style.top);
-      const sl = snap(l), st = snap(t), w = f.offsetWidth, h = f.offsetHeight;
-      Object.assign(ghost.style, { left: sl + 'px', top: st + 'px', width: w + 'px', height: h + 'px' });
-      dim.style.left = sl + 'px'; dim.style.top = st + 'px'; dim.style.width = w + 'px';
-      dim.innerHTML = `<span>W ${w} · H ${h} · X ${sl / G} Y ${st / G}</span>`;
-    };
-    const pickUp = (fig) => {
-      held = { fig, tile: fig.parentElement };
-      moved = 99; view.classList.add('holding');
-      fig.classList.add('lifted'); fig.style.zIndex = ++zTop;
-      held.tile.append(ghost, dim); showGuides();
-    };
-    const drop = () => {
-      const f = held.fig, l = snap(parseFloat(f.style.left)), t = snap(parseFloat(f.style.top));
-      f.classList.remove('lifted'); f.classList.add('settle');
-      f.style.left = l + 'px'; f.style.top = t + 'px';
-      setTimeout(() => f.classList.remove('settle'), 220);
-      // keep every copy of the endless canvas in sync
-      for (const c of world.querySelectorAll(`figure[data-i="${f.dataset.i}"]`)) { c.style.left = l + 'px'; c.style.top = t + 'px'; c.style.zIndex = zTop; }
-      ghost.remove(); dim.remove(); view.classList.remove('holding'); held = null;
-    };
     view.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       cancelAnimationFrame(raf); raf = 0;
       down = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; vx = vy = 0;
       view.setPointerCapture(e.pointerId); view.classList.add('grabbing');
-      const fig = e.target.closest('.play-tile figure');
-      clearTimeout(holdT);
-      if (fig) holdT = setTimeout(() => { if (down && moved <= 6) pickUp(fig); }, e.pointerType === 'mouse' ? 160 : 260);
     });
     view.addEventListener('pointermove', e => {
       if (!down) return;
       const dx = e.clientX - last.x, dy = e.clientY - last.y, now = performance.now(), dt = Math.max(1, now - last.t);
-      if (held) {
-        const f = held.fig;
-        f.style.left = parseFloat(f.style.left) + dx + 'px'; f.style.top = parseFloat(f.style.top) + dy + 'px';
-        last = { x: e.clientX, y: e.clientY, t: now }; showGuides(); return;
-      }
       px += dx; py += dy; moved += Math.abs(dx) + Math.abs(dy);
       vx = dx * 16 / dt; vy = dy * 16 / dt;
       last = { x: e.clientX, y: e.clientY, t: now }; draw();
     });
     const up = () => {
-      clearTimeout(holdT);
       if (!down) return; down = null; view.classList.remove('grabbing');
-      if (held) { drop(); return; }
       if (!reduce && moved > 6) raf = requestAnimationFrame(glide);
     };
     view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
