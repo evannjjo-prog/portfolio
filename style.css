@@ -1309,3 +1309,15 @@ body.pg-home footer{display:block}
 .t-about .polaroid:nth-child(1){left:10%;top:12%;rotate:-5deg;z-index:2}
 .t-about .polaroid:nth-child(2){right:10%;top:20%;rotate:5deg}
 @media (max-width:800px){.feat{grid-template-columns:1fr}.feat-body{padding:4px 8px 10px}.tiles{grid-template-columns:1fr}}
+
+/* personal photos (Dec 13) */
+.sk-photos .p-back img{aspect-ratio:3/4}
+.sk-photos .p-back{width:42%;left:6%;top:14%}
+.about-me{width:min(320px,100%);rotate:3deg;margin:0 0 34px;padding:9px 9px 26px}
+.about-me img{aspect-ratio:4/3}
+.life{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;padding:22px clamp(20px,6vw,90px) 30px;scroll-snap-type:x proximity;scrollbar-width:none}
+.life::-webkit-scrollbar{display:none}
+.life .polaroid{flex:0 0 clamp(190px,19vw,250px);scroll-snap-align:center}
+.life .polaroid img{aspect-ratio:1}
+.life .polaroid:nth-child(4n+1){rotate:-3deg}.life .polaroid:nth-child(4n+2){rotate:2deg;translate:0 12px}.life .polaroid:nth-child(4n+3){rotate:-1deg}.life .polaroid:nth-child(4n){rotate:3deg;translate:0 8px}
+@media (max-width:600px){.life .polaroid{flex:0 0 62%}}
