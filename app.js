@@ -31,7 +31,7 @@
   }
 
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.zoom, .grid img, .gallery img, .gfx img');
+    const img = e.target.closest('.zoom, .grid img, .gallery img, .gfx img, .play img');
     if (img && !img.closest('a')) {
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt;
@@ -542,4 +542,89 @@ document.addEventListener('click', (e) => {
     btn.textContent = open ? 'Show fewer' : `Show all ${box.children.length}`;
     if (!open) document.getElementById('graphics').scrollIntoView();
   });
+}
+
+/* Art playground: an endless canvas you can drag, scroll or arrow around */
+{
+  const view = document.querySelector('.play-view');
+  const tpl = document.getElementById('play-items');
+  if (view && tpl) {
+    const world = view.querySelector('.play-world');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const figs = [...tpl.content.querySelectorAll('figure')];
+    const S = Math.max(.62, Math.min(1, innerWidth / 1100));
+    const COLS = 5, CW = Math.round(340 * S), CH = Math.round(380 * S);
+    const rows = Math.ceil(figs.length / COLS);
+    const W = COLS * CW, H = rows * CH;
+    // one tile, laid out once: each piece sits in a cell with a little jitter and tilt
+    const tile = document.createElement('div');
+    tile.className = 'play-tile';
+    tile.style.width = W + 'px'; tile.style.height = H + 'px';
+    const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    figs.forEach((f, i) => {
+      const fig = f.cloneNode(true);
+      const img = fig.querySelector('img');
+      const r = img.width / img.height;
+      const maxW = 250 * S, maxH = 290 * S;
+      const w = Math.round(r >= maxW / maxH ? maxW : maxH * r);
+      const col = i % COLS, row = Math.floor(i / COLS);
+      const stagger = col % 2 ? CH / 2 : 0;
+      fig.style.width = w + 'px';
+      fig.style.left = Math.round(col * CW + (CW - w) / 2 + (rnd(i) - .5) * 40 * S) + 'px';
+      fig.style.top = Math.round((row * CH + stagger + (30 + rnd(i + 7) * 30) * S) % H) + 'px';
+      fig.style.rotate = ((rnd(i + 3) - .5) * 7).toFixed(1) + 'deg';
+      tile.append(fig);
+    });
+    // a 3x3 block of tiles; panning wraps by one tile so the edge never shows
+    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) {
+      const t = tile.cloneNode(true);
+      t.style.left = x * W + 'px'; t.style.top = y * H + 'px';
+      if (x || y) t.setAttribute('aria-hidden', 'true'), t.querySelectorAll('img').forEach(im => im.alt = '');
+      world.append(t);
+    }
+    let px = -W / 2 + 40, py = -H / 3, vx = 0, vy = 0, raf = 0;
+    const draw = () => {
+      const ox = ((px % W) + W) % W - W, oy = ((py % H) + H) % H - H;
+      world.style.transform = `translate3d(${ox}px,${oy}px,0)`;
+    };
+    const glide = () => {
+      vx *= .93; vy *= .93; px += vx; py += vy; draw();
+      raf = Math.abs(vx) + Math.abs(vy) > .2 ? requestAnimationFrame(glide) : 0;
+    };
+    let down = null, moved = 0, last = null;
+    view.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      cancelAnimationFrame(raf); raf = 0;
+      down = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; vx = vy = 0;
+      view.setPointerCapture(e.pointerId); view.classList.add('grabbing');
+    });
+    view.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - last.x, dy = e.clientY - last.y, now = performance.now(), dt = Math.max(1, now - last.t);
+      px += dx; py += dy; moved += Math.abs(dx) + Math.abs(dy);
+      vx = dx * 16 / dt; vy = dy * 16 / dt;
+      last = { x: e.clientX, y: e.clientY, t: now }; draw();
+    });
+    const up = () => {
+      if (!down) return; down = null; view.classList.remove('grabbing');
+      if (!reduce && moved > 6) raf = requestAnimationFrame(glide);
+    };
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    // a drag shouldn't open the lightbox
+    view.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+    view.addEventListener('wheel', e => {
+      e.preventDefault(); cancelAnimationFrame(raf); raf = 0;
+      const k = e.deltaMode === 1 ? 32 : 1;
+      px -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * k;
+      if (!(e.shiftKey && !e.deltaX)) py -= e.deltaY * k;
+      draw();
+    }, { passive: false });
+    view.addEventListener('keydown', e => {
+      const step = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[e.key];
+      if (!step) return; e.preventDefault(); px += step[0]; py += step[1]; draw();
+    });
+    addEventListener('resize', draw);
+    addEventListener('hashchange', () => setTimeout(draw, 60));
+    draw();
+  }
 }
