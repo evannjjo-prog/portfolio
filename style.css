@@ -1440,3 +1440,10 @@ html.luxe body footer .fl-r a:hover{color:#D9A441}
 html.luxe body footer small{color:rgba(246,242,231,.6);border-top:1px solid rgba(246,242,231,.16)}
 /* hero greeting in Evan's own handwriting */
 .sk-hi .hi-img{display:block;width:clamp(250px,31vw,450px);height:auto;margin:0 0 0 -.06em}
+/* page headings in all caps */
+html.luxe .notebook h2,html.luxe #work .head h2,html.luxe .play-label h1{text-transform:uppercase;letter-spacing:.01em}
+html.luxe .play-label h1{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:500;font-size:34px;color:var(--ink)}
+/* logo row in site navy */
+html.luxe .logos .lg{opacity:1}
+html.luxe .logos .lg:hover{opacity:.8}
+html.luxe .s-logos{color:#1E3A5F}
