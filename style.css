@@ -1258,7 +1258,7 @@ body.artpage #art-pieces .gnav{display:none}
 .play-view:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
 .play-world{position:absolute;left:0;top:0;will-change:transform}
 .play-tile{position:absolute}
-.play-tile figure{position:absolute;margin:0;background:#fff;padding:8px;box-shadow:0 1px 2px rgba(19,23,21,.12),0 16px 30px -18px rgba(19,23,21,.4);transition:rotate .2s ease-out,scale .2s ease-out}
+.play-tile figure{position:absolute;margin:0;background:#fff;padding:7px;box-shadow:0 1px 2px rgba(19,23,21,.12),0 16px 30px -18px rgba(19,23,21,.4);transition:rotate .2s ease-out,scale .2s ease-out}
 .play-tile img{display:block;width:100%;height:auto;pointer-events:auto;-webkit-user-drag:none}
 @media (hover:hover){.play-view:not(.grabbing) .play-tile figure:hover{rotate:0deg!important;scale:1.03;z-index:2;cursor:zoom-in}}
 .play-label{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(16px,4vw,40px);z-index:3;background:#fff;border-radius:18px;padding:14px 18px 16px;max-width:300px;box-shadow:0 18px 40px -24px rgba(19,23,21,.45);pointer-events:none}

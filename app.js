@@ -553,30 +553,36 @@ document.addEventListener('click', (e) => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = [...tpl.content.querySelectorAll('figure')];
     const S = Math.max(.62, Math.min(1, innerWidth / 1100));
-    const COLS = 5, CW = Math.round(340 * S), CH = Math.round(380 * S);
-    const rows = Math.ceil(figs.length / COLS);
-    const W = COLS * CW, H = rows * CH;
-    // one tile, laid out once: each piece sits in a cell with a little jitter and tilt
+    const COLS = 5, CWID = Math.round(240 * S), GAP = Math.round(14 * S), PAD = 7;
+    // tight masonry: each piece goes in the shortest column, full column width
+    const cols = Array.from({ length: COLS }, () => ({ h: 0, items: [] }));
+    figs.forEach(f => {
+      const img = f.querySelector('img');
+      const h = Math.round((CWID - PAD * 2) * img.height / img.width) + PAD * 2;
+      const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
+      c.items.push({ f, h }); c.h += h + GAP;
+    });
+    const H = Math.max(...cols.map(c => c.h)), W = COLS * (CWID + GAP);
     const tile = document.createElement('div');
     tile.className = 'play-tile';
     tile.style.width = W + 'px'; tile.style.height = H + 'px';
     const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
-    figs.forEach((f, i) => {
-      const fig = f.cloneNode(true);
-      const img = fig.querySelector('img');
-      const r = img.width / img.height;
-      const maxW = 250 * S, maxH = 290 * S;
-      const w = Math.round(r >= maxW / maxH ? maxW : maxH * r);
-      const col = i % COLS, row = Math.floor(i / COLS);
-      const stagger = col % 2 ? CH / 2 : 0;
-      fig.style.width = w + 'px';
-      fig.style.left = Math.round(col * CW + (CW - w) / 2 + (rnd(i) - .5) * 40 * S) + 'px';
-      fig.style.top = Math.round((row * CH + stagger + (30 + rnd(i + 7) * 30) * S) % H) + 'px';
-      fig.style.rotate = ((rnd(i + 3) - .5) * 7).toFixed(1) + 'deg';
-      tile.append(fig);
+    let n = 0;
+    cols.forEach((c, ci) => {
+      // spread any leftover height so every column wraps seamlessly
+      const extra = (H - c.h) / c.items.length;
+      let y = ci % 2 ? Math.round(H * .35) : 0;
+      c.items.forEach(({ f, h }) => {
+        const fig = f.cloneNode(true);
+        fig.style.width = CWID + 'px';
+        fig.style.left = ci * (CWID + GAP) + 'px';
+        fig.style.top = Math.round(y % H) + 'px';
+        fig.style.rotate = ((rnd(++n) - .5) * 3).toFixed(1) + 'deg';
+        tile.append(fig); y += h + GAP + extra;
+      });
     });
-    // a 3x3 block of tiles; panning wraps by one tile so the edge never shows
-    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) {
+    // tiles around the viewport; panning wraps by one tile so the edge never shows
+    for (let y = -1; y <= 2; y++) for (let x = -1; x <= 2; x++) {
       const t = tile.cloneNode(true);
       t.style.left = x * W + 'px'; t.style.top = y * H + 'px';
       if (x || y) t.setAttribute('aria-hidden', 'true'), t.querySelectorAll('img').forEach(im => im.alt = '');
