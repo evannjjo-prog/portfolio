@@ -172,3 +172,21 @@ html.bp .card:hover .clogo img{transform:none !important;scale:1 !important}
 @media (max-width:600px){html.bp .card .clogo{width:70px;height:46px;right:10px;bottom:10px}html.bp .card .clogo img{height:27px}html.bp .card .clogo-nur img{height:17px}html.bp .card .clogo-capstone img,html.bp .card .clogo-pie img{height:32px}}
 /* roomier text inside the Work cards */
 html.luxe.bp .card .body{padding:24px clamp(20px,2.6vw,32px) 28px}
+/* case study stat bands: blue sheet on every case study (the per-project tints were overriding it) */
+html.luxe.bp body .statband{background-color:var(--bp) !important}
+html.luxe.bp .statband .stat{background:transparent !important}
+html.luxe.bp .statband h2,html.luxe.bp .statband .stat strong,html.luxe.bp .statband .stat span{color:var(--ink) !important}
+html.luxe.bp .statband .stat span,html.luxe.bp .statband p:not(.stat *){color:var(--mut) !important}
+/* mobile pass */
+@media (max-width:600px){
+  html.bp .intro small{width:max-content;max-width:calc(100vw - 48px);text-align:center;font-size:10px;letter-spacing:.12em;white-space:nowrap}
+  html.bp .notebook{padding-left:clamp(24px,7vw,32px) !important;padding-right:clamp(24px,7vw,32px) !important}
+  html.bp .results .numbers{padding:30px 22px !important}
+  html.bp .results .numbers li{padding-right:12px !important}
+  html.bp .results .numbers li:nth-child(even){padding-left:16px !important}
+  html.luxe.bp .results .numbers li:nth-child(odd){border-left:0 !important;padding-left:0 !important}
+  html.bp .results .numbers span{font-size:14px}
+  html.luxe.bp .nav .wrap{--ng:14px}
+  html.bp .sk-photos::after{right:-24px}
+}
+@media (max-width:380px){html.luxe.bp .nav .wrap{--ng:10px}html.bp .intro small{font-size:9px}}
