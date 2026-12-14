@@ -192,7 +192,8 @@ html.luxe.bp .statband .stat span,html.luxe.bp .statband p:not(.stat *){color:va
 @media (max-width:380px){html.luxe.bp .nav .wrap{--ng:10px}html.bp .intro small{font-size:9px}}
 /* keep the handwritten name level with the nav links */
 html.luxe.bp .nav .logo{min-height:0 !important;align-self:center;translate:0 -2px}
-/* circle only on "real", no underline */
-html.bp .sk-hi .hl::after{display:none !important}
+/* "real": underline only (Evan removed the circle) */
+html.bp .sk-hi .hl::after{background:#EEF4FF !important}
 /* text-heavy blue boxes: plain blue, no grid, so the copy reads cleanly */
 html.bp .feat,html.bp .about-quote.torn,html.bp .notebook,html.bp .results .numbers,html.luxe.bp .statband{background-image:none !important}
+html.bp .sk-hi .peek{margin:0}
