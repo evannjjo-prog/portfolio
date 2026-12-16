@@ -201,3 +201,5 @@ html.bp .sk-hi .peek{margin:0}
 html.bp .decisions,html.bp .decisions:has(>li:nth-child(4)){display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px}
 html.bp .decisions li{padding:28px clamp(20px,2.6vw,36px) !important;border-top:1px solid var(--bl) !important;border-bottom:1px solid var(--bl) !important;align-items:start}
 html.bp .decisions h3{line-height:1.2;margin-top:-.1em !important}
+/* card-expand cover: flat blueprint blue (the old paper texture repainted every frame) */
+html.bp .grow{background:#1C4E8A;will-change:clip-path,opacity}
