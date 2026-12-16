@@ -225,3 +225,15 @@ html.bp .home-hero .sketch-clear:hover{background:#EEF4FF;color:#1C4E8A}
 html.bp .scrawl::before,html.bp .hand-tag::before{content:none}
 html.bp .scrawl{font-size:16px;letter-spacing:.14em;font-weight:600;color:var(--ink) !important}
 @media (max-width:600px){html.bp .scrawl{font-size:13px}}
+/* site check, Dec 16 */
+/* Resume heading matches the other page headings (SELECTED WORK, ABOUT, PLAYGROUND) */
+html.bp .resume-view h1{font-size:clamp(40px,5.2vw,68px);font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+/* Work tile: two even rows of photos */
+html.bp .t-work{grid-template-rows:1fr 1fr}
+html.bp .t-work img{min-height:0}
+/* About photos: on wider screens show all six in a tidy grid lined up with the page, instead of a strip cut off at the edge */
+@media (min-width:601px){
+  html.bp .life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,36px);max-width:1056px;margin-inline:auto;padding:22px clamp(20px,4vw,0px) 30px;overflow:visible}
+  html.bp .life .polaroid{width:auto;flex:none;translate:none !important}
+  html.bp .s-life{max-width:1056px;margin-inline:auto;padding-inline:clamp(20px,4vw,0px)}
+}
