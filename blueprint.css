@@ -207,3 +207,11 @@ html.bp .grow{background:#1C4E8A;will-change:clip-path,opacity}
 html.bp .rail.show.over-blue{opacity:0;pointer-events:none}
 html.bp .rail a,html.bp .rail ol{transition:color .2s,border-color .2s}
 html.bp footer .fl-l span{text-wrap:balance}
+/* hero sketch layer (mouse only) */
+html.bp .home-hero .sketch{position:absolute;inset:0;z-index:3;pointer-events:none}
+html.bp .home-hero .sketch-hint{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(14px,2vw,22px);z-index:4;margin:0;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(226,236,255,.6);display:flex;gap:14px;align-items:center;user-select:none}
+html.bp .home-hero .sketch-clear{font:inherit;letter-spacing:inherit;text-transform:inherit;color:#EEF4FF;background:none;border:1px solid rgba(226,236,255,.5);padding:5px 8px;opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+html.bp .home-hero .sketch-hint.has .sketch-clear{opacity:1;pointer-events:auto}
+html.bp .home-hero .sketch-clear:hover{background:rgba(238,244,255,.12)}
+html.bp .home-hero .sketch-clear:active{scale:.97}
+html.bp .home-hero.drawing{user-select:none;-webkit-user-select:none}

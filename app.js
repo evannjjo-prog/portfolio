@@ -693,3 +693,57 @@ for (const sec of document.querySelectorAll('.play')) {
   addEventListener('hashchange', () => setTimeout(check, 250));
   check();
 })();
+
+/* Hero sketch: with a mouse, drag on the blue hero to draw in white graphite.
+   Links and the "real" tooltip still work; touch scrolling is untouched. */
+(() => {
+  const hero = document.querySelector('.home-hero');
+  if (!hero || !document.documentElement.classList.contains('bp')) return;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  hero.style.position = 'relative';
+  const cv = document.createElement('canvas'); cv.className = 'sketch'; cv.setAttribute('aria-hidden', 'true');
+  const hint = document.createElement('p'); hint.className = 'sketch-hint'; hint.setAttribute('aria-hidden', 'true');
+  hint.innerHTML = 'Drag to sketch <button type="button" class="sketch-clear">Erase</button>';
+  hero.append(cv, hint);
+  const ctx = cv.getContext('2d');
+  const strokes = []; let cur = null;
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), r = hero.getBoundingClientRect();
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+    ctx.setTransform(d, 0, 0, d, 0, 0); redraw();
+  };
+  // graphite: a soft main line plus a faint, slightly offset grain line
+  const seg = (a, b) => {
+    const dist = Math.hypot(b.x - a.x, b.y - a.y), w = Math.max(1.1, 2.2 - dist / 18);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(238,244,255,.82)'; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.strokeStyle = 'rgba(238,244,255,.25)'; ctx.lineWidth = w * .6;
+    const j = () => (Math.random() - .5) * 1.6;
+    ctx.beginPath(); ctx.moveTo(a.x + j(), a.y + j()); ctx.lineTo(b.x + j(), b.y + j()); ctx.stroke();
+  };
+  const redraw = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    strokes.forEach(s => { for (let i = 1; i < s.length; i++) seg(s[i - 1], s[i]); });
+  };
+  const pt = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  hero.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.pointerType !== 'mouse' || e.target.closest('a, button, .peek')) return;
+    e.preventDefault();
+    cur = [pt(e)]; strokes.push(cur); hero.setPointerCapture(e.pointerId); hero.classList.add('drawing');
+  });
+  hero.addEventListener('pointermove', e => {
+    if (!cur) return;
+    const p = pt(e), last = cur[cur.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) < 1.5) return;
+    cur.push(p); seg(last, p); hint.classList.add('has');
+  });
+  const end = () => { cur = null; hero.classList.remove('drawing'); };
+  hero.addEventListener('pointerup', end); hero.addEventListener('pointercancel', end);
+  hint.querySelector('.sketch-clear').addEventListener('click', () => {
+    strokes.length = 0; hint.classList.remove('has');
+    cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' }).finished.then(redraw);
+  });
+  new ResizeObserver(fit).observe(hero); fit();
+})();
