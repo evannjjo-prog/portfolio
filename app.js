@@ -522,11 +522,13 @@
     let cur = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) cur = i; });
     links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
-    const dark = [];
+    // blue blueprint sheets under the rail: links switch to light text there
+    const dark = [...document.querySelectorAll('main:not([hidden]) .statband, main:not([hidden]) header.glowbox, main:not([hidden]) .results .numbers, footer')].map(el => el.getBoundingClientRect());
     links.forEach(a => {
       const r = a.getBoundingClientRect(), y = r.top + r.height / 2;
       a.classList.toggle('on-dark', dark.some(d => y > d.top && y < d.bottom));
     });
+    rail.classList.toggle('on-dark', links.some(a => a.classList.contains('on-dark')));
   }
 
   addEventListener('scroll', update, { passive: true });
