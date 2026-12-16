@@ -203,9 +203,6 @@ html.bp .decisions li{padding:28px clamp(20px,2.6vw,36px) !important;border-top:
 html.bp .decisions h3{line-height:1.2;margin-top:-.1em !important}
 /* card-expand cover: flat blueprint blue (the old paper texture repainted every frame) */
 html.bp .grow{background:#1C4E8A;will-change:clip-path,opacity}
-/* case study section rail: light text while it sits over a blue sheet */
-html.bp .rail a.on-dark{color:rgba(238,244,255,.8) !important}
-html.bp .rail a.on-dark:hover,html.bp .rail a.on-dark[aria-current="true"]{color:#fff !important}
-html.bp .rail a.on-dark[aria-current="true"]::before{background:#EEF4FF !important}
-html.bp .rail.on-dark ol{border-left-color:rgba(238,244,255,.4)}
+/* case study section rail: fades out while any part of it overlaps a blue sheet */
+html.bp .rail.show.over-blue{opacity:0;pointer-events:none}
 html.bp .rail a,html.bp .rail ol{transition:color .2s,border-color .2s}
