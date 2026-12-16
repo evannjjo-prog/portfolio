@@ -221,3 +221,7 @@ html.bp .home-hero.drawing{user-select:none;-webkit-user-select:none}
 /* Erase: a touch more visible */
 html.bp .home-hero .sketch-clear{font-weight:600;border-color:#EEF4FF;background:rgba(238,244,255,.12);padding:6px 11px}
 html.bp .home-hero .sketch-clear:hover{background:#EEF4FF;color:#1C4E8A}
+/* section labels: no "NOTE —" prefix, a bit bigger */
+html.bp .scrawl::before,html.bp .hand-tag::before{content:none}
+html.bp .scrawl{font-size:16px;letter-spacing:.14em;font-weight:600;color:var(--ink) !important}
+@media (max-width:600px){html.bp .scrawl{font-size:13px}}
