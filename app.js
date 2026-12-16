@@ -706,12 +706,24 @@ for (const sec of document.querySelectorAll('.play')) {
   hint.innerHTML = 'Drag to sketch <button type="button" class="sketch-clear">Erase</button>';
   hero.append(cv, hint);
   const ctx = cv.getContext('2d');
-  const strokes = []; let cur = null;
+  const strokes = []; let cur = null; ctx.save();
   const fit = () => {
     const d = Math.min(devicePixelRatio || 1, 2), r = hero.getBoundingClientRect();
+    ctx.restore(); ctx.save();
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-    ctx.setTransform(d, 0, 0, d, 0, 0); redraw();
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    // keep the text, photo, its dimension lines and the ruler frame clear: strokes are clipped out of them
+    const pad = 8, rects = [];
+    const add = (q, p = pad) => { if (q.width && q.height) rects.push([q.left - r.left - p, q.top - r.top - p, q.width + p * 2, q.height + p * 2]); };
+    hero.querySelectorAll('.sk-hi, .sketch-hint').forEach(el => add(el.getBoundingClientRect()));
+    // the photo plus its W / H dimension lines, which sit about 34px outside it
+    hero.querySelectorAll('.sk-photos').forEach(el => add(el.getBoundingClientRect(), 48));
+    const inset = 26; // inside the ruler frame
+    ctx.beginPath(); ctx.rect(inset, inset, r.width - inset * 2, r.height - inset * 2);
+    rects.forEach(([x, y, w, h]) => { ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y); ctx.closePath(); });
+    ctx.clip('evenodd');
+    redraw();
   };
   // graphite: a soft main line plus a faint, slightly offset grain line
   const seg = (a, b) => {
@@ -724,12 +736,12 @@ for (const sec of document.querySelectorAll('.play')) {
     ctx.beginPath(); ctx.moveTo(a.x + j(), a.y + j()); ctx.lineTo(b.x + j(), b.y + j()); ctx.stroke();
   };
   const redraw = () => {
-    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
     strokes.forEach(s => { for (let i = 1; i < s.length; i++) seg(s[i - 1], s[i]); });
   };
   const pt = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   hero.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.pointerType !== 'mouse' || e.target.closest('a, button, .peek')) return;
+    if (e.button !== 0 || e.pointerType !== 'mouse' || e.target.closest('a, button, .peek, .sk-text h1, .polaroid, .sketch-hint')) return;
     e.preventDefault();
     cur = [pt(e)]; strokes.push(cur); hero.setPointerCapture(e.pointerId); hero.classList.add('drawing');
   });
@@ -746,4 +758,6 @@ for (const sec of document.querySelectorAll('.play')) {
     cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' }).finished.then(redraw);
   });
   new ResizeObserver(fit).observe(hero); fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('load', fit);
 })();
