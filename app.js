@@ -19,7 +19,7 @@
       if (a.getAttribute('href').slice(1) === navFor) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Product, UI/UX & Marketing', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
     document.title = titles[view];
     window.scrollTo({ top: 0, behavior: 'instant' });
     const active = document.querySelector(`[data-view="${view}"]`);
@@ -249,7 +249,7 @@
   try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
   if (motion && onHome && !seen) {
     const d = document.createElement('div'); d.className = 'intro'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>Product, UI/UX &amp; Marketing</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
+    d.innerHTML = '<b class="nm"><svg viewBox="0 0 760 190" role="img" aria-label="Evan Jo"><text class="nm-t" x="370" y="132" text-anchor="middle">Evan Jo</text><circle class="nm-dot" cx="704" cy="121" r="13"/><line class="nm-line" x1="130" y1="172" x2="630" y2="172"/></svg></b><small>Product &amp; UX · UC San Diego</small><em>' + (matchMedia('(hover: none)').matches ? 'Swipe or tap' : 'Scroll or click') + ' to skip</em>';
     document.body.append(d);
     const fit = () => {
       const t = d.querySelector('.nm-t'), dot = d.querySelector('.nm-dot'), ln = d.querySelector('.nm-line');
