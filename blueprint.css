@@ -237,3 +237,10 @@ html.bp .t-work img{min-height:0}
   html.bp .life .polaroid{width:auto;flex:none;translate:none !important}
   html.bp .s-life{max-width:1056px;margin-inline:auto;padding-inline:clamp(20px,4vw,0px)}
 }
+/* square photo corners to match the blueprint cards and frames */
+html.bp main img,html.bp main video,html.bp main .feat-img,html.bp main .tile-img,html.bp main :is(div,figure,a,span):has(>img,>video,>picture){border-radius:2px !important}
+html.bp main .polaroid img,html.bp main .clogo img{border-radius:0 !important}
+/* grey case study bands become the same grid paper as the rest of the page */
+html.bp .story.tinted::before{display:none}
+/* tighter blue number bands */
+html.luxe.bp .statband{padding-top:clamp(52px,6vw,80px) !important;padding-bottom:clamp(52px,6vw,80px) !important}
