@@ -197,3 +197,7 @@ html.bp .sk-hi .hl::after{background:#EEF4FF !important}
 /* text-heavy blue boxes: plain blue, no grid, so the copy reads cleanly */
 html.bp .feat,html.bp .about-quote.torn,html.bp .notebook,html.bp .results .numbers,html.luxe.bp .statband{background-image:none !important}
 html.bp .sk-hi .peek{margin:0}
+/* Key decisions: padded boxes with a gap, title top lines up with "The choice" */
+html.bp .decisions,html.bp .decisions:has(>li:nth-child(4)){display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px}
+html.bp .decisions li{padding:28px clamp(20px,2.6vw,36px) !important;border-top:1px solid var(--bl) !important;border-bottom:1px solid var(--bl) !important;align-items:start}
+html.bp .decisions h3{line-height:1.2;margin-top:-.1em !important}
