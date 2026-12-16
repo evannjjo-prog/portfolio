@@ -400,7 +400,7 @@
   // clicking a card grows that card to fill the screen, then the page it links to fades in from it
   const expand = (card, go) => {
     busy = true;
-    const D = 760, ez = 'cubic-bezier(.32,.72,0,1)';
+    const D = 460, ez = 'cubic-bezier(.22,.8,.24,1)';
     const r = card.getBoundingClientRect(), img = card.querySelector('img');
     const box = document.createElement('div'); box.className = 'grow'; box.setAttribute('aria-hidden', 'true');
     const rad = getComputedStyle(card).borderRadius || '24px';
@@ -418,11 +418,13 @@
       pic.animate([{ transform: t0 }, { transform: 'none' }], { duration: D, easing: ez, fill: 'forwards' });
       pic.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
     }
-    grow.finished.then(() => {
-      go();
+    // swap the page while the card still covers the screen, let the browser finish that
+    // heavy layout off-screen (two frames), then fade the cover away
+    const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+    grow.finished.then(() => { go(); return frame(); }).then(frame).then(() => {
       const m = document.querySelector('main:not([hidden])');
-      if (m) m.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
-      return box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' }).finished;
+      if (m) m.animate([{ transform: 'translateY(8px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+      return box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished;
     }).then(() => { box.remove(); busy = false; });
   };
   document.addEventListener('click', e => {
