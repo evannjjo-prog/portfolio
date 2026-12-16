@@ -706,23 +706,44 @@ for (const sec of document.querySelectorAll('.play')) {
   hint.innerHTML = 'Drag to sketch <button type="button" class="sketch-clear">Erase</button>';
   hero.append(cv, hint);
   const ctx = cv.getContext('2d');
-  const strokes = []; let cur = null; ctx.save();
+  const strokes = [], mk = document.createElement('canvas'); let cur = null;
   const fit = () => {
     const d = Math.min(devicePixelRatio || 1, 2), r = hero.getBoundingClientRect();
-    ctx.restore(); ctx.save();
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    // keep the text, photo, its dimension lines and the ruler frame clear: strokes are clipped out of them
-    const pad = 8, rects = [];
-    const add = (q, p = pad) => { if (q.width && q.height) rects.push([q.left - r.left - p, q.top - r.top - p, q.width + p * 2, q.height + p * 2]); };
-    hero.querySelectorAll('.sk-hi, .sketch-hint').forEach(el => add(el.getBoundingClientRect()));
-    // the photo plus its W / H dimension lines, which sit about 34px outside it
-    hero.querySelectorAll('.sk-photos').forEach(el => add(el.getBoundingClientRect(), 48));
-    const inset = 26; // inside the ruler frame
-    ctx.beginPath(); ctx.rect(inset, inset, r.width - inset * 2, r.height - inset * 2);
-    rects.forEach(([x, y, w, h]) => { ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y); ctx.closePath(); });
-    ctx.clip('evenodd');
+    // Mask of everything strokes must not cover, cut to the exact shapes (letters, photo edge,
+    // dimension lines, compass), so people can draw right up to them.
+    mk.width = cv.width; mk.height = cv.height;
+    const m = mk.getContext('2d'), W = r.width, H = r.height;
+    m.setTransform(d, 0, 0, d, 0, 0); m.fillStyle = m.strokeStyle = '#000';
+    const box = (q, p = 0) => q.width && m.fillRect(q.left - r.left - p, q.top - r.top - p, q.width + p * 2, q.height + p * 2);
+    const inset = parseFloat(getComputedStyle(hero, '::before').top) || 14; // ruler frame line
+    m.fillRect(0, 0, W, H); m.clearRect(inset + 1, inset + 1, W - inset * 2 - 2, H - inset * 2 - 2);
+    const hi = hero.querySelector('.hi-img');
+    if (hi && hi.complete) { const q = hi.getBoundingClientRect();
+      for (let a = 0; a < 8; a++) m.drawImage(hi, q.left - r.left + Math.cos(a * .785) * 1.5, q.top - r.top + Math.sin(a * .785) * 1.5, q.width, q.height); }
+    hero.querySelectorAll('.hi-sub').forEach(sub => {
+      const cs = getComputedStyle(sub); m.font = cs.font; m.lineWidth = 3; m.lineJoin = 'round';
+      const asc = m.measureText('Hg').fontBoundingBoxAscent, tw = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) {
+        if (n.parentElement.closest('.peek-tip')) continue;
+        const rg = document.createRange();
+        n.textContent.replace(/\S+/g, (w, at) => {
+          rg.setStart(n, at); rg.setEnd(n, at + w.length); const q = rg.getBoundingClientRect();
+          const x = q.left - r.left, y = q.top - r.top + asc; m.fillText(w, x, y); m.strokeText(w, x, y);
+        });
+      }
+    });
+    hero.querySelectorAll('.hl').forEach(el => { const q = el.getBoundingClientRect(), u = getComputedStyle(el, '::after');
+      m.fillRect(q.left - r.left - 1, q.bottom - r.top - parseFloat(u.bottom) - parseFloat(u.height) - 1, q.width + 2, parseFloat(u.height) + 2); });
+    hero.querySelectorAll('.polaroid, .sketch-hint').forEach(el => box(el.getBoundingClientRect(), 1));
+    hero.querySelectorAll('.sk-photos').forEach(el => { const q = el.getBoundingClientRect(), x = q.left - r.left, y = q.top - r.top;
+      const b = getComputedStyle(el, '::before'), a = getComputedStyle(el, '::after');
+      m.fillRect(x, y + parseFloat(b.top) - 1, q.width, parseFloat(b.height) + 2);
+      m.fillRect(x + q.width - parseFloat(a.right) - parseFloat(a.width) - 1, y, parseFloat(a.width) + 2, q.height); });
+    const c = getComputedStyle(hero, '::after');
+    m.fillRect(W - parseFloat(c.right) - parseFloat(c.width), H - parseFloat(c.bottom) - parseFloat(c.height), parseFloat(c.width), parseFloat(c.height));
     redraw();
   };
   // graphite: a soft main line plus a faint, slightly offset grain line
@@ -734,6 +755,15 @@ for (const sec of document.querySelectorAll('.play')) {
     ctx.strokeStyle = 'rgba(238,244,255,.25)'; ctx.lineWidth = w * .6;
     const j = () => (Math.random() - .5) * 1.6;
     ctx.beginPath(); ctx.moveTo(a.x + j(), a.y + j()); ctx.lineTo(b.x + j(), b.y + j()); ctx.stroke();
+    cut(Math.min(a.x, b.x) - 6, Math.min(a.y, b.y) - 6, Math.abs(b.x - a.x) + 12, Math.abs(b.y - a.y) + 12);
+  };
+  // erase stroke pixels that landed on the mask (only around the new segment, to stay quick)
+  const cut = (x, y, w, h) => {
+    const d = cv.width / (cv.clientWidth || 1), sx = Math.max(0, Math.floor(x * d)), sy = Math.max(0, Math.floor(y * d));
+    const sw = Math.min(cv.width - sx, Math.ceil(w * d)), sh = Math.min(cv.height - sy, Math.ceil(h * d));
+    if (sw <= 0 || sh <= 0 || !mk.width) return;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(mk, sx, sy, sw, sh, sx, sy, sw, sh); ctx.restore();
   };
   const redraw = () => {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
@@ -741,7 +771,7 @@ for (const sec of document.querySelectorAll('.play')) {
   };
   const pt = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   hero.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.pointerType !== 'mouse' || e.target.closest('a, button, .peek, .sk-text h1, .polaroid, .sketch-hint')) return;
+    if (e.button !== 0 || e.pointerType !== 'mouse' || e.target.closest('a, button, .peek, .sketch-hint')) return;
     e.preventDefault();
     cur = [pt(e)]; strokes.push(cur); hero.setPointerCapture(e.pointerId); hero.classList.add('drawing');
   });
