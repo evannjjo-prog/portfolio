@@ -528,7 +528,9 @@
       const r = a.getBoundingClientRect(), y = r.top + r.height / 2;
       a.classList.toggle('on-dark', dark.some(d => y > d.top && y < d.bottom));
     });
-    rail.classList.toggle('on-dark', links.some(a => a.classList.contains('on-dark')));
+    // over a blue sheet the list would sit half on blue and half on cream, so it steps aside
+    const rr = rail.getBoundingClientRect();
+    rail.classList.toggle('over-blue', dark.some(d => d.bottom > rr.top && d.top < rr.bottom));
   }
 
   addEventListener('scroll', update, { passive: true });
