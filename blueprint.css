@@ -268,10 +268,26 @@ html.bp body.pg-home .sk-hero{padding:clamp(92px,8vw,112px) 0 clamp(36px,4vw,52p
 html.bp .home-hero .p-big{width:min(350px,100%)}
 html.bp .logos .wrap{padding-bottom:clamp(8px,1vw,14px)}
 html.bp .home-more{padding-top:clamp(20px,2.4vw,32px)}
-/* featured app: three phone screens */
-html.bp .feat.app{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(24px,3vw,40px);translate:none;margin-bottom:0}
-html.bp .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
-html.bp main .phones .scr{display:block;width:100%;height:auto;border:5px solid #0E1C33;border-radius:26px !important;outline:1px solid rgba(226,236,255,.45);outline-offset:0;background:#F5F0E6}
+/* featured app: one phone tapping through the real prototype path (script in app.js) */
+html.bp .feat.app{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(24px,3vw,40px);translate:none;margin-bottom:0}
+html.bp .demo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,2.6vw,36px);align-items:center}
+html.bp main .demo .phone{border-radius:32px !important}
+html.bp .phone{position:relative;overflow:hidden;box-sizing:content-box;aspect-ratio:402/874;margin:0 5px;border-radius:32px;box-shadow:0 0 0 5px #0E1C33,0 0 0 6px rgba(226,236,255,.45);background:#F5F0E6;isolation:isolate}
+html.bp main .phone .scr{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden;outline:0;border-radius:0 !important}
+html.bp main .phone .scr.on,html.bp main .phone .scr.under{visibility:visible}
+html.bp main .phone .scr.on{z-index:1}
+/* the finger: drifts to the target, presses, and leaves a ring */
+html.bp .tap{position:absolute;z-index:2;left:0;top:0;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:rgba(28,78,138,.42);border:2px solid #fff;box-shadow:0 1px 6px rgba(14,28,51,.45);opacity:0;pointer-events:none}
+html.bp .steps p{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+html.bp .steps ol{list-style:none;margin:0;padding:0;border-left:1px solid rgba(226,236,255,.4)}
+html.bp .steps li{margin:0}
+html.bp .steps button{font:inherit;color:var(--mut);background:none;border:0;border-radius:0;text-align:left;min-height:44px;padding:8px 0 8px 16px;transition:color .2s ease-out}
+html.bp .steps li button{position:relative;width:100%;font-size:17px;line-height:1.3}
+html.bp .steps li button::before{content:"";position:absolute;left:-2px;top:6px;bottom:6px;width:3px;background:#fff;scale:1 0;transition:scale .25s ease-out}
+html.bp .steps button:hover,html.bp .steps li button[aria-current]{color:#fff}
+html.bp .steps li button[aria-current]::before{scale:1 1}
+html.bp .steps .demo-toggle{font-size:14px;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
+html.bp .steps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 html.bp .feat.app .feat-body{padding:0}
 html.bp .feat.app h2{font-size:clamp(28px,2.7vw,38px)}
 html.bp .feat.app .hand-tag{font-size:12px;margin-bottom:12px}
@@ -303,8 +319,11 @@ html.bp .tile.mini p{font-size:15px;margin:0}
 }
 @media (max-width:600px){
   html.bp .feat.app{padding:18px}
-  html.bp .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.bp .phones .scr:nth-child(3){display:none}
+  html.bp .demo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+  html.bp main .demo .phone{border-radius:26px !important}
+  html.bp .steps li button{font-size:15px;padding-left:12px}
+  html.bp .steps .demo-toggle{padding-left:12px}
+  html.bp .steps p{font-size:11px;letter-spacing:.08em}
 }
 html.bp .home-more .metric strong{flex:none}
 
