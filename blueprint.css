@@ -260,3 +260,50 @@ html.bp .glance .xyz p{color:#fff !important;font-size:18px}
 html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bp) !important;margin:0 0 14px}
 html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2+p{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;color:var(--ink) !important;font-weight:400;max-width:30ch;max-width:none}
 @media (max-width:800px){html.bp .glance .xyz{order:-1}html.bp .glance{display:flex;flex-direction:column}}
+
+/* ---------- homepage: product work first ---------- */
+/* fewer drafting details on Home: no photo dimension lines, compass, letter bubbles or corner marks (grid, ruler frame and handwriting stay) */
+html.bp .home-hero .sk-photos::before,html.bp .home-hero .sk-photos::after,html.bp .home-hero::after,html.bp .home-more .feat::before,html.bp .home-more .feat::after,html.bp .home-more .tile::before,html.bp .home-more .tile::after{content:none}
+html.bp body.pg-home .sk-hero{padding:clamp(92px,8vw,112px) 0 clamp(36px,4vw,52px);min-height:0}
+html.bp .home-hero .p-big{width:min(350px,100%)}
+html.bp .logos .wrap{padding-bottom:clamp(8px,1vw,14px)}
+html.bp .home-more{padding-top:clamp(20px,2.4vw,32px)}
+/* featured app: three phone screens */
+html.bp .feat.app{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(24px,3vw,40px);translate:none;margin-bottom:0}
+html.bp .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+html.bp main .phones .scr{display:block;width:100%;height:auto;border:5px solid #0E1C33;border-radius:26px !important;outline:1px solid rgba(226,236,255,.45);outline-offset:0;background:#F5F0E6}
+html.bp .feat.app .feat-body{padding:0}
+html.bp .feat.app h2{font-size:clamp(28px,2.7vw,38px)}
+html.bp .feat.app .hand-tag{font-size:12px;margin-bottom:12px}
+html.bp .feat.app .metric{background:none;border-top:1px solid var(--line)}
+html.bp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:20px}
+html.bp .acts a{display:inline-flex;align-items:center;min-height:44px}
+html.bp .feat .acts .go{background:#fff;color:#1C4E8A;font-weight:600;padding:0 18px;border-radius:2px;text-decoration:none;transition:background .2s ease-out}
+html.bp .feat .acts .go:hover{background:#E3ECF8}
+html.bp .acts .go:active{scale:.97}
+html.bp .home-more a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* case studies */
+html.bp .tile.case{display:flex;flex-direction:column}
+html.bp .tile.case .tile-img{aspect-ratio:4/3}
+html.bp .tile.case .tile-img img{width:100%;height:100%;object-fit:cover;display:block}
+html.bp .tile.case h3{font-size:21px;line-height:1.25;margin:18px 6px 6px;text-wrap:balance}
+html.bp .tile.case .metric{display:flex;align-items:baseline;gap:10px;margin:auto 6px 0;padding-top:14px}
+html.bp .tile.case .metric strong{font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--bp)}
+html.bp .tile.case .metric span{font-size:14px;color:var(--mut)}
+/* Playground and About: small rows under the work */
+html.bp .minis2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+html.bp .tile.mini{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:12px}
+html.bp .tile.mini img{width:88px;height:88px;object-fit:cover;object-position:50% 12%;display:block}
+html.bp .tile.mini h3{font-size:19px;margin:0 0 2px}
+html.bp .tile.mini p{font-size:15px;margin:0}
+@media (max-width:900px){html.bp .feat.app{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  html.bp .home-hero .sk-photos{margin-top:8px}
+  html.bp .minis2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  html.bp .feat.app{padding:18px}
+  html.bp .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.bp .phones .scr:nth-child(3){display:none}
+}
+html.bp .home-more .metric strong{flex:none}
