@@ -401,7 +401,7 @@
   const expand = (card, go) => {
     busy = true;
     const D = 260, ez = 'cubic-bezier(.22,.8,.24,1)';
-    const r = card.getBoundingClientRect(), img = card.querySelector('img');
+    const r = card.getBoundingClientRect(), img = card.querySelector('img:not(.scr)');
     const box = document.createElement('div'); box.className = 'grow'; box.setAttribute('aria-hidden', 'true');
     const rad = getComputedStyle(card).borderRadius || '24px';
     document.body.append(box);
