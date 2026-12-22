@@ -307,3 +307,11 @@ html.bp .tile.mini p{font-size:15px;margin:0}
   html.bp .phones .scr:nth-child(3){display:none}
 }
 html.bp .home-more .metric strong{flex:none}
+
+/* Short key decisions: the choice, then one line on why */
+html.bp .decisions.short{gap:10px}
+html.bp .decisions.short li{padding:22px clamp(20px,2.6vw,36px) !important;align-items:baseline}
+html.bp .decisions.short h3{margin-top:0 !important}
+html.bp .decisions.short p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+/* Case studies: less empty space between sections, so the page skims faster */
+html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story{padding-top:clamp(48px,5.5vw,80px)}
