@@ -791,3 +791,63 @@ for (const sec of document.querySelectorAll('.play')) {
   if (document.fonts) document.fonts.ready.then(fit);
   addEventListener('load', fit);
 })();
+
+/* Home: the Price Center app card taps through the prototype's real path (Eat, Commuter Kitchen, Directions, Map) */
+(() => {
+  const demo = document.querySelector('.demo');
+  if (!demo || !demo.animate) return;
+  const phone = demo.querySelector('.phone'), tap = demo.querySelector('.tap');
+  const scr = [...phone.querySelectorAll('.scr')], steps = [...demo.querySelectorAll('.steps li button')], toggle = demo.querySelector('.demo-toggle');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // where the finger lands on each 402 x 874 screen
+  const at = [[65, 225], [150, 281], [201, 724]];
+  const hold = [1300, 1300, 1700, 3000];
+  let cur = 0, paused = still.matches, seen = false, timer = 0, run = 0, moves = [];
+
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  const play = (el, frames, opt) => { const a = el.animate(frames, { fill: 'both', ...opt }); moves.push(a); return a.finished; };
+  const clear = () => { clearTimeout(timer); moves.forEach(a => a.cancel()); moves = []; scr.forEach(s => s.classList.remove('under')); };
+
+  function show(n) {
+    cur = n;
+    scr.forEach((s, i) => s.classList.toggle('on', i === n));
+    steps.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  }
+  async function change(n, back) {
+    const old = scr[cur];
+    show(n);
+    old.classList.add('under');
+    // same move as the prototype: the next screen slides in over the last one
+    await play(scr[n], back ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: back ? 400 : 300, easing: 'ease-out' });
+    old.classList.remove('under');
+  }
+  async function press([x, y]) {
+    const w = phone.clientWidth, k = w / 402, X = x * k, Y = y * k;
+    const to = `translate(${X}px, ${Y}px)`;
+    await play(tap, [{ transform: `translate(${X + w * .16}px, ${Y + w * .22}px)`, opacity: 0 }, { opacity: 1, offset: .4 }, { transform: to, opacity: 1 }], { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' });
+    await play(tap, [{ transform: `${to} scale(1)`, opacity: 1 }, { transform: `${to} scale(.72)`, opacity: 1, offset: .45 }, { transform: `${to} scale(1.25)`, opacity: 0 }], { duration: 380, easing: 'ease-out' });
+  }
+  async function loop() {
+    const me = ++run;
+    try {
+      while (me === run) {
+        await wait(hold[cur]);
+        if (me !== run) return;
+        if (cur < 3) { await press(at[cur]); if (me !== run) return; await change(cur + 1); }
+        else await change(0, true);
+        if (me === run) moves = [];
+      }
+    } catch (e) { /* a cancelled animation just ends this run */ }
+  }
+  const stop = () => { run++; clear(); };
+  // only runs while it is on screen, in the front tab and not paused
+  function sync() { stop(); if (seen && !paused && !document.hidden) loop(); }
+  function label() { toggle.textContent = paused ? 'Play' : 'Pause'; }
+
+  toggle.hidden = false; label();
+  toggle.addEventListener('click', () => { paused = !paused; label(); sync(); });
+  steps.forEach((b, i) => b.addEventListener('click', () => { paused = true; label(); stop(); show(i); }));
+  still.addEventListener('change', () => { if (still.matches) { paused = true; label(); sync(); } });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v !== seen) { seen = v; sync(); } }, { threshold: .35 }).observe(phone);
+})();
