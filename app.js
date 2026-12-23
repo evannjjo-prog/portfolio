@@ -1,5 +1,5 @@
 {
-  const studies = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
+  const studies = ['capstone', 'pricecenter', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
   const views = document.querySelectorAll('[data-view]');
   const lb = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
@@ -14,12 +14,12 @@
     const view = studies.includes(h) ? h : 'home';
     for (const v of views) v.hidden = v.dataset.view !== view;
     document.body.className = view in bodyClass ? bodyClass[view] : view;
-    const navFor = ['capstone', 'nur', 'pie', 'tasa'].includes(view) ? 'work' : view === 'resume' ? 'about' : view;
+    const navFor = ['capstone', 'pricecenter', 'nur', 'pie', 'tasa'].includes(view) ? 'work' : view === 'resume' ? 'about' : view;
     for (const a of document.querySelectorAll('.nav ul a')) {
       if (a.getAttribute('href').slice(1) === navFor) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
+    const titles = { home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', pricecenter: 'Price Center app · Evan Jo', nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', resume: 'Resume · Evan Jo', work: 'Work · Evan Jo', about: 'About · Evan Jo', playground: 'Playground · Evan Jo' };
     document.title = titles[view];
     window.scrollTo({ top: 0, behavior: 'instant' });
     const active = document.querySelector(`[data-view="${view}"]`);
@@ -387,13 +387,13 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!motion) return;
   // page wipe between views
-  const views = ['capstone', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
-  const colors = { capstone: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
-  const names = { capstone: 'Price Center', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
+  const views = ['capstone', 'pricecenter', 'nur', 'pie', 'tasa', 'resume', 'work', 'about', 'playground'];
+  const colors = { capstone: '#1E3A5F', pricecenter: '#1E3A5F', nur: '#1E3A5F', pie: '#1E3A5F', tasa: '#1E3A5F', resume: '#1E3A5F', work: '#1E3A5F', about: '#1E3A5F', playground: '#1E3A5F', home: '#1E3A5F' };
+  const names = { capstone: 'Price Center', pricecenter: 'Price Center app', nur: 'NUR Protein', pie: 'PIE Foundation', tasa: 'TASA', resume: 'Resume', work: 'Work', about: 'About', playground: 'Playground', home: 'Evan Jo' };
   // sketchbook page turn between views. Going forward, the current page lifts off to the left;
   // going back to an earlier page, the earlier page swings back in over the current one.
   let busy = false;
-  const order = { home: 0, work: 1, capstone: 1.5, nur: 1.5, pie: 1.5, tasa: 1.5, playground: 2, about: 3, resume: 3.5 };
+  const order = { home: 0, work: 1, capstone: 1.5, pricecenter: 1.5, nur: 1.5, pie: 1.5, tasa: 1.5, playground: 2, about: 3, resume: 3.5 };
   const viewOf = () => { const h = location.hash.slice(1); return views.includes(h) ? h : 'home'; };
   let shown = viewOf();
   addEventListener('hashchange', () => { shown = viewOf(); });
@@ -482,12 +482,12 @@
 
 /* Chapter rail for case studies */
 {
-  const studies = ['capstone', 'nur', 'pie', 'tasa'];
+  const studies = ['capstone', 'pricecenter', 'nur', 'pie', 'tasa'];
   const rail = document.createElement('nav');
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Sections of this case study');
   document.body.appendChild(rail);
-  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','The starting point':'Starting point','The research':'Research','Reframing the problem':'Reframe','The deck':'Deck','Three recommendations':'Recommendations','How the recommendations evolved':'Iteration','A three-phase pilot':'Pilot','What I’d do differently':'Lessons'};
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','From sketch to screen':'Process','Usability tests':'Testing','What I changed':'Changes','How I’d measure it':'Measures','The starting point':'Starting point','The research':'Research','Reframing the problem':'Reframe','The deck':'Deck','Three recommendations':'Recommendations','How the recommendations evolved':'Iteration','A three-phase pilot':'Pilot','What I’d do differently':'Lessons'};
   let heads = [], links = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 

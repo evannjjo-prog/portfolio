@@ -2,7 +2,7 @@
 html.bp{--bp:#1C4E8A;--bp-d:#153E70;--sheet:#F3F1EA;--card:#FBFAF6;--ink:#15294A;--mut:#4F5E76;--acc:#1C4E8A;--line:rgba(28,78,138,.34);--rule:rgba(28,78,138,.34);--surf:transparent;--paper:transparent;--bl:rgba(28,78,138,.55);--wl:#EEF4FF;--wm:rgba(226,236,255,.76);--wline:rgba(226,236,255,.5);--mono:"IBM Plex Mono",ui-monospace,monospace;
   --gridP:linear-gradient(rgba(28,78,138,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.11) 1px,transparent 1px),linear-gradient(rgba(28,78,138,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(28,78,138,.05) 1px,transparent 1px);
   --gridB:linear-gradient(rgba(226,236,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.15) 1px,transparent 1px),linear-gradient(rgba(226,236,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(226,236,255,.06) 1px,transparent 1px)}
-html.bp body,html.bp body.capstone,html.bp body.nur,html.bp body.pie,html.bp body.tasa{--ink:#15294A;--mut:#4F5E76;--line:rgba(28,78,138,.34);--surf:transparent;--acc:#1C4E8A}
+html.bp body,html.bp body.capstone,html.bp body.pricecenter,html.bp body.nur,html.bp body.pie,html.bp body.tasa{--ink:#15294A;--mut:#4F5E76;--line:rgba(28,78,138,.34);--surf:transparent;--acc:#1C4E8A}
 html.luxe.bp body{background-color:var(--sheet);background-image:var(--gridP);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;background-attachment:scroll;color:var(--ink)}
 html.bp ::selection{background:var(--bp);color:#fff}
 
@@ -257,8 +257,8 @@ html.bp .glance .xyz{background:var(--bp);border:0 !important;padding:18px 22px 
 html.bp .glance .xyz h3{color:#EEF4FF !important}
 html.bp .glance .xyz p{color:#fff !important;font-size:18px}
 /* 3. each section leads with its takeaway: the topic becomes a small label, the sentence becomes the headline */
-html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bp) !important;margin:0 0 14px}
-html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2+p{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;color:var(--ink) !important;font-weight:400;max-width:30ch;max-width:none}
+html.bp main:is([data-view=capstone],[data-view=pricecenter],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bp) !important;margin:0 0 14px}
+html.bp main:is([data-view=capstone],[data-view=pricecenter],[data-view=nur],[data-view=pie],[data-view=tasa]) .story .narrow>h2+p{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;color:var(--ink) !important;font-weight:400;max-width:30ch;max-width:none}
 @media (max-width:800px){html.bp .glance .xyz{order:-1}html.bp .glance{display:flex;flex-direction:column}}
 
 /* ---------- homepage: product work first ---------- */
@@ -333,4 +333,27 @@ html.bp .decisions.short li{padding:22px clamp(20px,2.6vw,36px) !important;align
 html.bp .decisions.short h3{margin-top:0 !important}
 html.bp .decisions.short p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
 /* Case studies: less empty space between sections, so the page skims faster */
-html.bp main:is([data-view=capstone],[data-view=nur],[data-view=pie],[data-view=tasa]) .story{padding-top:clamp(48px,5.5vw,80px)}
+html.bp main:is([data-view=capstone],[data-view=pricecenter],[data-view=nur],[data-view=pie],[data-view=tasa]) .story{padding-top:clamp(48px,5.5vw,80px)}
+
+/* Price Center app case study */
+html.bp main .app-cover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);align-items:start;background:var(--bp);padding:clamp(16px,4vw,56px) clamp(12px,6vw,88px)}
+html.bp main .app-cover img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;border-radius:clamp(10px,2vw,24px) !important}
+html.bp .app-cta{order:1;margin:28px 0 0}
+html.bp .statband .src{margin-top:22px;font-size:16px}
+html.bp .statband .src a{text-decoration:underline;text-underline-offset:4px}
+html.bp main .process{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+html.bp .process figure{margin:0}
+html.bp main .process img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;border:1px solid var(--bl)}
+html.bp .process figcaption{margin-top:12px;font-size:16px;line-height:1.45}
+html.bp .process figcaption b{display:block;color:var(--ink)}
+html.bp main .process .sk img{object-fit:contain;background:#fff}
+@media (max-width:600px){
+  html.bp main .process{grid-template-columns:minmax(0,1fr) !important;gap:20px}
+  html.bp main .process figure{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+  html.bp .process figcaption{margin-top:0}
+}
+html.bp .story .credit{margin:24px 0 0;font-size:16px}
+/* unfinished sections: remove with the draft notes */
+html.bp .todo{margin-top:24px;padding:22px clamp(20px,2.6vw,36px);border:2px dashed var(--bp);background:#FFF6D6}
+html.bp .todo b{font:600 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bp)}
+html.bp .todo p{font-size:17px;margin:8px 0 0;color:var(--ink)}
