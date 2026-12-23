@@ -487,7 +487,7 @@
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Sections of this case study');
   document.body.appendChild(rail);
-  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','From sketch to screen':'Process','Usability tests':'Testing','What I changed':'Changes','How I’d measure it':'Measures','The starting point':'Starting point','The research':'Research','Reframing the problem':'Reframe','The deck':'Deck','Three recommendations':'Recommendations','How the recommendations evolved':'Iteration','A three-phase pilot':'Pilot','What I’d do differently':'Lessons'};
+  const short = {'The challenge':'Challenge','My approach':'Approach','The work':'Work','The results':'Results','Iterating on feedback':'Iteration','Learning from the data':'Data','Key findings':'Findings','What I learned':'Lessons','My role':'My role','From sketch to screen':'Process','What came next':'What’s next','Usability tests':'Testing','What I changed':'Changes','How I’d measure it':'Measures','The starting point':'Starting point','The research':'Research','Reframing the problem':'Reframe','The deck':'Deck','Three recommendations':'Recommendations','How the recommendations evolved':'Iteration','A three-phase pilot':'Pilot','What I’d do differently':'Lessons'};
   let heads = [], links = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 

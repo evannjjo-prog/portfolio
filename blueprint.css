@@ -357,3 +357,11 @@ html.bp .story .credit{margin:24px 0 0;font-size:16px}
 html.bp .todo{margin-top:24px;padding:22px clamp(20px,2.6vw,36px);border:2px dashed var(--bp);background:#FFF6D6}
 html.bp .todo b{font:600 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bp)}
 html.bp .todo p{font-size:17px;margin:8px 0 0;color:var(--ink)}
+html.bp .to-app{margin-top:22px}
+/* Work page: five projects as an even 2 + 3, so none is left alone on a row */
+@media (min-width:861px){
+  html.bp .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html.bp .cards .card{grid-column:span 2}
+  html.bp .cards .card:nth-child(-n+2){grid-column:span 3}
+}
+html.bp .card .metric strong{flex:none}
