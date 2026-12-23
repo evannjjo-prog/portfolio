@@ -395,4 +395,5 @@ html.bp .cases .tile.mini h3{font-size:24px}
 @media (min-width:601px) and (max-width:860px){
   html.bp .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
   html.bp .cards .card:first-child{grid-column:span 2}
+  html.luxe.bp .card[href="#capstone"] .cover{aspect-ratio:4/5}
 }
