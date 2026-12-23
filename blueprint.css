@@ -300,7 +300,8 @@ html.bp .acts .go:active{scale:.97}
 html.bp .home-more a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* case studies */
 html.bp .tile.case{display:flex;flex-direction:column}
-html.bp .tile.case .tile-img{aspect-ratio:4/3}
+/* 16:9 like the artwork, so nothing is cropped */
+html.bp .tile.case .tile-img{aspect-ratio:16/9}
 html.bp .tile.case .tile-img img{width:100%;height:100%;object-fit:cover;display:block}
 html.bp .tile.case h3{font-size:21px;line-height:1.25;margin:18px 6px 6px;text-wrap:balance}
 html.bp .tile.case .metric{display:flex;align-items:baseline;gap:10px;margin:auto 6px 0;padding-top:14px}
