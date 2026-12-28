@@ -1053,7 +1053,7 @@ main:not([data-view=home]) .glowbox .hero h1{font-size:clamp(40px,5vw,68px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 html{scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;accent-color:var(--acc);caret-color:var(--acc)}
 a{text-underline-offset:.2em;text-decoration-thickness:1px}
-.numbers strong,.stat strong,.meta dd{font-variant-numeric:tabular-nums}
+.numbers strong,.stat strong{font-variant-numeric:tabular-nums}
 h1{letter-spacing:-.035em}
 .cover-row.work-row{justify-content:flex-start;margin-top:4px}
 
