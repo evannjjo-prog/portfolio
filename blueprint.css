@@ -397,3 +397,19 @@ html.bp .cases .tile.mini h3{font-size:24px}
   html.bp .cards .card:first-child{grid-column:span 2}
   html.luxe.bp .card[href="#capstone"] .cover{aspect-ratio:4/5}
 }
+/* phones: iPhone Safari lets the page show above a fixed bar, behind the clock, unless the bar itself is one solid color at the very top.
+   Paint the bar (not just its inner wrap), carry the color above the screen edge, and don't let it shift on scroll. */
+@media (max-width:860px){
+  html.luxe.bp .nav{top:0;background:#1C4E8A !important}
+  html.luxe.bp .nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#1C4E8A;pointer-events:none}
+  html.luxe.bp .nav .wrap{background-image:none !important}
+  html.luxe.bp .nav.compact .wrap{transform:none}
+}
+@media (max-width:600px){
+  /* keep the compass clear of the intro text */
+  html.bp header.glowbox{padding-bottom:84px !important}
+  /* counters use fixed-width digits, which leaves a gap around commas and points */
+  html.bp .stat strong,html.bp .numbers strong{font-variant-numeric:normal}
+  html.bp .quote+p{text-align:left}
+}
+html.bp .more-btn{font-family:inherit}
