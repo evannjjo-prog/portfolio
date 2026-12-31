@@ -23,7 +23,7 @@ nav .me{font-weight:600;font-size:var(--t4);letter-spacing:-.025em;margin-right:
 
 .hero{padding-block:8px clamp(36px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:3vw}
 .hero h1{font-size:var(--t1);line-height:1.02;letter-spacing:-.036em}
-.hero p{max-width:46ch;margin:20px 0 8px;font-size:var(--t3);line-height:1.4;color:var(--soft)}
+.hero p{max-width:64ch;text-wrap:balance;margin:20px 0 8px;font-size:var(--t3);line-height:1.4;color:var(--soft)}
 .hero h1 span{display:block;margin-bottom:.28em}
 .hero u{text-decoration-thickness:.055em;text-underline-offset:.12em}
 .hero img{height:clamp(300px,min(46svh,32vw),520px);width:auto;aspect-ratio:4/5;object-fit:cover}
