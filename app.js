@@ -24,7 +24,7 @@
     fresh = false;
   };
 
-  const close = () => { lb.classList.remove('on', 'art', 'cv'); for (const k of ['src', 'style', 'width', 'height']) lbImg.removeAttribute(k); art = null; back?.focus?.({ preventScroll: true }); back = null; };
+  const close = () => { lb.classList.remove('on', 'art', 'dk'); for (const k of ['src', 'style', 'width', 'height']) lbImg.removeAttribute(k); art = null; back?.focus?.({ preventScroll: true }); back = null; };
   // drawings: a work grows from its place on the wall into its frame up close, and the arrows walk along the wall
   const works = [...document.querySelectorAll('.hall .zoom')];
   let art = null;
@@ -35,7 +35,7 @@
     big.decode().then(() => { if (art === img) lbImg.src = big.src; }).catch(() => {});
     lbImg.style.setProperty('--r', img.width / img.height);
     lbCap.innerHTML = img.nextElementSibling.innerHTML;
-    lb.classList.add('on', 'art'); lb.classList.toggle('cv', img.parentElement.classList.contains('cv'));
+    lb.classList.add('on', 'art'); const w = getComputedStyle(img.parentElement).getPropertyValue('--c').trim(); lb.style.setProperty('--c', w || 'var(--ink)'); lb.classList.toggle('dk', img.parentElement.matches('.y,.o'));
   };
   const step = (n) => { hang(works[(works.indexOf(art) + n + works.length) % works.length]); art.scrollIntoView({ block: 'nearest', behavior: 'instant' }); };
   const approach = (img) => {
@@ -44,7 +44,7 @@
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const t = lbImg.getBoundingClientRect();
     lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    lb.animate([{ backgroundColor: '#00804c00' }, { backgroundColor: '#00804c' }], { duration: 300 });
+    lb.animate([{ backgroundColor: 'transparent' }, {}], { duration: 300 });
   };
   lb.addEventListener('click', (e) => {
     const b = e.target.closest('.pv,.nx');
