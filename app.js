@@ -24,12 +24,43 @@
     fresh = false;
   };
 
-  const close = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); back?.focus?.(); back = null; };
-  lb.addEventListener('click', close);
+  const close = () => { lb.classList.remove('on', 'art', 'cv'); for (const k of ['src', 'style', 'width', 'height']) lbImg.removeAttribute(k); art = null; back?.focus?.({ preventScroll: true }); back = null; };
+  // drawings: a work grows from its place on the wall into its frame up close, and the arrows walk along the wall
+  const works = [...document.querySelectorAll('.hall .zoom')];
+  let art = null;
+  const hang = (img) => {
+    art = img; back = img;
+    lbImg.src = img.src; lbImg.alt = img.alt; lbImg.width = img.width; lbImg.height = img.height;
+    const big = new Image(); big.src = img.dataset.full;
+    big.decode().then(() => { if (art === img) lbImg.src = big.src; }).catch(() => {});
+    lbImg.style.setProperty('--r', img.width / img.height);
+    lbCap.innerHTML = img.nextElementSibling.innerHTML;
+    lb.classList.add('on', 'art'); lb.classList.toggle('cv', img.parentElement.classList.contains('cv'));
+  };
+  const step = (n) => { hang(works[(works.indexOf(art) + n + works.length) % works.length]); art.scrollIntoView({ block: 'nearest', behavior: 'instant' }); };
+  const approach = (img) => {
+    const f = img.getBoundingClientRect();
+    hang(img); lbBtn.focus();
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const t = lbImg.getBoundingClientRect();
+    lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    lb.animate([{ backgroundColor: '#0f7a5600' }, { backgroundColor: '#0f7a56' }], { duration: 300 });
+  };
+  lb.addEventListener('click', (e) => {
+    const b = e.target.closest('.pv,.nx');
+    if (b) step(b.className === 'nx' ? 1 : -1); else close();
+  });
+  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.hall .zoom')) { e.preventDefault(); approach(e.target); } });
   addEventListener('keydown', (e) => {
     if (!lb.classList.contains('on')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'Tab') { e.preventDefault(); lbBtn.focus(); }
+    if (art && e.key === 'ArrowRight') step(1);
+    if (art && e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const b = [...lb.querySelectorAll('button')].filter((x) => x.offsetWidth), i = b.indexOf(document.activeElement);
+      b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
   });
 
   document.addEventListener('click', (e) => {
@@ -53,10 +84,11 @@
       return;
     }
     const img = e.target.closest('main .zoom, main .grid img, main .cover-row img, main .iter-row img');
+    if (img?.closest('.hall')) { approach(img); return; }
     if (img && !img.closest('a')) {
       back = document.activeElement;
       lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
-      lbCap.innerHTML = img.closest('.fr')?.querySelector('figcaption').innerHTML || '';
+      lbCap.innerHTML = '';
       lb.classList.add('on'); lbBtn.focus();
     }
   });
@@ -216,120 +248,4 @@
   const settle = () => { if (!max || scrollY < 2) return; clearTimeout(timer); nudges = 9; bounce?.finish(); removeEventListener('scroll', settle); };
   addEventListener('scroll', settle, { passive: true });
   size();
-}
-
-/* Drawings: opens on the whole museum, then scrolling tours every work and pulls back out.
-   "See all" steps out of the tour at any time, and picking a work moves the camera to it.
-   The tour plays once: after its end the page is one screen that scrolls normally, for the rest of the visit. */
-{
-  const mus = document.querySelector('.mus'), view = mus.firstElementChild, rooms = view.firstElementChild;
-  const head = document.querySelector('body > header'), hangs = [...rooms.querySelectorAll('.hang')];
-  const works = [...rooms.querySelectorAll('.fr')], out = view.querySelector('.all');
-  const still = matchMedia('(prefers-reduced-motion:reduce), (max-height:479px)');
-  let W = 0, H = 0, step = 0, stops = [], queued = false;
-  let cam = null, move = null, free = false, from = 0, since = 0; // free: stepped out of the tour
-  let done = false, pick = 0; // done: the tour is over, and pick is the work being looked at
-  try { done = sessionStorage.getItem('toured') === '1'; } catch { /* storage is off */ }
-  mus.classList.toggle('done', done);
-  // the biggest size at which every work in a room fits on its wall
-  const fit = (h) => {
-    const s = getComputedStyle(h), hw = h.clientWidth - parseFloat(s.paddingLeft) * 2 - 2, hh = h.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
-    const fr = [...h.children].map((f) => { const c = f.style; const k = +c.getPropertyValue('--k'), t = f.classList.contains('cv') ? 0.08 : 0.115; return [(k - 2 * t) * c.getPropertyValue('--r') + 2 * t, k]; }); // width and height, frame included
-    const ok = (u) => {
-      let x = 0, row = 0, y = 0;
-      for (const [fw, k] of fr) {
-        const w = u * fw;
-        if (w > hw) return false;
-        if (x && x + u * 0.13 + w > hw) { y += row + u * 0.17; x = 0; row = 0; }
-        x += (x ? u * 0.13 : 0) + w; row = Math.max(row, u * k);
-      }
-      return y + row + u * 0.14 <= hh;
-    };
-    let u = 20;
-    for (let t = 20; t < 900; t += 1) if (ok(t)) u = t;
-    h.style.setProperty('--u', `${u}px`);
-    return u;
-  };
-  const size = () => {
-    if (!mus.offsetWidth) return; // another page is showing
-    document.body.style.setProperty('--nav', `${head.offsetHeight}px`);
-    W = view.clientWidth; H = view.clientHeight; rooms.style.transform = '';
-    for (const h of hangs) h.style.setProperty('--q', (fit(h) * 1.18 / (H * 0.74)).toFixed(3));
-    const o = view.getBoundingClientRect(), all = { x: W / 2, y: H / 2, s: 1 };
-    stops = [all, ...works.map((f) => {
-      const a = f.getBoundingClientRect(), hh = a.height * 1.2;
-      return { x: a.left - o.left + a.width / 2, y: a.top - o.top + hh / 2, s: Math.min(H * 0.86 / hh, W * 0.84 / a.width) };
-    }), all];
-    step = Math.max(380, H * 0.55);
-    mus.style.height = still.matches || done ? '' : `${step * (stops.length - 1) + H}px`;
-    draw();
-  };
-  const mid = (v, half, full) => Math.min(full - half, Math.max(half, v)); // never look past the outer walls
-  // the view a fraction t of the way from a to b, stepping back when the works are far apart
-  const blend = (a, b, t) => {
-    const near = a.s > 1.02 && b.s > 1.02, far = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / (W * 0.45));
-    const s = Math.max(1, a.s * (b.s / a.s) ** t * (near ? 1 - 0.5 * far * Math.sin(Math.PI * t) : 1));
-    // zooming keeps the work in place on screen, crossing moves evenly
-    const m = !near && a.s !== b.s ? (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s) : t;
-    return { x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m, s };
-  };
-  const ease = (t) => t * t * (3 - 2 * t);
-  const tour = () => {
-    const p = Math.min(stops.length - 1, Math.max(0, scrollY / step)), i = Math.min(stops.length - 2, Math.floor(p));
-    return blend(stops[i], stops[i + 1], ease(Math.min(1, Math.max(0, (p - i - 0.14) / 0.72)))); // rest at each work
-  };
-  const at = () => (done ? pick : free ? 0 : Math.round(scrollY / step)); // the stop in view, 0 or the last one for the whole museum
-  const draw = () => {
-    queued = false;
-    if (still.matches || !step) { rooms.style.transform = ''; out.hidden = true; return; }
-    const goal = done ? stops[pick] : free ? stops[0] : tour(), t = move ? Math.min(1, (performance.now() - move.t) / 800) : 1;
-    cam = t < 1 ? blend(move.a, goal, ease(t)) : goal;
-    if (t < 1) queue(); else move = null;
-    const { s } = cam, x = mid(cam.x, W / 2 / s, W), y = mid(cam.y, H / 2 / s, H);
-    rooms.style.transform = s < 1.0005 ? '' : `translate(${(W / 2 - x * s).toFixed(2)}px,${(H / 2 - y * s).toFixed(2)}px) scale(${s.toFixed(4)})`;
-    out.hidden = goal.s < 1.3;
-    const n = at() - 1;
-    works.forEach((f, i) => f.classList.toggle('on', i === n));
-  };
-  const queue = () => { if (!queued && mus.offsetWidth) { queued = true; requestAnimationFrame(draw); } };
-  const glide = () => { move = { a: cam, t: performance.now() }; queue(); };
-  const leave = () => { pick = 0; free = !done; from = scrollY; since = performance.now(); glide(); };
-  const visit = (i) => {
-    free = false; glide();
-    if (done) { pick = i + 1; scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    scrollTo({ top: mus.offsetTop - head.offsetHeight + (i + 1) * step, behavior: 'instant' });
-  };
-  // the whole museum is in view here, so taking the tour's length out of the page changes nothing on screen
-  const finish = () => {
-    const y = scrollY - step * (stops.length - 1);
-    done = true; free = false; move = null; pick = 0;
-    try { sessionStorage.setItem('toured', '1'); } catch { /* storage is off */ }
-    mus.classList.add('done'); mus.style.height = '';
-    scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-  };
-  out.addEventListener('click', () => { const f = works[at() - 1]; leave(); f?.querySelector('img').focus({ preventScroll: true }); });
-  rooms.addEventListener('click', (e) => {
-    const f = e.target.closest('.fr');
-    if (!f || still.matches) return; // without motion, a click opens the large view instead
-    e.stopPropagation();
-    if (f.classList.contains('on')) leave(); else visit(works.indexOf(f));
-  });
-  addEventListener('keydown', (e) => {
-    if (!mus.offsetWidth) return;
-    if (e.key === 'Escape' && !still.matches && !out.hidden) leave();
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.fr .zoom')) { e.preventDefault(); e.target.click(); }
-  });
-  view.addEventListener('scroll', () => { view.scrollTop = view.scrollLeft = 0; }); // tabbing must not shift the walls
-  addEventListener('hashchange', () => { free = false; move = null; pick = 0; });
-  addEventListener('scroll', () => {
-    if (!mus.offsetWidth) return;
-    if (!done && step && !still.matches && scrollY >= step * (stops.length - 1) - 1) finish();
-    if (free) { // scrolling on picks the tour back up, once leftover momentum has died down
-      if (performance.now() - since < 700) from = scrollY;
-      else if (Math.abs(scrollY - from) > 60) { free = false; glide(); }
-    }
-    queue();
-  }, { passive: true });
-  still.addEventListener('change', size);
-  new ResizeObserver(size).observe(view);
 }
