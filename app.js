@@ -187,7 +187,7 @@
     if (y >= max - 2) cur = panels.length - 1;
     sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
   };
-  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
+  const go = (i, behavior = 'smooth') => scrollTo({ top: i === panels.length - 1 ? max : Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
   sw.forEach((b, i) => b.addEventListener('click', () => go(i)));
   // tabbing to a project that is off screen brings it in
   track.addEventListener('focusin', (e) => {
