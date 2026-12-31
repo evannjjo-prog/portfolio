@@ -179,14 +179,14 @@ main:focus,h1:focus{outline:none}
 .bio{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,104px);padding-block:clamp(40px,5vw,80px) var(--sec);align-items:start}
 .bio h1{font-size:var(--t1);letter-spacing:-.036em;line-height:1.02;margin-bottom:28px}
 .bio p{margin-top:20px;max-width:56ch}.bio h1+p{font-size:var(--t3);line-height:1.4;letter-spacing:-.012em}.bio .f{display:flex;gap:8px 28px;flex-wrap:wrap;margin-top:28px}
-.bio>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%}
+.bio>img{width:100%;height:auto;max-width:620px;align-self:end;justify-self:end}
 .life{padding-bottom:var(--sec)}.lr{display:flex;gap:var(--gap);margin-bottom:var(--gap)}.lr figure{flex:var(--r) 1 0}.lr img{width:100%;aspect-ratio:var(--r);object-fit:cover}
 .q-sec{padding-bottom:var(--sec)}
 .resume-view{padding-block:28px var(--sec)}.resume-view h1{font-size:var(--t1);margin:12px 0 28px}.resume-page{border:1px solid var(--line);max-width:min(900px,100%)}
 
 @media(max-width:960px){
 .story{grid-template-columns:minmax(0,1fr)}.story>*,.narrow>h2,.narrow>p{grid-column:1}.narrow>h2{padding:0;margin-bottom:8px}
-.bio{grid-template-columns:minmax(0,1fr)}.bio>img{aspect-ratio:4/3}
+.bio{grid-template-columns:minmax(0,1fr)}.bio>img{max-width:440px;justify-self:center}
 }
 @media(max-width:640px){
 nav{gap:12px}nav .me{font-size:var(--t4)}
@@ -244,7 +244,7 @@ nav .me img{width:64px;height:auto}
 @media(min-width:1100px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
 /* About: yellow, and the NUR quote in NUR red */
 .ab{--c:var(--yellow);--f:var(--ink)}.bio.ab,.q-sec{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}
-.bio.ab{padding-block:clamp(28px,3vw,52px) clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.012em;line-height:.82;letter-spacing:-.055em}
+.bio.ab{padding-block:clamp(28px,3vw,52px) 0}.bio>.t{padding-bottom:clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.012em;line-height:.82;letter-spacing:-.055em}
 .bio h1+p{font-weight:600}.life{padding-block:clamp(40px,5vw,80px)}
 .q-sec{padding-block:clamp(40px,5vw,80px);margin-bottom:-1px}.q-sec .lg{width:clamp(110px,12vw,170px);margin-bottom:28px}.q-sec figcaption{color:inherit}.q-sec blockquote{font-weight:600}
 /* ---- homepage reel: one color and one big word per project, moved sideways by normal scrolling ---- */
