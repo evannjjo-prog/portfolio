@@ -290,7 +290,7 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .cs-demo .phone{margin-inline:7px}
 @media(max-width:640px){footer .f{gap:4px 16px}footer .e img{width:96px}.cs-demo .phone{margin-inline:5px}.grid:has(.label){row-gap:28px}}
 
-/* ---- Drawings: one green wall of gold frames that scrolls like any page ---- */
+/* ---- Drawings ---- */
 /* drawings: ink prints straight onto the wall color, paintings fill their block */
 .fr{position:relative;margin:0;grid-column:span 4;height:clamp(360px,36vw,520px);overflow:hidden;background:var(--c,#fff)}
 .c3{grid-column:span 3}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
