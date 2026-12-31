@@ -242,7 +242,11 @@ nav .me img{width:64px;height:auto}
 /* the color blocks meet the next one with no seam, and PIE's blue block needs a different footer */
 .next,.ch.pc{margin-bottom:-1px}main:not([hidden])[data-view=pie]~footer,body:has(main[data-view=pie]:not([hidden])) footer{background:var(--ink)}
 @media(min-width:1100px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
-.bio .wd{font-size:clamp(76px,9.4vw,150px);margin-bottom:12px}
+/* About: a sky blue block from his photos, and the NUR quote in NUR red */
+.ab{--c:#8fd0f5;--f:var(--ink)}.bio.ab,.q-sec{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}
+.bio.ab{padding-block:clamp(28px,3vw,52px) clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.04em;line-height:.82;letter-spacing:-.055em}
+.bio h1+p{font-weight:600}.life{padding-block:clamp(40px,5vw,80px)}
+.q-sec{padding-block:clamp(40px,5vw,80px);margin-bottom:-1px}.q-sec .lg{width:clamp(110px,12vw,170px);margin-bottom:28px}.q-sec figcaption{color:inherit}.q-sec blockquote{font-weight:600}
 /* ---- homepage reel: one color and one big word per project, moved sideways by normal scrolling ---- */
 .pc{--c:var(--blue);--f:#fff}.cap{--c:#ffcd00;--f:var(--ink)}.nur{--c:#a8201a;--f:#ffe9d6}.tasa{--c:#d9823b;--f:#2c160c}.pie{--c:#38231a;--f:#e8c27a}.dr{--c:#0f7a56;--f:#fff3dc}.in{--c:#fff;--f:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
