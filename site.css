@@ -254,10 +254,13 @@ nav .me img{width:64px;height:auto}
 .go{display:block;width:max-content;margin-top:12px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
 .in h1{font-weight:700;letter-spacing:-.055em;line-height:.88;margin-left:-.04em}.in p{margin-top:24px;color:var(--soft)}
 .ob{object-fit:cover}.dr .ob{box-sizing:border-box;border:min(8vw,44px) solid #b57d24;border-image:url(img/frame-gold.webp) 220 round;box-shadow:0 18px 30px -6px #0007}
+/* TASA posts are the same orange as the wall, so they hang as white-bordered prints */
+.fan{display:block;position:relative;aspect-ratio:4/5}.fan img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;object-fit:cover;border:clamp(7px,1.1vw,16px) solid #fff;box-shadow:0 14px 28px -6px #0007}
+.fan img:nth-child(1){transform:translate(-13%,2%) rotate(-9deg)}.fan img:nth-child(2){transform:translate(13%,3%) rotate(8deg)}.fan img:nth-child(3){transform:rotate(-1.5deg)}
 /* stacked: phones and reduced motion */
 .pn{padding:32px var(--g) 40px;display:grid;gap:28px;align-content:start}
 .pn .wd{font-size:min(27vw,190px)}.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:min(38vw,280px)}.lg{width:min(74vw,440px)}
-.pn .ob{width:min(100%,520px);height:auto}.pn .phone.ob{width:min(62vw,320px)}.in h1{font-size:min(26vw,190px)}
+.pn .ob{width:min(100%,520px);height:auto}.pn .phone.ob{width:min(62vw,320px)}.pn .fan.ob{width:min(66vw,400px);margin:12px auto 20px}.in h1{font-size:min(26vw,190px)}
 .pn.cap .ob{aspect-ratio:4/3}.pn.in .ob{aspect-ratio:1;object-position:50% 40%}
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
 body:has(main[data-view=home]:not([hidden]))>header{position:sticky;top:0;z-index:5;background:#fff;max-width:none}
@@ -270,13 +273,13 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .rl{--h:calc(100svh - 76px);position:sticky;top:76px;height:var(--h);overflow:hidden}
 .track{display:flex;height:100%;width:max-content;will-change:transform}
 /* --s is the name plus the photo, in screen heights, so the two never touch */
-.pn{display:block;width:max(92vw,calc(var(--h)*var(--s,1) + 14vw));height:100%;padding:0}.pn.pc{--s:1.53}.pn.cap{--s:1.69}.pn.nur{--s:1.78}.pn.tasa{--s:1.35}.pn.pie{--s:1.49}.pn.dr{--s:1.5;--h:min(100svh - 76px,58vw);width:max(92vw,calc(var(--h)*1.5 + 11vw))}.pn.in{width:92vw}
+.pn{display:block;width:max(92vw,calc(var(--h)*var(--s,1) + 14vw));height:100%;padding:0}.pn.pc{--s:1.53}.pn.cap{--s:1.69}.pn.nur{--s:1.78}.pn.tasa{--s:1.41}.pn.pie{--s:1.49}.pn.dr{--s:1.5;--h:min(100svh - 76px,58vw);width:max(92vw,calc(var(--h)*1.5 + 11vw))}.pn.in{width:92vw}
 .pn .wd,.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{position:absolute;left:4vw;top:7%;font-size:calc(var(--h)*.37)}
 .pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:calc(var(--h)*.58)}
 .pn .lg{width:auto;height:62%;top:7%}
 .pn>p{position:absolute;left:4.4vw;bottom:6%;z-index:2}
 .pn .ob,.pn.in .ob,.pn.cap .ob{position:absolute;right:5vw;top:50%;width:auto;height:82%;aspect-ratio:4/5;translate:var(--x,0) -50%}
-.pn .phone.ob{height:90%;width:auto;aspect-ratio:804/1748}.pn.cap .ob{height:56%;aspect-ratio:1;top:64%}.pn.nur .ob,.pn.pie .ob{height:74%;top:56%}.pn.tasa .ob{height:74%;top:56%}
+.pn .phone.ob{height:90%;width:auto;aspect-ratio:804/1748}.pn.cap .ob{height:56%;aspect-ratio:1;top:64%}.pn.nur .ob,.pn.pie .ob{height:74%;top:56%}.pn.tasa .ob{width:auto;height:64%;top:51%;margin:0;right:calc(3vw + var(--h)*.115)}
 .dr .ob{aspect-ratio:auto;height:calc(var(--h)*.76);right:4vw;border-width:calc(var(--h)*.066)}
 .in .tx{position:absolute;left:var(--g);bottom:7%;width:50vw}.in h1{font-size:min(13.4vw,calc(var(--h)*.3))}.pn.in .ob{height:min(80%,52vw);right:4vw}
 }
