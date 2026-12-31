@@ -260,7 +260,7 @@ nav .me img{width:64px;height:auto}
 .pn .ob{width:min(100%,520px);height:auto}.pn .phone.ob{width:min(62vw,320px)}.in h1{font-size:min(26vw,190px)}
 .pn.cap .ob{aspect-ratio:4/3}.pn.in .ob{aspect-ratio:1;object-position:50% 40%}
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
-body:has(main:not([hidden]) .reel)>header{position:sticky;top:0;z-index:5;background:#fff;max-width:none}
+body:has(main[data-view=home]:not([hidden]))>header{position:sticky;top:0;z-index:5;background:#fff;max-width:none}
 body:has(main[data-view=home]:not([hidden])) nav .me{margin-right:0}
 .sw{display:flex;gap:4px;margin-right:auto;margin-left:12px}
 main:not([data-view=home])~.sw{display:none}
@@ -281,25 +281,20 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .in .tx{position:absolute;left:var(--g);bottom:7%;width:50vw}.in h1{font-size:min(13.4vw,calc(var(--h)*.3))}.pn.in .ob{height:min(80%,52vw);right:4vw}
 }
 
-/* ---- Drawings: a museum you walk through. Colored walls, framed work, wall labels, a floor ---- */
-.rm{--h:100svh;position:relative;background:var(--c);color:var(--f);overflow:hidden}
-.ent{--c:#b9a5ee;--f:var(--ink)}.people{--c:#f3f2f0;--f:var(--ink)}.mach{--c:#ffcd00;--f:var(--ink)}.paint{--c:var(--blue);--f:#fff}.crea{--c:#a8201a;--f:#ffe9d6}.stud{--c:#b9a5ee;--f:var(--ink)}
-.ent span{display:inline-block}
-.rm:after{content:"";position:absolute;inset:auto 0 0;height:var(--fl);background:linear-gradient(color-mix(in srgb,var(--c) 45%,#c9c7cd),color-mix(in srgb,var(--c) 14%,#e6e5e9));border-top:6px solid color-mix(in srgb,var(--c) 82%,#000)}
-.fr{flex:none;position:relative}
-.fr img{display:block;height:auto;width:100%;aspect-ratio:var(--r);object-fit:cover;box-sizing:border-box;background:#fff;border:7px solid #17161a;padding:clamp(10px,1.5vw,22px);box-shadow:0 14px 24px -8px #0006,0 2px 5px #0004}
-.fr.cv img{padding:0;border:0;box-shadow:6px 10px 22px -4px #0008,0 1px 3px #0006}
-.fr figcaption{width:max-content;max-width:100%;box-sizing:border-box;padding:9px 12px 10px;background:#fff;color:var(--soft);font-size:14px;line-height:1.35;box-shadow:0 1px 3px #0004}.fr b{display:block;font-weight:600;color:var(--ink)}
-/* stacked: each room is a wall you swipe along */
-.rm{--fl:44px;padding:36px 0 84px}.rm .wd{padding:0 var(--g);font-size:min(18vw,150px)}.ent .wd{font-size:min(21vw,190px)}.ent p{padding:20px var(--g) 0;font-size:var(--t3)}
-.hang{display:flex;gap:28px;align-items:center;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--g);padding:28px var(--g) 34px;scrollbar-width:none}.hang::-webkit-scrollbar{display:none}
-.fr{width:min(74vw,calc(420px*var(--r)));scroll-snap-align:start}.ent .fr{margin:28px var(--g) 0}.pair{display:contents}.fr figcaption{margin-top:16px}
-@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
-.rm{--h:calc(100svh - 76px);--fl:calc(var(--h)*.11);flex:none;height:100%;display:flex;align-items:center;gap:5vw;padding:0 5vw 0 5vw;box-sizing:border-box}
-.rm:before{content:"";position:absolute;inset:0 auto 0 0;width:70px;background:linear-gradient(90deg,#0003,#0000)}.ent:before{display:none}
-.rm .wd{padding:0;font-size:calc(var(--h)*.25);margin-top:calc(var(--fl)*-1)}
-.ent{display:block;width:calc(var(--h)*1.4 + 11vw + 180px);min-width:92vw;padding:0}.ent .fr{position:absolute;right:calc(3vw + 160px);top:calc(50% - var(--fl)/2);translate:0 -50%;margin:0}.ent .wd{position:absolute;left:4vw;top:7%;margin:0;font-size:calc(var(--h)*.37)}.ent span{display:block}.ent p{position:absolute;left:4.4vw;bottom:calc(var(--fl) + 5%);padding:0}
-.hang{overflow:visible;padding:0;gap:0;margin-top:calc(var(--fl)*-1)}
-.fr{width:calc(var(--h)*var(--k)*var(--r));margin-right:200px}.pair{display:flex;flex-direction:column;gap:calc(var(--h)*.045)}.hang>:last-child,.hang>:last-child .fr{margin-right:150px}.hang>.pair:last-child{margin-right:0}
-.fr figcaption{position:absolute;left:calc(100% + 16px);bottom:0;max-width:140px;margin:0}
-}
+/* ---- Drawings: a museum. First every room at once, then scrolling moves in on a few works (app.js sets --nav, --u, --q) ---- */
+body:has(main[data-view=drawings]:not([hidden]))>header{position:sticky;top:0;z-index:5;background:#fff;max-width:none}
+.view{position:sticky;top:var(--nav,76px);height:calc(100svh - var(--nav,76px));min-height:400px;overflow:hidden;background:var(--ink)}
+.rooms{position:absolute;inset:0;display:grid;transform-origin:0 0;grid-template-areas:"e e e e e e e p p p p p p p p" "m m m m n n n n c c c c s s s";grid-template-rows:50% 50%;grid-template-columns:repeat(15,minmax(0,1fr))}
+.ent{grid-area:e;--c:#b9a5ee;--f:var(--ink)}.people{grid-area:p;--c:#f3f2f0;--f:var(--ink)}.mach{grid-area:m;--c:#ffcd00;--f:var(--ink)}.paint{grid-area:n;--c:var(--blue);--f:#fff}.crea{grid-area:c;--c:#a8201a;--f:#ffe9d6}.stud{grid-area:s;--c:#b9a5ee;--f:var(--ink)}
+.rm{container-type:size;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--c);color:var(--f)}
+.rm:after{content:"";flex:none;height:9cqh;background:linear-gradient(color-mix(in srgb,var(--c) 45%,#c9c7cd),color-mix(in srgb,var(--c) 14%,#e6e5e9));border-top:.7cqh solid color-mix(in srgb,var(--c) 82%,#000)}
+.rm h2.wd{flex:none;padding:5cqh 4cqw 0;font-size:min(15cqh,17cqw)}
+.hang{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:calc(var(--u)*.17) calc(var(--u)*.13);padding:2cqh 3cqw 4cqh}
+.ent{flex-wrap:wrap}.ent .tt{position:absolute;left:4cqw;top:7cqh;z-index:1}.ent .wd{font-size:min(35cqh,21cqw)}.ent span{display:block}.ent p{margin-top:5cqh;font-size:clamp(12px,2.4cqw,20px)}
+.ent:after{width:100%}.ent .hang{width:43cqw;margin-left:auto;flex:1 0 0;box-sizing:border-box}
+.fr{flex:none;position:relative;height:calc(var(--u)*var(--k));aspect-ratio:var(--r)}
+.fr img{display:block;width:100%;height:100%;object-fit:cover;box-sizing:border-box;background:#fff;border:calc(var(--u)*.022) solid #17161a;padding:calc(var(--u)*.045);box-shadow:0 calc(var(--u)*.03) calc(var(--u)*.05) calc(var(--u)*-.01) #0006}
+.fr.cv img{padding:0;border:0}
+.fr figcaption{position:absolute;left:0;top:calc(100% + var(--u)*.03);width:max-content;margin:0;padding:8px 12px 9px;background:#fff;color:var(--soft);font-size:15px;line-height:1.3;transform:scale(var(--q));transform-origin:0 0;box-shadow:0 1px 3px #0004;pointer-events:none}.fr b{display:block;font-weight:600;color:var(--ink)}
+@media(max-aspect-ratio:1/1){.rooms{grid-template-areas:"e e" "p p" "m n" "c s";grid-template-rows:23% 25% 26% 26%;grid-template-columns:53% 47%}}
+.lb p{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:15px;color:#fffc}.lb p b{color:#fff;font-weight:600;margin-right:8px}.lb p:empty{display:none}

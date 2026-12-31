@@ -8,7 +8,7 @@
   // #playground is the old name of the drawings page
   const alias = { playground: 'drawings' };
   const navFor = { home: '', drawings: '#drawings', about: '#about', resume: '#about' };
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button');
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button'), lbCap = lb.querySelector('p');
   let back = null;
   // Back returns to the project you left on the homepage; the signature starts it over
   let homeY = 0, fresh = true;
@@ -56,6 +56,7 @@
     if (img && !img.closest('a')) {
       back = document.activeElement;
       lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+      lbCap.innerHTML = img.closest('.fr')?.querySelector('figcaption').innerHTML || '';
       lb.classList.add('on'); lbBtn.focus();
     }
   });
@@ -161,22 +162,21 @@
 }
 
 /* Homepage reel: scrolling down moves the projects sideways. Phones and reduced motion get a plain stack. */
-for (const reel of document.querySelectorAll('.reel')) {
-  const stage = reel.firstElementChild, track = stage.firstElementChild;
-  const panels = [...track.children], sw = reel.classList.contains('mus') ? [] : [...document.querySelectorAll('.sw button')];
+{
+  const reel = document.querySelector('.reel'), stage = reel.firstElementChild, track = stage.firstElementChild;
+  const panels = [...track.children], sw = [...document.querySelectorAll('.sw button')];
   const wide = matchMedia('(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
   let max = 0, vw = 0, queued = false;
-  const pace = reel.classList.contains('mus') ? 1.6 : 1; // the museum is long, so it walks faster than it scrolls
   const size = () => {
     if (!track.offsetWidth) return; // another page is showing
     vw = innerWidth; max = wide.matches ? Math.max(0, track.offsetWidth - vw) : 0;
-    reel.style.height = max ? `${max / pace + stage.offsetHeight}px` : '';
+    reel.style.height = max ? `${max + stage.offsetHeight}px` : '';
     draw();
   };
   const draw = () => {
     queued = false;
     if (!max) { track.style.transform = ''; panels.forEach((p) => p.style.removeProperty('--x')); return; }
-    const y = Math.min(max, Math.max(0, scrollY * pace));
+    const y = Math.min(max, Math.max(0, scrollY));
     track.style.transform = `translate3d(${-y}px,0,0)`;
     let cur = 0;
     panels.forEach((p, i) => {
@@ -187,15 +187,73 @@ for (const reel of document.querySelectorAll('.reel')) {
     if (y >= max - 2) cur = panels.length - 1;
     sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
   };
-  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)) / pace, behavior });
+  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
   sw.forEach((b, i) => b.addEventListener('click', () => go(i)));
   // tabbing to a project that is off screen brings it in
   track.addEventListener('focusin', (e) => {
-    const i = panels.indexOf(e.target.closest('.pn, .rm'));
+    const i = panels.indexOf(e.target.closest('.pn'));
     if (max && i > 0 && e.target.matches(':focus-visible')) { stage.scrollLeft = 0; go(i, 'instant'); }
   });
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
   addEventListener('resize', size); wide.addEventListener('change', size);
   new ResizeObserver(size).observe(track);
   size();
+}
+
+/* Drawings: opens on the whole museum, then scrolling moves the camera to a few works and back out. */
+{
+  const mus = document.querySelector('.mus'), view = mus.firstElementChild, rooms = view.firstElementChild;
+  const head = document.querySelector('body > header'), hangs = [...rooms.querySelectorAll('.hang')];
+  const works = [...rooms.querySelectorAll('[data-stop]')].sort((a, b) => a.dataset.stop - b.dataset.stop);
+  const still = matchMedia('(prefers-reduced-motion:reduce), (max-height:479px)');
+  let W = 0, H = 0, step = 0, stops = [], queued = false;
+  // the biggest size at which every work in a room fits on its wall
+  const fit = (h) => {
+    const s = getComputedStyle(h), hw = h.clientWidth - parseFloat(s.paddingLeft) * 2 - 2, hh = h.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
+    const fr = [...h.children].map((f) => { const c = f.style; return [+c.getPropertyValue('--r'), +c.getPropertyValue('--k')]; });
+    const ok = (u) => {
+      let x = 0, row = 0, y = 0;
+      for (const [r, k] of fr) {
+        const w = u * r * k;
+        if (w > hw) return false;
+        if (x && x + u * 0.13 + w > hw) { y += row + u * 0.17; x = 0; row = 0; }
+        x += (x ? u * 0.13 : 0) + w; row = Math.max(row, u * k);
+      }
+      return y + row + u * 0.14 <= hh;
+    };
+    let u = 20;
+    for (let t = 20; t < 900; t += 1) if (ok(t)) u = t;
+    h.style.setProperty('--u', `${u}px`);
+    return u;
+  };
+  const size = () => {
+    if (!mus.offsetWidth) return; // another page is showing
+    document.body.style.setProperty('--nav', `${head.offsetHeight}px`);
+    W = view.clientWidth; H = view.clientHeight; rooms.style.transform = '';
+    for (const h of hangs) h.style.setProperty('--q', (fit(h) * 1.18 / (H * 0.74)).toFixed(3));
+    const o = view.getBoundingClientRect(), all = { x: W / 2, y: H / 2, s: 1 };
+    stops = [all, ...works.map((f) => {
+      const a = f.getBoundingClientRect(), hh = a.height * 1.2;
+      return { x: a.left - o.left + a.width / 2, y: a.top - o.top + hh / 2, s: Math.min(H * 0.86 / hh, W * 0.84 / a.width) };
+    }), all];
+    step = Math.max(520, H * 0.85);
+    mus.style.height = still.matches ? '' : `${step * (stops.length - 1) + H}px`;
+    draw();
+  };
+  const mid = (v, half, full) => Math.min(full - half, Math.max(half, v)); // never look past the outer walls
+  const draw = () => {
+    queued = false;
+    if (still.matches || !step) { rooms.style.transform = ''; return; }
+    const p = Math.min(stops.length - 1, Math.max(0, scrollY / step)), i = Math.min(stops.length - 2, Math.floor(p)), a = stops[i], b = stops[i + 1];
+    let t = Math.min(1, Math.max(0, (p - i - 0.14) / 0.72)); t = t * t * (3 - 2 * t); // rest at each work
+    const between = a.s > 1 && b.s > 1 ? 1 - 0.45 * Math.sin(Math.PI * t) : 1; // step back while crossing the room
+    const s = Math.max(1, a.s * (b.s / a.s) ** t * between);
+    // zooming keeps the work in place on screen, crossing moves evenly
+    const m = between === 1 && a.s !== b.s ? (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s) : t;
+    const x = mid(a.x + (b.x - a.x) * m, W / 2 / s, W), y = mid(a.y + (b.y - a.y) * m, H / 2 / s, H);
+    rooms.style.transform = s === 1 ? '' : `translate(${(W / 2 - x * s).toFixed(2)}px,${(H / 2 - y * s).toFixed(2)}px) scale(${s.toFixed(4)})`;
+  };
+  addEventListener('scroll', () => { if (!queued && mus.offsetWidth) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  still.addEventListener('change', size);
+  new ResizeObserver(size).observe(view);
 }
