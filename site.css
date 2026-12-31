@@ -1,5 +1,5 @@
 :root{color-scheme:light;
-/* color */ --ink:#15171a;--soft:#565c64;--line:#d9dce0;--blue:#1c4e8a;--on:#dde7f3;--on-line:#ffffff3d;--paper:#f5f1e6;--device:#0d1b2e;
+/* color */ --ink:#14182b;--soft:#575b6b;--line:#dcdde6;--blue:#2141ae;--clay:#eab9a6;--on:#e3e8fa;--on-line:#ffffff3d;--paper:#f5f1e6;--device:#101a45;
 /* type: five sizes */ --t1:clamp(40px,5vw,80px);--t2:clamp(30px,3.6vw,54px);--t3:clamp(21px,1.75vw,25px);--t4:17px;--t5:15px;
 /* space: 8 12 20 28 44 72, then --sec between sections */ --g:max(5vw,20px);--gap:clamp(20px,2.4vw,36px);--sec:clamp(80px,10vw,152px)}
 *{box-sizing:border-box;min-width:0}
@@ -62,7 +62,7 @@ nav .me{font-weight:600;font-size:var(--t4);letter-spacing:-.025em;margin-right:
 .about .t{display:grid;gap:20px}.about .t p{max-width:58ch}
 blockquote{border-top:1px solid var(--line);padding-top:28px;margin-top:12px;font-size:var(--t3);line-height:1.4;letter-spacing:-.012em;max-width:44ch}
 figcaption{margin-top:12px;color:var(--soft)}
-footer{background:var(--ink);color:#fff;padding-block:clamp(64px,8vw,120px) 28px}
+footer{background:var(--blue);color:#fff;padding-block:clamp(64px,8vw,120px) 28px}
 footer .f{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:var(--t4)}
 footer .e{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-top:clamp(56px,8vw,120px);color:var(--on);font-size:var(--t5)}
 footer .e img{width:120px;filter:brightness(0) invert(1)}
@@ -212,3 +212,16 @@ nav{gap:12px}nav .me{font-size:var(--t4)}
 .s12{grid-column:1/-1}.app-pic{background:var(--blue)}.p .app-pic img{object-position:50% 56%}
 .ch+.work{padding-top:0}
 @media(max-width:640px){.pages{grid-template-columns:minmax(0,1fr);gap:44px}.pages .p+.p{margin-top:0}}
+
+/* ---- pen stippling: Evan's drawings and the survey in dots, colors from his bottle painting ---- */
+nav .me img{width:64px;height:auto}
+.steps ol [aria-current]:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:var(--clay)}
+.hund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,5vw,80px);margin-top:44px}
+.hund svg{display:block;width:100%;overflow:visible;stroke:var(--clay);stroke-width:.62;stroke-linecap:round}.hund .on{stroke:var(--blue);stroke-width:.7}
+.hund b{display:block;margin:20px 0 4px;font-size:var(--t2);font-weight:500;line-height:1.1;letter-spacing:-.02em}.hund span{color:var(--soft)}
+.flip{position:relative;background:#fff}.flip img+img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s ease-out;mix-blend-mode:multiply}
+.flip img:first-child{transition:opacity .2s ease-out}
+@media(hover:hover){.flip:hover img:first-child,.p:hover .flip img:first-child{opacity:0}.flip:hover img+img,.p:hover .flip img+img{opacity:1}}
+.pages .flip{background:#f8e9e2}.pages .flip img{object-position:50% 0}
+.lean{display:flex;justify-content:flex-end}.lean .flip{width:min(420px,70%)}.lean img{display:block;width:100%}
+@media(max-width:640px){nav .me img{width:52px}.hund{gap:20px}}
