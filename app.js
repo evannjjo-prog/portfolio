@@ -201,7 +201,8 @@
 }
 
 /* Drawings: opens on the whole museum, then scrolling tours every work and pulls back out.
-   "See all" steps out of the tour at any time, and picking a work moves the camera to it. */
+   "See all" steps out of the tour at any time, and picking a work moves the camera to it.
+   The tour plays once: after its end the page is one screen that scrolls normally, for the rest of the visit. */
 {
   const mus = document.querySelector('.mus'), view = mus.firstElementChild, rooms = view.firstElementChild;
   const head = document.querySelector('body > header'), hangs = [...rooms.querySelectorAll('.hang')];
@@ -209,6 +210,9 @@
   const still = matchMedia('(prefers-reduced-motion:reduce), (max-height:479px)');
   let W = 0, H = 0, step = 0, stops = [], queued = false;
   let cam = null, move = null, free = false, from = 0, since = 0; // free: stepped out of the tour
+  let done = false, pick = 0; // done: the tour is over, and pick is the work being looked at
+  try { done = sessionStorage.getItem('toured') === '1'; } catch { /* storage is off */ }
+  mus.classList.toggle('done', done);
   // the biggest size at which every work in a room fits on its wall
   const fit = (h) => {
     const s = getComputedStyle(h), hw = h.clientWidth - parseFloat(s.paddingLeft) * 2 - 2, hh = h.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
@@ -239,7 +243,7 @@
       return { x: a.left - o.left + a.width / 2, y: a.top - o.top + hh / 2, s: Math.min(H * 0.86 / hh, W * 0.84 / a.width) };
     }), all];
     step = Math.max(380, H * 0.55);
-    mus.style.height = still.matches ? '' : `${step * (stops.length - 1) + H}px`;
+    mus.style.height = still.matches || done ? '' : `${step * (stops.length - 1) + H}px`;
     draw();
   };
   const mid = (v, half, full) => Math.min(full - half, Math.max(half, v)); // never look past the outer walls
@@ -256,11 +260,11 @@
     const p = Math.min(stops.length - 1, Math.max(0, scrollY / step)), i = Math.min(stops.length - 2, Math.floor(p));
     return blend(stops[i], stops[i + 1], ease(Math.min(1, Math.max(0, (p - i - 0.14) / 0.72)))); // rest at each work
   };
-  const at = () => (free ? 0 : Math.round(scrollY / step)); // the stop in view, 0 or the last one for the whole museum
+  const at = () => (done ? pick : free ? 0 : Math.round(scrollY / step)); // the stop in view, 0 or the last one for the whole museum
   const draw = () => {
     queued = false;
     if (still.matches || !step) { rooms.style.transform = ''; out.hidden = true; return; }
-    const goal = free ? stops[0] : tour(), t = move ? Math.min(1, (performance.now() - move.t) / 800) : 1;
+    const goal = done ? stops[pick] : free ? stops[0] : tour(), t = move ? Math.min(1, (performance.now() - move.t) / 800) : 1;
     cam = t < 1 ? blend(move.a, goal, ease(t)) : goal;
     if (t < 1) queue(); else move = null;
     const { s } = cam, x = mid(cam.x, W / 2 / s, W), y = mid(cam.y, H / 2 / s, H);
@@ -271,8 +275,20 @@
   };
   const queue = () => { if (!queued && mus.offsetWidth) { queued = true; requestAnimationFrame(draw); } };
   const glide = () => { move = { a: cam, t: performance.now() }; queue(); };
-  const leave = () => { free = true; from = scrollY; since = performance.now(); glide(); };
-  const visit = (i) => { free = false; glide(); scrollTo({ top: mus.offsetTop - head.offsetHeight + (i + 1) * step, behavior: 'instant' }); };
+  const leave = () => { pick = 0; free = !done; from = scrollY; since = performance.now(); glide(); };
+  const visit = (i) => {
+    free = false; glide();
+    if (done) { pick = i + 1; scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    scrollTo({ top: mus.offsetTop - head.offsetHeight + (i + 1) * step, behavior: 'instant' });
+  };
+  // the whole museum is in view here, so taking the tour's length out of the page changes nothing on screen
+  const finish = () => {
+    const y = scrollY - step * (stops.length - 1);
+    done = true; free = false; move = null; pick = 0;
+    try { sessionStorage.setItem('toured', '1'); } catch { /* storage is off */ }
+    mus.classList.add('done'); mus.style.height = '';
+    scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  };
   out.addEventListener('click', () => { const f = works[at() - 1]; leave(); f?.querySelector('img').focus({ preventScroll: true }); });
   rooms.addEventListener('click', (e) => {
     const f = e.target.closest('.fr');
@@ -286,8 +302,10 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.fr .zoom')) { e.preventDefault(); e.target.click(); }
   });
   view.addEventListener('scroll', () => { view.scrollTop = view.scrollLeft = 0; }); // tabbing must not shift the walls
-  addEventListener('hashchange', () => { free = false; move = null; });
+  addEventListener('hashchange', () => { free = false; move = null; pick = 0; });
   addEventListener('scroll', () => {
+    if (!mus.offsetWidth) return;
+    if (!done && step && !still.matches && scrollY >= step * (stops.length - 1) - 1) finish();
     if (free) { // scrolling on picks the tour back up, once leftover momentum has died down
       if (performance.now() - since < 700) from = scrollY;
       else if (Math.abs(scrollY - from) > 60) { free = false; glide(); }
