@@ -10,6 +10,8 @@
   const navFor = { home: '', drawings: '#drawings', about: '#about', resume: '#about' };
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button');
   let back = null;
+  // Back returns to the project you left on the homepage; the signature starts it over
+  let homeY = 0, fresh = true;
 
   const route = () => {
     const h = location.hash.slice(1), name = alias[h] || h, view = name in titles ? name : 'home';
@@ -18,7 +20,8 @@
     document.title = titles[view];
     const cur = navFor[view] ?? '#work';
     for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === cur);
-    scrollTo({ top: 0, behavior: 'instant' });
+    scrollTo({ top: view === 'home' && !fresh ? homeY : 0, behavior: 'instant' });
+    fresh = false;
   };
 
   const close = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); back?.focus?.(); back = null; };
@@ -39,6 +42,7 @@
     }
     // clicking the link of the page you are on goes back to its top
     const a = e.target.closest('a[href^="#"]');
+    if (a) { if (!document.querySelector('[data-view=home]').hidden) homeY = scrollY; if (a.getAttribute('href') === '#home') fresh = true; }
     if (a && a.getAttribute('href') === location.hash) { route(); return; }
     const more = e.target.closest('.more-btn');
     if (more) {
@@ -154,4 +158,43 @@
 
   addEventListener('hashchange', route);
   route();
+}
+
+/* Homepage reel: scrolling down moves the projects sideways. Phones and reduced motion get a plain stack. */
+{
+  const reel = document.querySelector('.reel'), stage = reel.firstElementChild, track = stage.firstElementChild;
+  const panels = [...track.children], sw = [...document.querySelectorAll('.sw button')];
+  const wide = matchMedia('(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
+  let max = 0, vw = 0, queued = false;
+  const size = () => {
+    if (!track.offsetWidth) return; // another page is showing
+    vw = innerWidth; max = wide.matches ? Math.max(0, track.offsetWidth - vw) : 0;
+    reel.style.height = max ? `${max + stage.offsetHeight}px` : '';
+    draw();
+  };
+  const draw = () => {
+    queued = false;
+    if (!max) { track.style.transform = ''; panels.forEach((p) => p.style.removeProperty('--x')); return; }
+    const y = Math.min(max, Math.max(0, scrollY));
+    track.style.transform = `translate3d(${-y}px,0,0)`;
+    let cur = 0;
+    panels.forEach((p, i) => {
+      const from = p.offsetLeft - y;
+      if (from < vw * 0.45) cur = i;
+      if (i && from < vw && from > -p.offsetWidth) p.style.setProperty('--x', `${Math.max(-60, from * 0.1).toFixed(1)}px`);
+    });
+    if (y >= max - 2) cur = panels.length - 1;
+    sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
+  };
+  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
+  sw.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // tabbing to a project that is off screen brings it in
+  track.addEventListener('focusin', (e) => {
+    const i = panels.indexOf(e.target.closest('.pn'));
+    if (max && i > 0 && e.target.matches(':focus-visible')) { stage.scrollLeft = 0; go(i, 'instant'); }
+  });
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  addEventListener('resize', size); wide.addEventListener('change', size);
+  new ResizeObserver(size).observe(track);
+  size();
 }
