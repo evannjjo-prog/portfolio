@@ -19,7 +19,7 @@
     for (const m of document.querySelectorAll('main[data-view]')) m.hidden = m.dataset.view !== view;
     document.title = titles[view];
     const cur = navFor[view] ?? '#work';
-    for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === cur);
+    for (const a of document.querySelectorAll('nav a')) a.getAttribute('href') === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     scrollTo({ top: view === 'home' && !fresh ? homeY : 0, behavior: 'instant' });
     fresh = false;
   };
@@ -232,7 +232,7 @@
       if (i > 1 && from < vw && from > -wid[i]) obs[i].style.translate = `${Math.max(0, from * 0.1).toFixed(2)}px -50%`;
     });
     if (pos >= max - 2) cur = panels.length - 1;
-    if (cur !== on) { on = cur; sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur)); }
+    if (cur !== on) { on = cur; sw.forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
   };
   // the projects ease toward where the page is scrolled to, so mouse wheel steps don't show as jumps
   const follow = (t) => {
