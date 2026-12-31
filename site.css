@@ -413,3 +413,7 @@ main:is([data-view=pricecenter],[data-view=capstone],[data-view=nur],[data-view=
 .hund{max-width:940px}
 main[data-view=capstone] .cover img{aspect-ratio:21/9;object-fit:cover;object-position:50% 60%}
 @media(min-width:961px){.cmp{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
+.ba{display:grid;gap:clamp(28px,3vw,44px)}.ba-b,.ba-a{display:grid;gap:8px;margin-top:12px}.ba-b{grid-template-columns:1fr 1fr}.ba img{width:100%;height:auto;display:block}.ba .note{margin-top:4px}
+@media (min-width:641px){.ba{grid-template-columns:42fr 58fr}}
+.ba>div{display:flex;flex-direction:column}.story .ba .tag{margin-top:0}.ba-b{flex:1}.ba-b img{height:100%;object-fit:cover}
+main[data-view=nur] .q blockquote{max-width:none;font-size:clamp(24px,3vw,44px)}
