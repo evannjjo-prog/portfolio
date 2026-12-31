@@ -231,13 +231,13 @@ nav .me img{width:64px;height:auto}
 .ch{padding-block:clamp(28px,3vw,52px) clamp(36px,4vw,64px)}
 .ch .soft:not(.pl *){color:inherit}
 .ch .wd{font-size:clamp(88px,19vw,310px);margin-left:-.04em;max-width:none}.ch.pc .wd,.ch.dr .wd{font-size:clamp(58px,15.2vw,244px)}
-.ch .lg{width:min(58vw,560px);margin:0}
+.ch .lg{width:min(58vw,560px);margin:0}.ch.nur .lg{width:min(74vw,680px)}.ch.pie .lg{width:min(42vw,300px)}
 .ch .wd+h1{font-size:var(--t2);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:20ch;margin-top:clamp(28px,3vw,48px)}
 .ch .wd+h1+p,.ch .wd+p{margin-top:20px}
 .ch:not(.pc)+.w>.cover,.ch:not(.pc)+.w>.cover-row,.ch.dr+.wall{margin-top:clamp(28px,4vw,64px)}
 .stats-band{background:var(--c);color:var(--f)}.stats-band .stats span,.stats-band .note{color:inherit}.stats strong{font-weight:700;font-size:clamp(56px,7.6vw,124px);line-height:.95;letter-spacing:-.05em}
 .next{margin-top:var(--sec);border:0;padding-block:clamp(28px,3vw,48px) clamp(36px,4vw,60px)}
-.next .wd{margin:20px 0 0 -.04em;font-size:clamp(72px,14vw,220px)}.next.pc .wd{font-size:clamp(58px,13vw,210px)}.next .lg{width:min(44vw,360px);margin-left:0}
+.next .wd{margin:20px 0 0 -.04em;font-size:clamp(72px,14vw,220px)}.next.pc .wd{font-size:clamp(58px,13vw,210px)}.next .lg{width:min(44vw,360px);margin-left:0}.next.nur .lg{width:min(60vw,460px)}.next.pie .lg{width:min(34vw,210px)}
 .next h2{font-size:var(--t3);margin-top:24px}
 /* the color blocks meet the next one with no seam, and PIE's blue block needs a different footer */
 .next,.ch.pc{margin-bottom:-1px}main:not([hidden])[data-view=pie]~footer,body:has(main[data-view=pie]:not([hidden])) footer{background:var(--ink)}
@@ -249,7 +249,7 @@ nav .me img{width:64px;height:auto}
 .sw{display:none}
 .pn{position:relative;display:block;flex:none;overflow:hidden;background:var(--c);color:var(--f);text-decoration:none}
 .wd{font-weight:700;line-height:.82;letter-spacing:-.055em;text-wrap:nowrap}
-.lg{background:currentColor;aspect-ratio:1.219;-webkit-mask:url(img/tasa-word.webp) center/contain no-repeat;mask:url(img/tasa-word.webp) center/contain no-repeat}
+.lg{--m:url(img/tasa-word.webp);background:currentColor;aspect-ratio:1.219;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}.nur .lg{--m:url(img/nur-word.svg);aspect-ratio:3.026}.pie .lg{--m:url(img/pie-word.svg);aspect-ratio:.728}.pc .lg{--m:url(img/trident.svg);aspect-ratio:1}
 .pn p{font-size:var(--t3);line-height:1.35;max-width:34ch;text-wrap:pretty}
 .go{display:block;width:max-content;margin-top:12px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
 .in h1{font-weight:700;letter-spacing:-.055em;line-height:.88;margin-left:-.04em}.in p{margin-top:24px;color:var(--soft)}
@@ -259,7 +259,7 @@ nav .me img{width:64px;height:auto}
 .fan img:nth-child(1){transform:translate(-13%,2%) rotate(-9deg)}.fan img:nth-child(2){transform:translate(13%,3%) rotate(8deg)}.fan img:nth-child(3){transform:rotate(-1.5deg)}
 /* stacked: phones and reduced motion */
 .pn{padding:32px var(--g) 40px;display:grid;gap:28px;align-content:start}
-.pn .wd{font-size:min(27vw,190px)}.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:min(38vw,280px)}.lg{width:min(74vw,440px)}
+.pn .wd{font-size:min(27vw,190px)}.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:min(38vw,280px)}.lg{width:min(74vw,440px)}.pie .lg{width:min(46vw,300px)}.pc .lg{width:min(58vw,340px)}
 .pn .ob{width:min(100%,520px);height:auto}.pn .phone.ob{width:min(62vw,320px)}.pn .fan.ob{width:min(66vw,400px);margin:12px auto 20px}.in h1{font-size:min(26vw,190px)}
 .pn.cap .ob{aspect-ratio:4/3}.pn.in .ob{aspect-ratio:1;object-position:50% 40%}
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
@@ -273,10 +273,10 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .rl{--h:calc(100svh - 76px);position:sticky;top:76px;height:var(--h);overflow:hidden}
 .track{display:flex;height:100%;width:max-content;will-change:transform}
 /* --s is the name plus the photo, in screen heights, so the two never touch */
-.pn{display:block;width:max(92vw,calc(var(--h)*var(--s,1) + 14vw));height:100%;padding:0}.pn.pc{--s:1.53}.pn.cap{--s:1.69}.pn.nur{--s:1.78}.pn.tasa{--s:1.41}.pn.pie{--s:1.49}.pn.dr{--s:1.5;--h:min(100svh - 76px,58vw);width:max(92vw,calc(var(--h)*1.5 + 11vw))}.pn.in{width:92vw}
+.pn{display:block;width:max(92vw,calc(var(--h)*var(--s,1) + 14vw));height:100%;padding:0}.pn.pc{--s:1.12}.pn.cap{--s:1.69}.pn.nur{--s:1.46}.pn.tasa{--s:1.41}.pn.pie{--s:1.2}.pn.dr{--s:1.5;--h:min(100svh - 76px,58vw);width:max(92vw,calc(var(--h)*1.5 + 11vw))}.pn.in{width:92vw}
 .pn .wd,.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{position:absolute;left:4vw;top:7%;font-size:calc(var(--h)*.37)}
 .pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:calc(var(--h)*.58)}
-.pn .lg{width:auto;height:62%;top:7%}
+.pn .lg{width:auto;height:62%;top:7%}.pn.nur .lg{height:29%;top:12%}.pn.pie .lg{height:60%;top:7%}.pn.pc .lg{height:58%;top:7%}
 .pn>p{position:absolute;left:4.4vw;bottom:6%;z-index:2}
 .pn .ob,.pn.in .ob,.pn.cap .ob{position:absolute;right:5vw;top:50%;width:auto;height:82%;aspect-ratio:4/5;translate:var(--x,0) -50%}
 .pn .phone.ob{height:90%;width:auto;aspect-ratio:804/1748}.pn.cap .ob{height:56%;aspect-ratio:1;top:64%}.pn.nur .ob,.pn.pie .ob{height:74%;top:56%}.pn.tasa .ob{width:auto;height:64%;top:51%;margin:0;right:calc(3vw + var(--h)*.115)}
