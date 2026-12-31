@@ -161,21 +161,22 @@
 }
 
 /* Homepage reel: scrolling down moves the projects sideways. Phones and reduced motion get a plain stack. */
-{
-  const reel = document.querySelector('.reel'), stage = reel.firstElementChild, track = stage.firstElementChild;
-  const panels = [...track.children], sw = [...document.querySelectorAll('.sw button')];
+for (const reel of document.querySelectorAll('.reel')) {
+  const stage = reel.firstElementChild, track = stage.firstElementChild;
+  const panels = [...track.children], sw = reel.classList.contains('mus') ? [] : [...document.querySelectorAll('.sw button')];
   const wide = matchMedia('(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
   let max = 0, vw = 0, queued = false;
+  const pace = reel.classList.contains('mus') ? 1.6 : 1; // the museum is long, so it walks faster than it scrolls
   const size = () => {
     if (!track.offsetWidth) return; // another page is showing
     vw = innerWidth; max = wide.matches ? Math.max(0, track.offsetWidth - vw) : 0;
-    reel.style.height = max ? `${max + stage.offsetHeight}px` : '';
+    reel.style.height = max ? `${max / pace + stage.offsetHeight}px` : '';
     draw();
   };
   const draw = () => {
     queued = false;
     if (!max) { track.style.transform = ''; panels.forEach((p) => p.style.removeProperty('--x')); return; }
-    const y = Math.min(max, Math.max(0, scrollY));
+    const y = Math.min(max, Math.max(0, scrollY * pace));
     track.style.transform = `translate3d(${-y}px,0,0)`;
     let cur = 0;
     panels.forEach((p, i) => {
@@ -186,11 +187,11 @@
     if (y >= max - 2) cur = panels.length - 1;
     sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
   };
-  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
+  const go = (i, behavior = 'smooth') => scrollTo({ top: Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)) / pace, behavior });
   sw.forEach((b, i) => b.addEventListener('click', () => go(i)));
   // tabbing to a project that is off screen brings it in
   track.addEventListener('focusin', (e) => {
-    const i = panels.indexOf(e.target.closest('.pn'));
+    const i = panels.indexOf(e.target.closest('.pn, .rm'));
     if (max && i > 0 && e.target.matches(':focus-visible')) { stage.scrollLeft = 0; go(i, 'instant'); }
   });
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
