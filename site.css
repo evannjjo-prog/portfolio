@@ -456,3 +456,7 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(max-width:899px){.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}.shots .phone{border-radius:28px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.p-col,.p-comp{grid-column:1/-1}.p-icon{grid-column:auto;grid-row:auto}.p-comp{grid-row:auto}.p-type .t{font-size:28px!important}}
 @media(max-width:640px){.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--g));padding:6px var(--g) 4px;scroll-padding:var(--g);scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots li{flex:0 0 56vw;scroll-snap-align:start}.parts{margin-inline:calc(-1*var(--g));grid-template-columns:minmax(0,1fr)}.parts>div{padding:28px var(--g) 32px}.ui{grid-template-columns:minmax(0,1fr)}.p-type .t{font-size:30px!important}}
 .lb:not(.art) :is(.pv,.nx){display:none}
+/* plain section names in the big font, normal sentences under them */
+.sec>h2,.narrow>h2{font-size:clamp(36px,5.4vw,84px);font-weight:700;line-height:.98;letter-spacing:-.05em;max-width:19ch;margin:0}
+.intro{font-size:clamp(19px,1.75vw,25px);font-weight:500;line-height:1.4;letter-spacing:-.012em;max-width:46ch;margin-top:clamp(16px,1.6vw,24px);text-wrap:pretty}
+.sec .intro{margin-top:clamp(16px,1.6vw,24px)}
