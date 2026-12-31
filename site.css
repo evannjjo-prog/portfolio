@@ -242,9 +242,9 @@ nav .me img{width:64px;height:auto}
 /* the color blocks meet the next one with no seam, and PIE's blue block needs a different footer */
 .next,.ch.pc{margin-bottom:-1px}main:not([hidden])[data-view=pie]~footer,body:has(main[data-view=pie]:not([hidden])) footer{background:var(--ink)}
 @media(min-width:1100px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
-/* About: a sky blue block from his photos, and the NUR quote in NUR red */
-.ab{--c:var(--sky);--f:var(--ink)}.bio.ab,.q-sec{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}
-.bio.ab{padding-block:clamp(28px,3vw,52px) clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.04em;line-height:.82;letter-spacing:-.055em}
+/* About: yellow, and the NUR quote in NUR red */
+.ab{--c:var(--yellow);--f:var(--ink)}.bio.ab,.q-sec{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}
+.bio.ab{padding-block:clamp(28px,3vw,52px) clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.012em;line-height:.82;letter-spacing:-.055em}
 .bio h1+p{font-weight:600}.life{padding-block:clamp(40px,5vw,80px)}
 .q-sec{padding-block:clamp(40px,5vw,80px);margin-bottom:-1px}.q-sec .lg{width:clamp(110px,12vw,170px);margin-bottom:28px}.q-sec figcaption{color:inherit}.q-sec blockquote{font-weight:600}
 /* ---- homepage reel: one color and one big word per project, moved sideways by normal scrolling ---- */
@@ -314,3 +314,10 @@ main[data-view=drawings]{background:var(--green);color:#fff}
 .lb.art p{bottom:26px;font-size:17px;color:#fff}.lb.art .pv,.lb.art .nx{display:block;top:auto;bottom:14px;right:auto;left:12px;font-size:40px;line-height:42px}.lb.art .nx{left:auto;right:12px}
 @media(min-width:900px){.lb.art .pv,.lb.art .nx{top:calc(50% - 24px);bottom:auto}.lb.art .pv{left:28px}.lb.art .nx{right:28px}}
 .nb{white-space:nowrap}
+
+/* ---- footer: one big line that fills the width, two lines on phones ---- */
+footer .e span{text-wrap:balance}footer{padding-block:clamp(44px,5vw,80px) 28px}footer .w{container-type:inline-size}
+footer .wd{font-size:18.3cqw;margin-left:-.05em}
+footer .f{font-size:var(--t3);margin-top:clamp(28px,3.6vw,52px)}footer .e{margin-top:clamp(44px,5vw,72px)}footer .e img{width:clamp(96px,11vw,160px)}
+@media(max-width:640px){footer .wd{font-size:30.5cqw;line-height:.92}footer .wd span{display:block}footer .f{font-size:var(--t4)}}
+@media(max-width:380px){footer .f{column-gap:12px;font-size:var(--t5)}footer .e img{width:80px}}
