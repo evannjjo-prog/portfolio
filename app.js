@@ -24,36 +24,47 @@
     fresh = false;
   };
 
-  const close = () => { lb.classList.remove('on', 'art', 'dk'); for (const k of ['src', 'style', 'width', 'height']) lbImg.removeAttribute(k); art = null; back?.focus?.({ preventScroll: true }); back = null; };
+  let closing = null;
+  const close = () => { closing?.cancel(); closing = null; lb.classList.remove('on', 'art', 'dk'); for (const k of ['src', 'style', 'width', 'height']) lbImg.removeAttribute(k); art = null; back?.focus?.({ preventScroll: true }); back = null; };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const shut = () => {
+    if (closing) return;
+    if (calm.matches) return close();
+    closing = lb.animate([{}, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    closing.onfinish = close;
+  };
+  const fadeIn = (from) => { if (!calm.matches) lbImg.animate([{ opacity: 0, transform: from }, {}], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
+  // the original is fetched as soon as a finger or mouse is on it, so it is ready to grow
+  document.querySelector('.hall').addEventListener('pointerover', (e) => { if (e.target.dataset.s) new Image().src = e.target.dataset.s; });
   // drawings: a work grows from its place on the wall into its frame up close, and the arrows walk along the wall
   const works = [...document.querySelectorAll('.hall .zoom')];
   let art = null;
   const hang = (img) => {
     art = img; back = img;
-    lbImg.src = img.src; lbImg.alt = img.alt; lbImg.width = img.width; lbImg.height = img.height;
+    lbImg.src = img.dataset.s || img.src; lbImg.alt = img.alt; lbImg.width = img.width; lbImg.height = img.height;
     const big = new Image(); big.src = img.dataset.full;
     big.decode().then(() => { if (art === img) lbImg.src = big.src; }).catch(() => {});
     lbImg.style.setProperty('--r', img.width / img.height);
     lbCap.innerHTML = img.nextElementSibling.innerHTML;
     lb.classList.add('on', 'art'); const w = getComputedStyle(img.parentElement).getPropertyValue('--c').trim(); lb.style.setProperty('--c', w || 'var(--ink)'); lb.classList.toggle('dk', img.parentElement.matches('.y,.o'));
   };
-  const step = (n) => { hang(works[(works.indexOf(art) + n + works.length) % works.length]); art.scrollIntoView({ block: 'nearest', behavior: 'instant' }); };
+  const step = (n) => { hang(works[(works.indexOf(art) + n + works.length) % works.length]); art.scrollIntoView({ block: 'nearest', behavior: 'instant' }); fadeIn(`translateX(${n * 28}px)`); };
   const approach = (img) => {
     const f = img.getBoundingClientRect();
     hang(img); lbBtn.focus();
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (calm.matches) return;
     const t = lbImg.getBoundingClientRect();
-    lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    lb.animate([{ backgroundColor: 'transparent' }, {}], { duration: 300 });
+    lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,.7,.1,1)' });
+    lb.animate([{ backgroundColor: 'transparent' }, {}], { duration: 420, easing: 'ease-out' });
   };
   lb.addEventListener('click', (e) => {
     const b = e.target.closest('.pv,.nx');
-    if (b) step(b.className === 'nx' ? 1 : -1); else close();
+    if (b) step(b.className === 'nx' ? 1 : -1); else shut();
   });
   addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.hall .zoom')) { e.preventDefault(); approach(e.target); } });
   addEventListener('keydown', (e) => {
     if (!lb.classList.contains('on')) return;
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') shut();
     if (art && e.key === 'ArrowRight') step(1);
     if (art && e.key === 'ArrowLeft') step(-1);
     if (e.key === 'Tab') {
@@ -74,7 +85,7 @@
     // clicking the link of the page you are on goes back to its top
     const a = e.target.closest('a[href^="#"]');
     if (a) { if (!document.querySelector('[data-view=home]').hidden) homeY = scrollY; if (a.getAttribute('href') === '#home') fresh = true; }
-    if (a && a.getAttribute('href') === location.hash) { route(); return; }
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }); return; }
     const more = e.target.closest('.more-btn');
     if (more) {
       const open = !more.closest('section').classList.toggle('work-collapsed');
@@ -90,6 +101,8 @@
       lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
       lbCap.innerHTML = '';
       lb.classList.add('on'); lbBtn.focus();
+      if (!calm.matches) lb.animate([{ opacity: 0 }, {}], { duration: 260, easing: 'ease-out' });
+      fadeIn('scale(.96)');
     }
   });
 
@@ -116,7 +129,8 @@
     const change = async (n) => {
       const old = shots[cur];
       show(n); old.classList.add('under');
-      await play(shots[n], n ? [{ transform: 'translateX(100%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+      if (n) play(old, [{ transform: 'none' }, { transform: 'translateX(-28%)' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.1,1)' }).catch(() => {});
+      await play(shots[n], n ? [{ transform: 'translateX(100%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.3,.7,.1,1)' });
       old.classList.remove('under');
     };
     const press = async ([x, y]) => {
@@ -198,55 +212,96 @@
   const reel = document.querySelector('.reel'), stage = reel.firstElementChild, track = stage.firstElementChild;
   const panels = [...track.children], sw = [...document.querySelectorAll('.sw button')];
   const wide = matchMedia('(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
-  let max = 0, vw = 0, queued = false;
+  const obs = panels.map((p) => p.querySelector('.ob')), soft = matchMedia('(pointer:coarse)').matches ? 45 : 95;
+  let max = 0, vw = 0, left = [], wid = [], pos = 0, last = 0, raf = 0, on = -1;
+  const aim = () => Math.min(max, Math.max(0, scrollY));
   const size = () => {
     if (!track.offsetWidth) return; // another page is showing
     vw = innerWidth; max = wide.matches ? Math.max(0, track.offsetWidth - vw) : 0;
+    left = panels.map((p) => p.offsetLeft); wid = panels.map((p) => p.offsetWidth);
     reel.style.height = max ? `${max + stage.offsetHeight}px` : '';
-    draw();
+    pos = aim(); draw();
   };
   const draw = () => {
-    queued = false;
-    if (!max) { track.style.transform = ''; panels.forEach((p) => p.style.removeProperty('--x')); return; }
-    const y = Math.min(max, Math.max(0, scrollY));
-    track.style.transform = `translate3d(${-y}px,0,0)`;
+    if (!max) { track.style.transform = ''; obs.forEach((o) => { o.style.translate = ''; }); return; }
+    track.style.transform = `translate3d(${-pos}px,0,0)`;
     let cur = 0;
-    panels.forEach((p, i) => {
-      const from = p.offsetLeft - y;
+    left.forEach((l, i) => {
+      const from = l - pos;
       if (from < vw * 0.45) cur = i;
-      if (i && from < vw && from > -p.offsetWidth) p.style.setProperty('--x', `${Math.max(0, from * 0.1).toFixed(1)}px`);
+      if (i > 1 && from < vw && from > -wid[i]) obs[i].style.translate = `${Math.max(0, from * 0.1).toFixed(2)}px -50%`;
     });
-    if (y >= max - 2) cur = panels.length - 1;
-    sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
+    if (pos >= max - 2) cur = panels.length - 1;
+    if (cur !== on) { on = cur; sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur)); }
   };
-  const go = (i, behavior = 'smooth') => scrollTo({ top: i === panels.length - 1 ? max : Math.min(max, Math.max(0, panels[i].offsetLeft - vw * 0.06)), behavior });
+  // the projects ease toward where the page is scrolled to, so mouse wheel steps don't show as jumps
+  const follow = (t) => {
+    const to = aim(), dt = Math.min(50, last ? t - last : 16);
+    last = t; pos += (to - pos) * (1 - Math.exp(-dt / soft));
+    if (Math.abs(to - pos) < 0.2) pos = to;
+    draw();
+    if (pos === to) { raf = last = 0; } else raf = requestAnimationFrame(follow);
+  };
+  const jump = () => { pos = aim(); if (left.length) draw(); };
+  const go = (i, behavior = 'smooth') => scrollTo({ top: i === panels.length - 1 ? max : Math.min(max, Math.max(0, left[i] - vw * 0.06)), behavior });
   sw.forEach((b, i) => b.addEventListener('click', () => go(i)));
   // tabbing to a project that is off screen brings it in
   track.addEventListener('focusin', (e) => {
     const i = panels.indexOf(e.target.closest('.pn'));
-    if (max && i > 0 && e.target.matches(':focus-visible')) { stage.scrollLeft = 0; go(i, 'instant'); }
+    if (max && i > 0 && e.target.matches(':focus-visible')) { stage.scrollLeft = 0; go(i, 'instant'); jump(); }
   });
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  addEventListener('scroll', () => { if (max && !raf && track.offsetWidth) raf = requestAnimationFrame(follow); }, { passive: true });
+  addEventListener('hashchange', () => { if (track.offsetWidth) size(); });
+  // swiping sideways works too, on a trackpad or with a finger
+  stage.addEventListener('wheel', (e) => {
+    if (!max || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); scrollBy({ top: e.deltaX, behavior: 'instant' });
+  }, { passive: false });
+  let swipe = null, coast = 0;
+  stage.addEventListener('touchstart', (e) => {
+    cancelAnimationFrame(coast);
+    swipe = max && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, from: scrollY, way: 0, px: e.touches[0].clientX, t: e.timeStamp, v: 0 } : null;
+  }, { passive: true });
+  stage.addEventListener('touchmove', (e) => {
+    if (!swipe) return;
+    const { clientX: x, clientY: y } = e.touches[0], dx = x - swipe.x, dy = y - swipe.y;
+    if (!swipe.way) { if (Math.hypot(dx, dy) < 6) return; if (Math.abs(dx) <= Math.abs(dy)) { swipe = null; return; } swipe.way = 1; }
+    if (e.cancelable) e.preventDefault();
+    const dt = Math.max(1, e.timeStamp - swipe.t);
+    swipe.v = swipe.v * 0.6 + ((swipe.px - x) / dt) * 0.4; swipe.px = x; swipe.t = e.timeStamp;
+    scrollTo({ top: swipe.from - dx, behavior: 'instant' });
+  }, { passive: false });
+  for (const end of ['touchend', 'touchcancel']) stage.addEventListener(end, (e) => {
+    if (!swipe?.way || e.timeStamp - swipe.t > 80) { swipe = null; return; }
+    let v = swipe.v, y = scrollY, was = performance.now(); swipe = null;
+    const roll = (t) => {
+      const dt = Math.min(50, Math.max(0, t - was)); was = t; y += v * dt; v *= Math.exp(-dt / 325);
+      if (!track.offsetWidth) return;
+      scrollTo({ top: y, behavior: 'instant' });
+      if (Math.abs(v) > 0.02 && y > 0 && y < max) coast = requestAnimationFrame(roll);
+    };
+    coast = requestAnimationFrame(roll);
+  }, { passive: true });
   addEventListener('resize', size); wide.addEventListener('change', size);
   new ResizeObserver(size).observe(track);
   // the first project bounces in from the edge up to eight times, until someone scrolls
-  let nudges = 0, bounce;
+  let nudges = 0;
   const nudge = () => {
     if (nudges >= 8) return;
     if (max && scrollY < 2 && track.offsetWidth && !document.hidden) {
       nudges++;
-      bounce = panels[1].animate([
-        { transform: 'none', easing: 'cubic-bezier(.2,.8,.3,1)' },
-        { transform: 'translateX(-2.4vw)', offset: .3, easing: 'cubic-bezier(.6,0,.9,.5)' },
-        { transform: 'none', offset: .56, easing: 'cubic-bezier(.2,.8,.3,1)' },
-        { transform: 'translateX(-.9vw)', offset: .75, easing: 'cubic-bezier(.6,0,.9,.5)' },
+      panels[1].animate([
+        { transform: 'none', easing: 'cubic-bezier(.3,0,.2,1)' },
+        { transform: 'translateX(-2.4vw)', offset: .34, easing: 'cubic-bezier(.45,0,.4,1)' },
+        { transform: 'none', offset: .64, easing: 'cubic-bezier(.3,0,.3,1)' },
+        { transform: 'translateX(-.7vw)', offset: .8, easing: 'cubic-bezier(.45,0,.4,1)' },
         { transform: 'none' },
-      ], 1300);
+      ], 1500);
     }
     timer = setTimeout(nudge, 2500);
   };
   let timer = setTimeout(nudge, 500);
-  const settle = () => { if (!max || scrollY < 2) return; clearTimeout(timer); nudges = 9; bounce?.finish(); removeEventListener('scroll', settle); };
+  const settle = () => { if (!max || scrollY < 2) return; clearTimeout(timer); nudges = 9; removeEventListener('scroll', settle); };
   addEventListener('scroll', settle, { passive: true });
   size();
 }
