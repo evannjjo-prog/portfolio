@@ -1,5 +1,5 @@
 :root{color-scheme:light;
-/* color */ --ink:#14182b;--soft:#575b6b;--line:#dcdde6;--blue:#2141ae;--clay:#eab9a6;--on:#e3e8fa;--on-line:#ffffff3d;--paper:#f5f1e6;--device:#101a45;
+/* color */ --ink:#14182b;--soft:#575b6b;--line:#dcdde6;--blue:#2141ae;--pale:#bccaf5;--on:#e3e8fa;--on-line:#ffffff3d;--paper:#f5f1e6;--device:#101a45;
 /* type: five sizes */ --t1:clamp(40px,5vw,80px);--t2:clamp(30px,3.6vw,54px);--t3:clamp(21px,1.75vw,25px);--t4:17px;--t5:15px;
 /* space: 8 12 20 28 44 72, then --sec between sections */ --g:max(5vw,20px);--gap:clamp(20px,2.4vw,36px);--sec:clamp(80px,10vw,152px)}
 *{box-sizing:border-box;min-width:0}
@@ -215,9 +215,9 @@ nav{gap:12px}nav .me{font-size:var(--t4)}
 
 /* ---- pen stippling: Evan's drawings and the survey in dots, colors from his bottle painting ---- */
 nav .me img{width:64px;height:auto}
-.steps ol [aria-current]:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:var(--clay)}
+.steps ol [aria-current]:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:var(--pale)}
 .hund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,5vw,80px);margin-top:44px}
-.hund svg{display:block;width:100%;overflow:visible;stroke:var(--clay);stroke-width:.62;stroke-linecap:round}.hund .on{stroke:var(--blue);stroke-width:.7}
+.hund svg{display:block;width:100%;overflow:visible;stroke:var(--pale);stroke-width:.62;stroke-linecap:round}.hund .on{stroke:var(--blue);stroke-width:.7}
 .hund b{display:block;margin:20px 0 4px;font-size:var(--t2);font-weight:500;line-height:1.1;letter-spacing:-.02em}.hund span{color:var(--soft)}
 .flip{position:relative;background:#fff}.flip img+img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s ease-out;mix-blend-mode:multiply}
 .flip img:first-child{transition:opacity .2s ease-out}
