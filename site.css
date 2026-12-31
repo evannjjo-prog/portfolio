@@ -420,3 +420,5 @@ main[data-view=nur] .q blockquote{max-width:none;font-size:clamp(24px,3vw,44px)}
 p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.im{object-fit:cover}
 .back{display:inline-block;padding-block:10px}
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.dr .wd{font-size:calc(var(--h)*.208)}}
+.poster{--p:min(52vw,66svh);position:relative;height:var(--p);overflow:hidden;background:var(--c)}.poster .wd{position:absolute;left:max(var(--g),50% - 680px + var(--g));top:-.04em;margin:0 0 0 -.015em;font-size:calc(var(--p)*.9);line-height:1;color:var(--red)}.poster img{position:absolute;left:0;top:calc(var(--p)*.47);width:100%;height:auto}
+.poster+.ch h1{font-size:var(--t2);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:none}.poster+.ch .soft{margin-top:20px}
