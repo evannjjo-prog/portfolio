@@ -56,12 +56,101 @@
     }
   });
 
-  // app walkthrough on the homepage
-  const shots = [...document.querySelectorAll('.phone img')], steps = [...document.querySelectorAll('.steps button')];
-  steps.forEach((b, i) => b.addEventListener('click', () => {
-    shots.forEach((s, k) => s.classList.toggle('on', k === i));
-    steps.forEach((s, k) => k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
-  }));
+  // app walkthrough: taps through the prototype's real path, on the homepage and in its case study
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const at = [[65, 225], [150, 281], [201, 724]]; // where the finger lands on each 402 x 874 screen
+  const hold = [1300, 1300, 1700, 3000];
+  for (const demo of document.querySelectorAll('.demo')) {
+    const phone = demo.querySelector('.phone'), tap = demo.querySelector('.tap'), toggle = demo.querySelector('.demo-toggle');
+    const shots = [...phone.querySelectorAll('img')], steps = [...demo.querySelectorAll('ol button')];
+    let cur = 0, paused = still.matches, seen = false, timer = 0, run = 0, moves = [];
+
+    const wait = (ms) => new Promise((r) => { timer = setTimeout(r, ms); });
+    const play = (el, frames, opt) => { const m = el.animate(frames, { fill: 'both', ...opt }); moves.push(m); return m.finished; };
+    const show = (n) => {
+      cur = n;
+      shots.forEach((s, k) => s.classList.toggle('on', k === n));
+      steps.forEach((s, k) => k === n ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
+    };
+    const stop = () => {
+      run++; clearTimeout(timer); moves.forEach((m) => m.cancel()); moves = [];
+      shots.forEach((s) => s.classList.remove('under'));
+    };
+    const change = async (n) => {
+      const old = shots[cur];
+      show(n); old.classList.add('under');
+      await play(shots[n], n ? [{ transform: 'translateX(100%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+      old.classList.remove('under');
+    };
+    const press = async ([x, y]) => {
+      const k = phone.clientWidth / 402, to = `translate(${x * k}px, ${y * k}px)`;
+      await play(tap, [{ transform: `translate(${(x + 64) * k}px, ${(y + 88) * k}px)`, opacity: 0 }, { opacity: 1, offset: .4 }, { transform: to, opacity: 1 }], { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' });
+      await play(tap, [{ transform: `${to} scale(1)`, opacity: 1 }, { transform: `${to} scale(.72)`, opacity: 1, offset: .45 }, { transform: `${to} scale(1.25)`, opacity: 0 }], { duration: 380, easing: 'ease-out' });
+    };
+    const loop = async () => {
+      const me = ++run;
+      try {
+        while (me === run) {
+          await wait(hold[cur]);
+          if (me !== run) return;
+          if (cur < 3) { await press(at[cur]); if (me !== run) return; }
+          await change((cur + 1) % 4);
+          if (me === run) { moves.forEach((m) => m.cancel()); moves = []; }
+        }
+      } catch { /* a cancelled animation ends this run */ }
+    };
+    // only runs while it is on screen, in the front tab and not paused
+    const sync = () => { stop(); toggle.textContent = paused ? 'Play' : 'Pause'; if (seen && !paused && !document.hidden) loop(); };
+
+    toggle.hidden = false; sync();
+    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    steps.forEach((b, i) => b.addEventListener('click', () => { paused = true; sync(); show(i); }));
+    still.addEventListener('change', () => { if (still.matches) { paused = true; sync(); } });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver((es) => { const v = es.at(-1).isIntersecting; if (v !== seen) { seen = v; sync(); } }, { threshold: .55 }).observe(phone);
+  }
+
+  // sketch to final: 0 is the sketch, 100 the wireframe, 200 the final screen
+  for (const cmp of document.querySelectorAll('.cmp')) {
+    const stage = cmp.querySelector('.stage'), range = cmp.querySelector('input'), btns = [...cmp.querySelectorAll('.ctl button')];
+    let v = 50, raf = 0, drag = null;
+    const set = (n) => {
+      v = Math.max(0, Math.min(200, n)); range.value = v;
+      const near = v <= 50 ? 0 : v < 150 ? 1 : 2;
+      stage.style.setProperty('--a', Math.min(v, 100) + '%');
+      stage.style.setProperty('--b', Math.max(v - 100, 0) + '%');
+      stage.style.setProperty('--x', (v > 100 ? v - 100 : v) + '%');
+      range.setAttribute('aria-valuetext', btns[near].textContent);
+      btns.forEach((b, i) => i === near ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    };
+    const glide = (to) => {
+      cancelAnimationFrame(raf);
+      if (still.matches) return set(to);
+      const from = v, t0 = performance.now(), ms = 250 + Math.abs(to - from) * 2.5;
+      const tick = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        set(from + (to - from) * (1 - (1 - p) ** 3));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    range.addEventListener('input', () => { cancelAnimationFrame(raf); set(+range.value); });
+    btns.forEach((b) => b.addEventListener('click', () => glide(+b.dataset.v)));
+    // dragging on the screen moves the line with the finger, one stage per drag
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      cancelAnimationFrame(raf); stage.setPointerCapture(e.pointerId); drag = { x: e.clientX, v, lo: null };
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = (e.clientX - drag.x) / stage.clientWidth * 100;
+      if (!dx) return;
+      drag.lo ??= drag.v > 100 || (drag.v === 100 && dx > 0) ? 100 : 0;
+      set(Math.max(drag.lo, Math.min(drag.lo + 100, drag.v + dx)));
+    });
+    for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { drag = null; });
+    set(v);
+  }
 
   addEventListener('hashchange', route);
   route();
