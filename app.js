@@ -44,7 +44,7 @@
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const t = lbImg.getBoundingClientRect();
     lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    lb.animate([{ backgroundColor: '#0f7a5600' }, { backgroundColor: '#0f7a56' }], { duration: 300 });
+    lb.animate([{ backgroundColor: '#00804c00' }, { backgroundColor: '#00804c' }], { duration: 300 });
   };
   lb.addEventListener('click', (e) => {
     const b = e.target.closest('.pv,.nx');
