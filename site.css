@@ -422,3 +422,12 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.dr .wd{font-size:calc(var(--h)*.208)}}
 .poster{--p:min(52vw,66svh);position:relative;height:var(--p);overflow:hidden;background:var(--c)}.poster .wd{position:absolute;left:max(var(--g),50% - 680px + var(--g));top:-.04em;margin:0 0 0 -.015em;font-size:calc(var(--p)*.9);line-height:1;color:var(--red)}.poster img{position:absolute;left:0;top:calc(var(--p)*.47);width:100%;height:auto}
 .poster+.ch h1{font-size:var(--t2);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:none}.poster+.ch .soft{margin-top:20px}
+/* the same poster on the homepage and Work */
+.pn.cap .wd,.tl.cap .wd{color:var(--red)}
+.pn.cap{display:block;position:relative;overflow:hidden;padding:20px 0 40px}.pn.cap .wd{margin-left:calc(var(--g) - .015em);font-size:min(45vw,660px);line-height:.9}.pn.cap .ob{display:block;width:100%;max-width:none;height:auto;aspect-ratio:auto;margin-top:-16vw}.pn.cap>p{position:relative;margin:-28px var(--g) 0}
+.tl.cap .wd{font-size:min(15.8vw,230px)}.tl.cap>.im{height:72%;object-position:56% 0}
+@media(max-width:960px){.tl.cap .wd{font-size:19.5vw}}
+@media(max-width:640px){.tl.cap .wd{font-size:44vw}.tl.cap>.im{height:auto;aspect-ratio:2000/883;margin-top:calc(-28px - 13vw)}}
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+.pn.cap{--s:1.25;padding:0}.pn.cap .wd{margin-left:-.015em;top:3%;font-size:calc(var(--h)*.68);line-height:1}.pn.cap .ob{left:-8%;right:auto;top:46%;width:116%;height:auto;aspect-ratio:auto;margin:0;translate:none!important}.pn.cap>p{position:absolute;margin:0}
+}
