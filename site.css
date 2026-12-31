@@ -40,8 +40,8 @@ nav .me{font-weight:600;font-size:19px;letter-spacing:-.02em;margin-right:auto}
 .p{text-decoration:none;display:block}
 .p .pic{overflow:hidden;height:clamp(300px,36vw,540px)}
 .p img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.p:hover img{transform:scale(1.015)}.p:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
-.p.lo .pic{height:clamp(260px,28vw,440px)}.p h3{font-size:clamp(24px,2.1vw,31px);line-height:1.14;margin-top:20px;max-width:24ch}
+.p:hover img{transform:scale(1.015)}.p:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.p.lo .pic{height:clamp(260px,28vw,440px)}.p h2{font-size:clamp(24px,2.1vw,31px);line-height:1.14;margin-top:20px;max-width:24ch}
 .p p{margin-top:10px;color:var(--soft)}.p b{font-weight:600;color:var(--ink)}
 .s7{grid-column:span 7}.s5{grid-column:span 5}
 
@@ -188,3 +188,10 @@ nav{gap:14px}nav .me{font-size:18px}
 .iter{--n:4}.tag+.note+.grid{margin-top:0}
 .story>.tag+.note+.grid,.story>.tag+.note+div:not(.narrow){margin-top:0!important}.story>.more-wrap{grid-column:1/-1}
 @media(max-width:640px){.iter-row>*{width:auto}.iter-row img{height:230px;width:auto;max-width:none}.iter-row figcaption{width:0;min-width:100%}}
+
+/* ---- homepage links to the other pages, and the work page ---- */
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-block:clamp(56px,7vw,112px)}
+.pages .pic{height:auto;aspect-ratio:4/3}
+.s12{grid-column:1/-1}.app-pic{background:var(--blue)}.p .app-pic img{object-position:50% 56%}
+.ch+.work{padding-top:0}
+@media(max-width:640px){.pages{grid-template-columns:minmax(0,1fr);gap:48px}.pages .p+.p{margin-top:0}}

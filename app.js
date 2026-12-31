@@ -1,12 +1,12 @@
 /* Pages live in one document and switch on the hash. */
 {
   const titles = {
-    home: 'Evan Jo · Product & UX', capstone: 'Price Center capstone · Evan Jo', pricecenter: 'Price Center app · Evan Jo',
+    home: 'Evan Jo · Product & UX', work: 'Work · Evan Jo', capstone: 'Price Center capstone · Evan Jo', pricecenter: 'Price Center app · Evan Jo',
     nur: 'NUR Protein · Evan Jo', pie: 'PIE · Evan Jo', tasa: 'TASA · Evan Jo', drawings: 'Drawings · Evan Jo',
     about: 'About · Evan Jo', resume: 'Resume · Evan Jo',
   };
-  // #playground is the old name of the drawings page, #work is a section of the homepage
-  const alias = { playground: 'drawings', work: 'home' };
+  // #playground is the old name of the drawings page
+  const alias = { playground: 'drawings' };
   const navFor = { home: '', drawings: '#drawings', about: '#about', resume: '#about' };
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button');
   let back = null;
@@ -16,10 +16,9 @@
     if (lb.classList.contains('on')) close();
     for (const m of document.querySelectorAll('main[data-view]')) m.hidden = m.dataset.view !== view;
     document.title = titles[view];
-    const cur = h === 'work' ? '#work' : navFor[view] ?? '#work';
+    const cur = navFor[view] ?? '#work';
     for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === cur);
-    const spot = h === 'work' && document.getElementById('work');
-    if (spot) spot.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
+    scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const close = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); back?.focus?.(); back = null; };
