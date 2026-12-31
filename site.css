@@ -223,5 +223,4 @@ nav .me img{width:64px;height:auto}
 .flip img:first-child{transition:opacity .2s ease-out}
 @media(hover:hover){.flip:hover img:first-child,.p:hover .flip img:first-child{opacity:0}.flip:hover img+img,.p:hover .flip img+img{opacity:1}}
 .pages .flip{background:#f8e9e2}.pages .flip img{object-position:50% 0}
-.lean{display:flex;justify-content:flex-end}.lean .flip{width:min(420px,70%)}.lean img{display:block;width:100%}
 @media(max-width:640px){nav .me img{width:52px}.hund{gap:20px}}
