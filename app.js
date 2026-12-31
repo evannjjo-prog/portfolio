@@ -292,9 +292,9 @@
       nudges++;
       panels[1].animate([
         { transform: 'none', easing: 'cubic-bezier(.3,0,.2,1)' },
-        { transform: 'translateX(-2.4vw)', offset: .34, easing: 'cubic-bezier(.45,0,.4,1)' },
+        { transform: 'translateX(-4vw)', offset: .34, easing: 'cubic-bezier(.45,0,.4,1)' },
         { transform: 'none', offset: .64, easing: 'cubic-bezier(.3,0,.3,1)' },
-        { transform: 'translateX(-.7vw)', offset: .8, easing: 'cubic-bezier(.45,0,.4,1)' },
+        { transform: 'translateX(-1.2vw)', offset: .8, easing: 'cubic-bezier(.45,0,.4,1)' },
         { transform: 'none' },
       ], 1500);
     }
