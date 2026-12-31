@@ -197,6 +197,24 @@
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
   addEventListener('resize', size); wide.addEventListener('change', size);
   new ResizeObserver(size).observe(track);
+  // the first project bounces in from the edge a few times, until someone scrolls
+  let nudges = 0, bounce;
+  const nudge = () => {
+    if (nudges++ > 3) return;
+    if (max && scrollY < 2 && track.offsetWidth && !document.hidden) {
+      bounce = panels[1].animate([
+        { transform: 'none', easing: 'cubic-bezier(.2,.8,.3,1)' },
+        { transform: 'translateX(-3.4vw)', offset: .3, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { transform: 'none', offset: .56, easing: 'cubic-bezier(.2,.8,.3,1)' },
+        { transform: 'translateX(-1.2vw)', offset: .75, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { transform: 'none' },
+      ], 1300);
+    }
+    timer = setTimeout(nudge, 4500);
+  };
+  let timer = setTimeout(nudge, 1500);
+  const settle = () => { if (!max || scrollY < 2) return; clearTimeout(timer); nudges = 9; bounce?.finish(); removeEventListener('scroll', settle); };
+  addEventListener('scroll', settle, { passive: true });
   size();
 }
 
