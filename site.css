@@ -277,5 +277,5 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .pn .ob,.pn.in .ob,.pn.cap .ob{position:absolute;right:5vw;top:50%;width:auto;height:82%;aspect-ratio:4/5;translate:var(--x,0) -50%}
 .pn .phone.ob{height:90%;width:auto;aspect-ratio:804/1748}.pn.cap .ob{height:56%;aspect-ratio:1;top:64%}.pn.nur .ob,.pn.pie .ob{height:74%;top:56%}.pn.tasa .ob{height:74%;top:56%}
 .dr .ob{aspect-ratio:741/1200;height:96%}
-.in .tx{position:absolute;left:var(--g);bottom:7%;width:50vw}.in h1{font-size:min(14.4vw,calc(var(--h)*.3))}.pn.in .ob{height:80%;right:4vw}
+.in .tx{position:absolute;left:var(--g);bottom:7%;width:50vw}.in h1{font-size:min(13.4vw,calc(var(--h)*.3))}.pn.in .ob{height:min(80%,52vw);right:4vw}
 }
