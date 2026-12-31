@@ -244,7 +244,7 @@ nav .me img{width:64px;height:auto}
 @media(min-width:1100px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
 .bio .wd{font-size:clamp(76px,9.4vw,150px);margin-bottom:12px}
 /* ---- homepage reel: one color and one big word per project, moved sideways by normal scrolling ---- */
-.pc{--c:var(--blue);--f:#fff}.cap{--c:#ffcd00;--f:var(--ink)}.nur{--c:#a8201a;--f:#ffe9d6}.tasa{--c:#d9823b;--f:#2c160c}.pie{--c:#38231a;--f:#e8c27a}.dr{--c:var(--clay);--f:var(--blue)}.in{--c:#fff;--f:var(--ink)}
+.pc{--c:var(--blue);--f:#fff}.cap{--c:#ffcd00;--f:var(--ink)}.nur{--c:#a8201a;--f:#ffe9d6}.tasa{--c:#d9823b;--f:#2c160c}.pie{--c:#38231a;--f:#e8c27a}.dr{--c:#b9a5ee;--f:var(--ink)}.in{--c:#fff;--f:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sw{display:none}
 .pn{position:relative;display:block;flex:none;overflow:hidden;background:var(--c);color:var(--f);text-decoration:none}
@@ -269,7 +269,8 @@ main:not([data-view=home])~.sw{display:none}
 body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:has(main[data-view=home]:not([hidden]))) nav .me{margin-right:auto}
 .rl{--h:calc(100svh - 76px);position:sticky;top:76px;height:var(--h);overflow:hidden}
 .track{display:flex;height:100%;width:max-content;will-change:transform}
-.pn{display:block;width:92vw;height:100%;padding:0}.pn.pc{width:max(100vw,calc(var(--h)*1.7))}.pn.cap{width:max(100vw,calc(var(--h)*1.86))}.pn.nur{width:max(96vw,calc(var(--h)*1.96))}.pn.tasa{width:max(92vw,calc(var(--h)*1.5))}.pn.pie{width:max(90vw,calc(var(--h)*1.5))}
+/* --s is the name plus the photo, in screen heights, so the two never touch */
+.pn{display:block;width:max(92vw,calc(var(--h)*var(--s,1) + 14vw));height:100%;padding:0}.pn.pc{--s:1.53}.pn.cap{--s:1.69}.pn.nur{--s:1.78}.pn.tasa{--s:1.35}.pn.pie{--s:1.49}.pn.dr{--s:1.49}.pn.in{width:92vw}
 .pn .wd,.pn.cap .wd,.pn.nur .wd,.pn.pie .wd{position:absolute;left:4vw;top:7%;font-size:calc(var(--h)*.37)}
 .pn.cap .wd,.pn.nur .wd,.pn.pie .wd{font-size:calc(var(--h)*.58)}
 .pn .lg{width:auto;height:62%;top:7%}

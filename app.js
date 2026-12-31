@@ -181,7 +181,7 @@
     panels.forEach((p, i) => {
       const from = p.offsetLeft - y;
       if (from < vw * 0.45) cur = i;
-      if (i && from < vw && from > -p.offsetWidth) p.style.setProperty('--x', `${Math.max(-60, from * 0.1).toFixed(1)}px`);
+      if (i && from < vw && from > -p.offsetWidth) p.style.setProperty('--x', `${Math.max(0, from * 0.1).toFixed(1)}px`);
     });
     if (y >= max - 2) cur = panels.length - 1;
     sw.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
