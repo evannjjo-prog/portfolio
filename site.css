@@ -379,3 +379,33 @@ footer .f{font-size:var(--t3);margin-top:clamp(28px,3.6vw,52px)}footer .e{margin
 }
 @media(min-width:641px) and (max-width:899px){.dec .blk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;column-gap:28px}.dec .c{grid-row:1/3;margin:0;aspect-ratio:4/3}}
 .resume-view h1{font-size:clamp(64px,12vw,170px);font-weight:700;letter-spacing:-.055em;line-height:.9}
+
+/* ---- first screen: a smaller intro, so the app stands next to the name ---- */
+.pn.pc .ob{order:-1}
+@media(max-width:640px){.pn.in{padding-block:20px 24px;gap:20px}.pn.in .ob{aspect-ratio:3/2;object-position:50% 34%}}
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+.pn.in{width:64vw}.in .tx{width:34vw}.in h1{font-size:min(10.2vw,calc(var(--h)*.3))}.pn.in .ob{height:min(80%,33vw);right:3vw}
+.pn.pc{--s:1.02;--l:calc(var(--h)*.414 + 8vw)}.pn.pc .phone.ob{right:auto;left:4vw;translate:0 -50%}.pn.pc .lg,.pn.pc>p{left:var(--l)}
+}
+/* ---- case studies: a shorter page, and a different shape for each set of points ---- */
+main:is([data-view=pricecenter],[data-view=capstone],[data-view=nur],[data-view=tasa],[data-view=pie]){--sec:clamp(64px,7.4vw,112px)}
+.sum{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.sum .r{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+.nums{display:flex;flex-wrap:wrap;gap:24px clamp(24px,3vw,48px);margin-top:auto;padding-top:clamp(28px,4vw,64px)}.nums>div{flex:1 1 150px}
+.nums strong{display:block;font-weight:700;font-size:clamp(48px,6vw,96px);line-height:.95;letter-spacing:-.055em;white-space:nowrap}.nums span{display:block;margin-top:12px;max-width:26ch}
+.sum .r .note{margin-top:24px;font-size:var(--t5);line-height:1.45;letter-spacing:0}
+.charts .nums{margin-top:44px;padding-top:0}.charts .nums span{color:var(--soft)}
+/* plain: big wall text with thick lines */
+.decisions.plain{display:block;border-top:6px solid var(--ink)}.decisions.plain li{grid-template-columns:minmax(0,7fr) minmax(0,5fr);padding-block:clamp(24px,2.6vw,40px);border-bottom:6px solid var(--ink);align-items:end}
+.decisions.plain h3{font-size:clamp(30px,4.2vw,66px);font-weight:700;line-height:.98;letter-spacing:-.05em}.decisions.plain p{color:var(--ink)}
+/* bands: full rows of color */
+.decisions.bands{display:block}.decisions.bands .blk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px var(--gap);align-items:end}.decisions.bands .blk h3{font-size:clamp(30px,4.2vw,66px);margin:0;line-height:.98}
+/* steps: each phase of the pilot is taller than the last */
+.minicards.steps3{align-items:end}.steps3 .blk:nth-child(1){min-height:clamp(200px,17vw,260px)}.steps3 .blk:nth-child(2){min-height:clamp(260px,24vw,360px)}.steps3 .blk:nth-child(3){min-height:clamp(320px,31vw,460px)}
+.long.after{margin-top:28px}
+@media(max-width:899px){.sum{grid-template-columns:minmax(0,1fr)}.sum .r{grid-column:auto;grid-row:auto}.minicards.steps3 .blk{min-height:0}.minicards.steps3 .blk:nth-child(2){padding-block:44px}.minicards.steps3 .blk:nth-child(3){padding-block:64px}}
+@media(max-width:640px){.decisions.plain li,.decisions.bands .blk{grid-template-columns:minmax(0,1fr)}.decisions.plain{margin-inline:0}}
+.nums:has(>:nth-child(3)){column-gap:clamp(16px,1.8vw,28px)}.nums:has(>:nth-child(3))>div{flex-basis:110px}.nums:has(>:nth-child(3)) strong{font-size:clamp(44px,4.5vw,72px)}
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.pc{width:calc(var(--l) + var(--h)*.58 + 8vw)}}
+.hund{max-width:940px}
+main[data-view=capstone] .cover img{aspect-ratio:21/9;object-fit:cover;object-position:50% 60%}
+@media(min-width:961px){.cmp{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}

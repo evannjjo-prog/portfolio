@@ -237,9 +237,9 @@
       nudges++;
       bounce = panels[1].animate([
         { transform: 'none', easing: 'cubic-bezier(.2,.8,.3,1)' },
-        { transform: 'translateX(-3.4vw)', offset: .3, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { transform: 'translateX(-2.4vw)', offset: .3, easing: 'cubic-bezier(.6,0,.9,.5)' },
         { transform: 'none', offset: .56, easing: 'cubic-bezier(.2,.8,.3,1)' },
-        { transform: 'translateX(-1.2vw)', offset: .75, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { transform: 'translateX(-.9vw)', offset: .75, easing: 'cubic-bezier(.6,0,.9,.5)' },
         { transform: 'none' },
       ], 1300);
     }
