@@ -332,3 +332,50 @@ footer .f{font-size:var(--t3);margin-top:clamp(28px,3.6vw,52px)}footer .e{margin
 @media(prefers-reduced-motion:reduce){.tl .im{transition:none}.tl:hover .im{transform:none}}
 .pn>p{box-sizing:border-box;width:min(100%,320px);padding:14px 16px 16px;background:#fff;color:var(--ink);font-size:var(--t4);box-shadow:0 6px 12px -4px #0006}
 .hw .wd{font-size:clamp(60px,18.4vw,258px)}
+
+/* ---- the museum look inside case studies and About: walls, color blocks, prints and white labels ---- */
+.sec,.story{grid-template-columns:minmax(0,1fr);gap:0}.story>*,.narrow>h2,.narrow>p{grid-column:1}
+.sec>h2,.narrow>h2{padding:0;margin-bottom:12px;font-weight:700}
+.lead,.q blockquote,.sec .big,.narrow>.big{font-size:clamp(36px,5.4vw,84px);font-weight:700;line-height:.98;letter-spacing:-.05em;max-width:19ch}
+.long{font-size:clamp(23px,2.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.03em;max-width:42ch}
+/* the first wall: the picture hangs on the project color with a label */
+.hang{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);margin-top:-1px;padding-block:1px clamp(40px,5vw,80px)}
+.ch:not(.pc)+.hang>.cover,.ch:not(.pc)+.hang>.cover-row{margin-top:0}
+.hang .cover img,.hang .cover-row>img,.room .iter-row img,.room .grid img{box-sizing:border-box;border:clamp(6px,.9vw,14px) solid #fff;box-shadow:0 14px 28px -8px #0007}
+.meta,.recs>.panel{background:#fff;color:var(--ink);box-shadow:0 10px 20px -8px #0006}
+.meta{padding:20px 24px 22px;margin-top:clamp(20px,2.4vw,36px);font-size:var(--t5);line-height:1.4}.meta dt{color:var(--ink);font-weight:700}.meta dd{font-weight:400}
+/* color blocks, edge to edge like the Work wall */
+.sum,.dec,.decisions,.minicards:has(.blk),.two:has(.blk){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0;padding:0;margin-top:clamp(28px,3.4vw,52px)}
+.sum{grid-template-columns:repeat(2,minmax(0,3fr)) minmax(0,4fr);margin-top:clamp(44px,5vw,80px)}.two:has(.blk){grid-template-columns:repeat(2,minmax(0,1fr))}
+.blk,.decisions .blk{display:block;background:var(--c);color:var(--f);padding:clamp(24px,2.6vw,40px);border:0}
+.blk p,.blk span,.blk .mut,.blk .num,.dec .blk p,.two .blk p{color:inherit}
+.blk h3,.dec .blk h3,.decisions .blk h3,.two .blk h3{font-size:clamp(28px,2.9vw,44px);font-weight:700;line-height:1;letter-spacing:-.045em;margin:0 0 clamp(20px,2.4vw,36px)}
+.sum .blk h2{font-size:clamp(28px,2.9vw,44px);font-weight:700;line-height:1;letter-spacing:-.045em;margin-bottom:clamp(20px,2.4vw,36px)}
+.minicards .blk strong{font-size:clamp(56px,7.6vw,124px);font-weight:700;line-height:.95;letter-spacing:-.05em;margin-bottom:20px}
+.minicards .blk .num{display:block;font-weight:600;margin-bottom:12px}
+.dec .c{border:clamp(6px,.7vw,10px) solid #fff;box-shadow:0 12px 24px -8px #0007;margin-bottom:28px}
+/* a whole section on one wall */
+.room{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);margin-top:var(--sec);padding-block:clamp(56px,6.5vw,104px)}
+.room p,.room .note{color:inherit}
+.room figcaption.note,.room .label,.room .label+.note{color:var(--ink);background:#fff}.room figcaption.note{width:max-content;max-width:calc(100% - 20px);margin:-14px 0 0 10px;padding:9px 12px 10px;position:relative;line-height:1.35;box-shadow:0 6px 12px -4px #0006}
+.room .label{margin:0 14px;padding:10px 12px 0;position:relative;font-size:var(--t5);line-height:1.35;margin-top:-14px}.room .label+.note{margin:0 14px;padding:2px 12px 10px;line-height:1.35;box-shadow:0 10px 12px -6px #0006}
+.recs>.panel{border:0;padding:24px}.recs .panel h3{font-size:var(--t2);font-weight:700;letter-spacing:-.045em;line-height:1}
+.room .test,.room .test li{border-color:currentColor}.room .dots i{border-color:var(--ink)}.room .dots .y{background:var(--ink)}
+/* bigger, bolder numbers and headings everywhere else */
+.hund b{font-size:clamp(44px,7.6vw,124px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin:24px 0 8px}
+.charts h3,.two h3,.test h3,.group>h3,.tag{font-weight:700;letter-spacing:-.035em}.group>h3,.tag{font-size:var(--t2);line-height:1.05}
+.bar i{height:clamp(28px,3vw,44px)}
+.q-sec+.w>.next{margin-top:0}main[data-view=nur] .q-sec{margin-top:var(--sec)}
+/* About photos fit together as one wall, each with its label */
+.lr,.lr:last-child{gap:0;margin:0}.lr figure{position:relative;overflow:hidden}.lr img{transition:transform .25s ease-out}
+.lr figcaption{position:absolute;left:14px;bottom:14px;margin:0;padding:8px 11px 9px;background:#fff;color:var(--ink);font-size:var(--t5);font-weight:700;line-height:1.3;box-shadow:0 6px 12px -4px #0006;pointer-events:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.lr figure:hover img{transform:rotate(-1.5deg) scale(1.05)}}
+@media(max-width:899px){.sum,.dec,.decisions,.minicards:has(.blk){grid-template-columns:minmax(0,1fr)}.dec .c{height:auto;aspect-ratio:16/10}.sum .r{order:0;grid-column:auto}}
+@media(max-width:640px){
+.sum,.dec,.decisions,.minicards:has(.blk),.two:has(.blk),.life{margin-inline:calc(-1*var(--g))}.two:has(.blk){grid-template-columns:minmax(0,1fr)}
+.blk,.decisions .blk{padding:28px var(--g) 32px}.meta{padding:16px}
+.life{gap:0;padding-inline:0;margin-inline:0}.lr figcaption{left:8px;bottom:8px;padding:6px 8px;font-size:13px}
+.room .iter-row,.room .grid.strip{padding-bottom:20px}.room .iter-row figcaption.note{width:0;min-width:calc(100% - 20px)}
+}
+@media(min-width:641px) and (max-width:899px){.dec .blk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;column-gap:28px}.dec .c{grid-row:1/3;margin:0;aspect-ratio:4/3}}
+.resume-view h1{font-size:clamp(64px,12vw,170px);font-weight:700;letter-spacing:-.055em;line-height:.9}
