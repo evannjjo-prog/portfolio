@@ -295,7 +295,7 @@ main[data-view=drawings]{background:#00804c;color:#fff}
 .gt{flex:100%;margin-bottom:calc(var(--gap)/2)}.gt .wd{font-size:clamp(68px,9.6vw,180px);margin-left:-.04em}.gt p{font-size:var(--t3);line-height:1.35;margin-top:16px}
 .fr{--e:calc(var(--b) + var(--p));margin:0;flex:calc(var(--r)*10) 1 calc(2*var(--e));min-width:0}.fr.cv{--e:var(--b);flex-basis:calc(var(--r)*2*var(--p) + 2*var(--e))}.br{flex:100%}@media(min-width:641px){.br:not(.b4){display:none}}
 .fr img{display:block;width:100%;height:auto;box-sizing:border-box;background:#fff;border:var(--b) solid #b57d24;border-image:url(img/frame-gold.webp) 220 round;padding:calc(var(--e) - var(--b));box-shadow:0 12px 22px -6px #0008;cursor:zoom-in;transition:transform .25s ease-out}
-.fr figcaption{margin:14px 0 0;font-size:15px;line-height:1.35;color:#fffcc}.fr b{font-weight:600;color:#fff;margin-right:6px}
+.fr figcaption{margin:14px 0 0;font-size:15px;line-height:1.35;color:#ffffffcc}.fr b{font-weight:600;color:#fff;margin-right:6px}
 .fr .zoom:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.fr img:hover{transform:translateY(-6px)}}
 /* a work up close hangs on the same wall */
