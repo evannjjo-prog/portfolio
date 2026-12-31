@@ -388,8 +388,8 @@ footer .f{font-size:var(--t3);margin-top:clamp(28px,3.6vw,52px)}footer .e{margin
 @media(max-width:640px){.pn.in{padding-block:20px 24px;gap:20px}.pn.in .ob{aspect-ratio:3/2;object-position:50% 34%}}
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
 /* the photo is its own full-height block, and the first project peeks in beside it */
-.pn.in{width:86vw}.in .tx{width:40vw}.in h1{font-size:min(12.4vw,calc(var(--h)*.3))}.pn.in .ob{top:0;right:0;translate:none;height:100%;width:calc(100% - 44vw);aspect-ratio:auto;object-position:50% 50%}
-.pn.pc{--s:1.02;--l:calc(var(--h)*.414 + 10.5vw)}.pn.pc .phone.ob{right:auto;left:4vw;translate:0 -50%}.pn.pc .lg,.pn.pc>p{left:var(--l)}
+.pn.in{width:93vw}.in .tx{width:46vw}.in h1{font-size:min(14vw,calc(var(--h)*.3))}.pn.in .ob{top:0;right:0;translate:none;height:100%;width:42vw;aspect-ratio:auto;object-position:50% 50%}
+.pn.pc{--s:1.02;--l:calc(var(--h)*.414 + 14.8vw)}.pn.pc .phone.ob{right:auto;left:8.4vw;translate:0 -50%}.pn.pc .lg,.pn.pc>p{left:var(--l)}
 }
 /* ---- case studies: a shorter page, and a different shape for each set of points ---- */
 main:is([data-view=pricecenter],[data-view=capstone],[data-view=nur],[data-view=tasa],[data-view=pie]){--sec:clamp(64px,7.4vw,112px)}
