@@ -546,12 +546,19 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 }
 @media(max-width:640px){.rn{display:none!important}}
 
-/* category on every case study: bold lettering in the project's color */
-.ct{display:block;--k:var(--ink);color:var(--k);font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.pc .ct{--k:var(--blue)}:is(.cap,.nur) .ct{--k:var(--red)}:is(.tasa,.pie) .ct{--k:var(--brown)}
-.pn .ct{margin-bottom:8px;font-size:clamp(25px,2vw,32px)}
-.tt .ct{margin-bottom:3px;font-size:17px;letter-spacing:-.015em}.tt .ct+h2{font-size:22px;letter-spacing:-.025em;line-height:1.1}.tt .ct+h2+p{margin-top:7px}
-.ch .ct{margin-bottom:clamp(8px,1vw,14px);font-size:clamp(22px,2vw,30px)}
-.ch:is(.pc,.nur) .ct{--k:var(--yellow)}.ch.pie .ct{--k:#fff}
-.pn.dr .ct{--k:var(--green)}
-@media(max-width:767px){.ch:is(.nur,.tasa,.pie) .ct{margin-bottom:18px}}
+/* project label: category, name, one line. Same everywhere */
+.ct{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.nm,.tt .ct+h2{display:block;margin-top:2px;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pn>p,.tt{width:min(100%,340px);padding:16px 18px 18px}
+.nm{margin-bottom:8px}.tt .ct+h2+p{margin-top:8px}
+.pn>p,.tt p{font-size:17px;line-height:1.4}
+/* on a case study the category sits right above the headline, in the headline's color */
+.ch .ct{margin-top:clamp(28px,3vw,48px);font-size:clamp(20px,1.6vw,24px);letter-spacing:-.02em}
+.ch .ct+h1{margin-top:8px;font-size:var(--t2);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:20ch}
+.ch .ct+h1+p{margin-top:20px}.poster+.ch .ct{margin-top:0}.poster+.ch .ct+h1{max-width:none}
+@media(min-width:768px){.ch:is(.nur,.tasa,.pie) .ct{margin-top:0}}
+@media(min-width:900px){.ch.pc .ct+h1{max-width:15ch}}
+@media(max-width:640px){.pn>p,.tt{width:100%}}
+@media(min-width:641px) and (max-width:960px){.tl.pc .tt{width:230px}.tl .tt{width:min(100%,300px)}}
+/* sideways homepage: logos always stop above the label */
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.pc .lg{height:min(58%,calc(var(--h)*.87 - 244px))}.pn.tasa .lg{height:min(62%,calc(var(--h)*.87 - 220px))}.pn.pie .lg{height:min(60%,calc(var(--h)*.87 - 220px))}}
