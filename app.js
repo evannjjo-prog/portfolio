@@ -129,8 +129,8 @@
     const change = async (n) => {
       const old = shots[cur];
       show(n); old.classList.add('under');
-      if (n) play(old, [{ transform: 'none' }, { transform: 'translateX(-28%)' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.1,1)' }).catch(() => {});
-      await play(shots[n], n ? [{ transform: 'translateX(100%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.3,.7,.1,1)' });
+      if (n) play(old, [{ transform: 'none' }, { transform: 'translateX(-28%)' }], { duration: 800, easing: 'cubic-bezier(.22,1,.36,1)' }).catch(() => {});
+      await play(shots[n], n ? [{ transform: 'translateX(100%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'cubic-bezier(.22,1,.36,1)' });
       old.classList.remove('under');
     };
     const press = async ([x, y]) => {
@@ -201,6 +201,58 @@
     });
     for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { drag = null; });
     set(v);
+    // on the quiet page the slider plays once by itself, sketch to final, unless someone takes over first
+    if (cmp.closest('.quiet') && !still.matches) {
+      let touched = false;
+      for (const t of ['pointerdown', 'keydown']) cmp.addEventListener(t, () => { touched = true; cancelAnimationFrame(raf); }, { capture: true });
+      set(0);
+      new IntersectionObserver((es, io) => {
+        if (!es.at(-1).isIntersecting) return;
+        io.disconnect();
+        if (touched) return;
+        const ms = 1300, rest = 700, t0 = performance.now() + 500;
+        const ease = (p) => p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+        const tick = (t) => {
+          const e = Math.max(0, t - t0);
+          set(100 * ease(Math.min(1, e / ms)) + 100 * ease(Math.min(1, Math.max(0, e - ms - rest) / ms)));
+          if (e < 2 * ms + rest) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }, { threshold: .6 }).observe(stage);
+    }
+  }
+
+  // quiet page: each motion shows a result once, when it comes into view
+  const quiet = document.querySelector('.quiet');
+  if (quiet && !still.matches) {
+    const slow = 'cubic-bezier(.22,1,.36,1)';
+    const once = (el, at, prep, run) => {
+      if (!el) return;
+      const undo = prep();
+      new IntersectionObserver((es, io) => { if (es.at(-1).isIntersecting) { io.disconnect(); undo(); run(); } }, { threshold: at }).observe(el);
+    };
+    const hide = (els, css) => () => { for (const e of els) e.style.cssText += css; return () => { for (const e of els) for (const k of ['opacity', 'transform', 'clip-path', 'background']) e.style.removeProperty(k); }; };
+    // survey: the blue dots fill down to the share of students who hadn't heard of the space, and the number counts with them
+    for (const li of quiet.querySelectorAll('.hund li')) {
+      const on = li.querySelector('.on'), b = li.querySelector('b'), n = parseInt(b.textContent, 10);
+      const under = on.cloneNode(); under.removeAttribute('class'); on.before(under);
+      once(li, .35, hide([on], 'clip-path:inset(0 0 100% 0);'), () => {
+        const ms = 400 + n * 16, t0 = performance.now();
+        on.animate([{ clipPath: 'inset(0 -5% 100% -5%)' }, { clipPath: 'inset(0 -5% -5% -5%)' }], { duration: ms, easing: 'linear' });
+        const tick = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / ms)); b.textContent = Math.round(n * p) + '%'; if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    }
+    // decisions: the screen slides up into its panel
+    for (const c of quiet.querySelectorAll('.dec .c')) {
+      const img = c.querySelector('img');
+      once(c, .3, hide([img], 'transform:translateY(22%);'), () => img.animate([{ transform: 'translateY(22%)' }, { transform: 'none' }], { duration: 1100, easing: slow }));
+    }
+    // usability test: one dot per student who found a place
+    for (const d of quiet.querySelectorAll('.dots')) {
+      const y = [...d.querySelectorAll('.y')];
+      once(d, 1, hide(y, 'background:transparent;'), () => y.forEach((i, k) => i.animate([{ background: 'transparent', transform: 'scale(.7)' }, { transform: 'none' }], { duration: 600, delay: k * 140, easing: slow, fill: 'backwards' })));
+    }
   }
 
   addEventListener('hashchange', route);

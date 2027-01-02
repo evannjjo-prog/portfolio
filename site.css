@@ -564,3 +564,32 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.pc .lg{height:min(58%,calc(var(--h)*.87 - 244px))}.pn.tasa .lg{height:min(62%,calc(var(--h)*.87 - 220px))}.pn.pie .lg{height:min(60%,calc(var(--h)*.87 - 220px))}}
 
 .resume-view .acts{margin:0 0 28px}
+
+/* quiet case study: color only in the opening, then white. Seven text sizes (display, --q1 to --q3, 17, 15, and --q0 for numbers), medium weight */
+.quiet.quiet{--q0:clamp(44px,5vw,72px);--q1:clamp(30px,3vw,44px);--q2:clamp(22px,1.9vw,28px);--q3:20px;--sec:clamp(88px,11vw,176px)}
+.quiet.quiet h1,.quiet.quiet .sec>h2,.quiet.quiet .next h2{font-size:var(--q1);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.quiet.quiet .ch .ct{font-size:17px;font-weight:500;letter-spacing:0;opacity:.8}.quiet.quiet .ch p{font-size:var(--q3);line-height:1.5}
+.quiet.quiet .steps,.quiet.quiet .steps button{font-size:17px;font-weight:400}
+.quiet.quiet .meta{background:none;color:inherit;box-shadow:none;padding:28px 0 0;border-top:1px solid var(--on-line);font-size:17px}.quiet.quiet .meta dt{color:inherit;font-weight:400;font-size:15px;opacity:.75;margin-bottom:4px}
+.quiet.quiet .sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,80px) var(--gap);margin:clamp(72px,9vw,144px) 0 0}
+.quiet.quiet .sum .blk{background:none;color:var(--ink);padding:0}.quiet.quiet .sum .blk h2{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--soft);margin-bottom:12px}
+.quiet.quiet .sum .blk>p{font-size:var(--q2);line-height:1.4;letter-spacing:-.015em;max-width:30em}
+.quiet.quiet .sum .r{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
+.quiet.quiet .sum .r h2{grid-column:1}.quiet.quiet .sum .r>p{grid-column:1}.quiet.quiet .sum .nums{grid-column:2;grid-row:1/4;margin:0;padding:0}.quiet.quiet .sum .try{margin-top:28px}.quiet.quiet .sum .btn{font-size:17px;letter-spacing:0;background:var(--ink);color:#fff}.quiet.quiet .sum .btn:hover{background:var(--blue)}
+.quiet.quiet .nums strong,.quiet.quiet .hund b{font-size:var(--q0);font-weight:500;letter-spacing:-.045em;line-height:1}.quiet.quiet .blk .nums span,.quiet.quiet .hund span{font-size:17px;line-height:1.45;color:var(--soft)}
+.quiet.quiet .intro{font-size:var(--q3);font-weight:400;line-height:1.5;letter-spacing:0;color:var(--soft)}
+.quiet.quiet .note{font-size:15px}.quiet.quiet .ctl li p,.quiet.quiet .test p,.quiet.quiet .two p{font-size:17px}.quiet.quiet .ctl button{font-size:var(--q3);font-weight:500}.quiet.quiet .ctl input{background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.quiet.quiet .dec{display:block;margin-top:clamp(44px,5vw,80px)}.quiet.quiet .dec li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap);align-items:center}.quiet.quiet .dec li+li{margin-top:clamp(44px,5vw,80px)}
+.quiet.quiet .dec .c{height:clamp(380px,42vw,620px);aspect-ratio:auto;margin:0;border:0;box-shadow:none;background:var(--paper);display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(36px,4vw,64px)}
+.quiet.quiet .dec .c img{width:min(62%,400px);margin:0;border:6px solid var(--device);border-radius:40px}
+.quiet.quiet .dec .d{padding-inline:clamp(0px,3vw,48px) 0}.quiet.quiet .dec h3{font-size:var(--q2);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}.quiet.quiet .dec p{font-size:17px;line-height:1.55;color:var(--soft)}
+.quiet.quiet .shots li{width:min(40vw,360px)}.quiet.quiet .shots p{font-size:17px;font-weight:400;color:var(--soft)}.quiet.quiet .rn button{border-width:1px}
+.quiet.quiet .parts{gap:var(--gap)}.quiet.quiet .parts>div{background:var(--paper);color:var(--navy)}.quiet.quiet .parts h3{font-size:var(--q3);font-weight:500;letter-spacing:-.01em;line-height:1.3;margin-bottom:28px}.quiet.quiet .parts>div>p{font-size:15px;color:var(--soft)}.quiet.quiet .p-icon svg{stroke-width:1.75}
+.quiet.quiet .p-comp .ui{background:none;padding:0}.quiet.quiet .p-comp .tabs{margin:0}
+.quiet.quiet .test{border-top:1px solid var(--line)}.quiet.quiet .test li{border-color:var(--line)}.quiet.quiet .test h3,.quiet.quiet .two h3{font-size:var(--q3);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.quiet.quiet .next h2{max-width:16ch}
+@media(max-width:899px){.quiet.quiet .sum .r{display:block}.quiet.quiet .sum .nums{margin-top:36px}.quiet.quiet .dec li{display:block}.quiet.quiet .dec .c{height:min(96vw,620px);margin-bottom:24px}.quiet.quiet .dec .d{padding:0}}
+@media(max-width:640px){.quiet.quiet{--sec:88px}.quiet.quiet .sum{grid-template-columns:minmax(0,1fr)}.quiet.quiet .dec .c{height:110vw}.quiet.quiet .dec .d{padding-inline:var(--g)}.quiet.quiet .dec .c img{width:68%;border-radius:34px}.quiet.quiet .shots li{width:auto;flex:0 0 68vw}.quiet.quiet .parts{gap:12px}}
+.quiet.quiet .next .nl{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;margin:0}.quiet.quiet .next .wd{font-size:var(--q0);margin:20px 0 0}.quiet.quiet .next .go{font-weight:500}
+/* one motion everywhere on the page: quick start, long soft finish */
+.quiet.quiet .btn,.quiet.quiet .go,.quiet.quiet .rn button,.quiet.quiet .ctl button,.quiet.quiet .steps button{transition:background .28s cubic-bezier(.22,1,.36,1),color .28s cubic-bezier(.22,1,.36,1),opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}.quiet.quiet .btn:active,.quiet.quiet .go:active,.quiet.quiet .rn button:active{transform:scale(.97)}
