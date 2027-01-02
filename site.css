@@ -609,3 +609,13 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(max-width:640px){.quiet.quiet .steps3{grid-template-columns:minmax(0,1fr)}.quiet.quiet .ph .num{margin-bottom:12px}}
 .quiet.quiet .sum .nums strong{font-size:clamp(36px,3.5vw,50px)}.quiet.quiet .sum .blk>.note{font-size:15px;line-height:1.5;letter-spacing:0;color:var(--soft)}
 .quiet.quiet .story:has(>.ba){padding-top:clamp(44px,5vw,80px)}
+/* real work beside each decision, whole pieces centered on a paper panel */
+.quiet.quiet .dec .c[class*=pc-]{align-items:center;padding:clamp(24px,3.4vw,56px);gap:clamp(12px,1.4vw,20px);height:clamp(340px,37vw,540px);box-sizing:border-box}
+.quiet.quiet .dec .c[class*=pc-] img{display:block;border:0;border-radius:0;height:auto;min-width:0;max-height:100%;object-fit:contain}
+.quiet.quiet .dec .c.pc-one img{width:100%}.quiet.quiet .dec .c.pc-stack,.quiet.quiet .dec .c.pc-steps{flex-direction:column;justify-content:center}.quiet.quiet .dec .c.pc-stack img{width:min(100%,600px)}
+.quiet.quiet .dec .c.pc-steps{align-items:stretch}.quiet.quiet .dec .c.pc-steps img{width:42%;max-height:none}.quiet.quiet .dec .c.pc-steps img+img{width:72%;align-self:flex-end;margin-top:-9%}
+.quiet.quiet .dec .c.pc-duo img{width:auto;flex:0 1 auto;max-width:calc(50% - 10px)}.quiet.quiet .dec .c.pc-trio img{width:calc(33.3% - 14px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:100%;margin:0;padding:0;list-style:none}.quiet.quiet .dec .week li{display:block;margin:0;font-size:15px;color:var(--soft)}.week span{display:block;margin-bottom:10px}.week i{display:grid;place-items:center;height:clamp(130px,15vw,220px);background:#fff;font-style:normal;text-align:center;line-height:1.3;padding:4px}.week .on i{background:var(--brown);color:#fff}.quiet.quiet .dec .week .on{color:var(--ink)}
+@media(max-width:899px){.quiet.quiet .dec .c[class*=pc-]{height:auto;min-height:min(56vw,400px)}.quiet.quiet .dec .c[class*=pc-] img{max-height:none}}
+@media(max-width:640px){.quiet.quiet .dec .c[class*=pc-]{padding:28px var(--g)}.quiet.quiet .dec .c.pc-one img,.quiet.quiet .dec .c.pc-stack img{width:100%}.quiet.quiet .dec .c.pc-steps img{width:52%}.quiet.quiet .dec .c.pc-steps img+img{width:86%}.quiet.quiet .dec .c.pc-trio img{width:calc(33.3% - 8px)}.week{gap:4px}.week i{height:110px}.quiet.quiet .dec .week li{font-size:13px}}
+.quiet.quiet .dec .pc-steps img,.quiet.quiet .dec .pc-one img[src*=sg-fonts]{outline:1px solid var(--line)}

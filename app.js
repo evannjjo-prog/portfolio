@@ -244,7 +244,11 @@
       });
     }
     // decisions: the screen slides up into its panel
-    for (const c of quiet.querySelectorAll('.dec .c')) {
+    for (const c of quiet.querySelectorAll('.dec .c[class*=pc-]')) {
+      const its = c.querySelector('.week') ? [...c.querySelectorAll('.week .on i')] : [...c.children];
+      once(c, .3, hide(its, 'opacity:0;'), () => its.forEach((i, k) => i.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: k * 160, easing: slow, fill: 'backwards' })));
+    }
+    for (const c of quiet.querySelectorAll('.dec .c:not([class*=pc-])')) {
       const img = c.querySelector('img');
       once(c, .3, hide([img], 'transform:translateY(22%);'), () => img.animate([{ transform: 'translateY(22%)' }, { transform: 'none' }], { duration: 1100, easing: slow }));
     }
