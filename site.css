@@ -305,7 +305,7 @@ body:not(:has(main[data-view=home]:not([hidden]))) .sw{display:none}body:not(:ha
 .fr .zoom:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.fr:hover img{transform:rotate(-1deg) scale(1.05)}}
 @media(max-width:960px){.hall.tiles{--s:2.15}}
-@media(max-width:640px){.hall.tiles{--s:1.58}.fr figcaption{left:8px;bottom:8px;padding:4px 7px 5px;font-size:12px}.fr figcaption span{display:none}
+@media(max-width:640px){.hall.tiles{--s:1.58}.fr figcaption{left:8px;bottom:8px;padding:4px 7px 5px;font-size:13px}.fr figcaption span{display:none}
 /* on phones the eye sketch sits beside David, so neither takes a whole screen */
 .fr:nth-child(5){order:1}.fr:nth-child(n+11){order:2}}
 .lb.art{--q:clamp(8px,1.2vw,18px);--e:calc(2*var(--q));background:var(--c,var(--ink));padding:clamp(20px,3vw,36px) clamp(16px,9vw,120px);grid-template:auto auto/100%;place-content:center;justify-items:center;gap:20px}
@@ -562,3 +562,5 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(min-width:641px) and (max-width:960px){.tl.pc .tt{width:230px}.tl .tt{width:min(100%,300px)}}
 /* sideways homepage: logos always stop above the label */
 @media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.pn.pc .lg{height:min(58%,calc(var(--h)*.87 - 244px))}.pn.tasa .lg{height:min(62%,calc(var(--h)*.87 - 220px))}.pn.pie .lg{height:min(60%,calc(var(--h)*.87 - 220px))}}
+
+.resume-view .acts{margin:0 0 28px}
