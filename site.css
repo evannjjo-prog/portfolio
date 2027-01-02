@@ -593,3 +593,19 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 .quiet.quiet .next .nl{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;margin:0}.quiet.quiet .next .wd{font-size:var(--q0);margin:20px 0 0}.quiet.quiet .next .go{font-weight:500}
 /* one motion everywhere on the page: quick start, long soft finish */
 .quiet.quiet .btn,.quiet.quiet .go,.quiet.quiet .rn button,.quiet.quiet .ctl button,.quiet.quiet .steps button{transition:background .28s cubic-bezier(.22,1,.36,1),color .28s cubic-bezier(.22,1,.36,1),opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}.quiet.quiet .btn:active,.quiet.quiet .go:active,.quiet.quiet .rn button:active{transform:scale(.97)}
+/* the other four case studies */
+.quiet.quiet .narrow>h2{font-size:var(--q1);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.quiet.quiet .hang .cover-row,.quiet.quiet .hang .cover{margin-bottom:clamp(36px,4vw,64px)}
+.quiet.quiet .nums span{font-size:17px;line-height:1.45;color:var(--soft)}.quiet.quiet .sum .note{grid-column:1;color:var(--soft);margin-top:24px}
+.quiet.quiet .said figure{border:0;padding:0}.quiet.quiet .said blockquote{font-size:var(--q2);font-weight:400;line-height:1.4;letter-spacing:-.015em}.quiet.quiet .said figcaption{font-size:15px;color:var(--soft)}
+.quiet.quiet .decisions.plain{border-top:1px solid var(--line);margin-inline:0;margin-top:clamp(44px,5vw,80px)}.quiet.quiet .decisions.plain li{border-bottom:1px solid var(--line);padding-block:clamp(28px,3vw,44px)}.quiet.quiet .decisions.plain h3{font-size:var(--q2);font-weight:500;letter-spacing:-.02em;line-height:1.2}.quiet.quiet .decisions.plain p{font-size:17px;line-height:1.55;color:var(--soft);padding-top:0}
+.quiet.quiet .charts{margin-top:clamp(44px,5vw,80px)}.quiet.quiet .charts h3,.quiet.quiet .recs .panel h3,.quiet.quiet .steps3 h3{font-size:var(--q2);font-weight:500;letter-spacing:-.02em;line-height:1.2}.quiet.quiet .charts p,.quiet.quiet .bar span,.quiet.quiet .bar b{font-size:17px;font-weight:400}.quiet.quiet .charts p{color:var(--soft)}
+.quiet.quiet .minicards{margin-inline:0;margin-top:clamp(44px,5vw,80px);gap:var(--gap)}.quiet.quiet .recs>.panel{background:var(--paper);color:var(--ink);box-shadow:none;padding:clamp(24px,2.4vw,36px)}.quiet.quiet .recs dt{font-size:15px;font-weight:400;color:var(--soft)}.quiet.quiet .recs dd{font-size:17px;line-height:1.45}
+.quiet.quiet .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.quiet.quiet .ph{border-top:1px solid var(--ink);padding-top:20px}.quiet.quiet .ph .num{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-bottom:clamp(28px,3vw,44px)}.quiet.quiet .ph p{font-size:17px;line-height:1.5;color:var(--soft);margin-top:10px}
+.quiet.quiet .tag{font-size:var(--q3);font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}.quiet.quiet .ba .note{font-size:17px}
+.quiet.quiet .vs img{border:0}.quiet.quiet .vs .win img{box-shadow:none}.quiet.quiet .vs figcaption,.quiet.quiet .vs .win figcaption{font-size:17px;font-weight:400;line-height:1.5;color:var(--soft)}.quiet.quiet .vs figcaption b,.quiet.quiet .vs .win b{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.5;margin:0;color:var(--ink)}
+.quiet.quiet figcaption.note b{font-weight:500;color:var(--ink)}.quiet.quiet .label{font-size:17px;font-weight:500}
+.quiet.quiet .group>h3{font-size:var(--q2);font-weight:500;letter-spacing:-.02em;line-height:1.2}.quiet.quiet .group>p{font-size:17px;color:var(--soft)}
+@media(max-width:640px){.quiet.quiet .steps3{grid-template-columns:minmax(0,1fr)}.quiet.quiet .ph .num{margin-bottom:12px}}
+.quiet.quiet .sum .nums strong{font-size:clamp(36px,3.5vw,50px)}.quiet.quiet .sum .blk>.note{font-size:15px;line-height:1.5;letter-spacing:0;color:var(--soft)}
+.quiet.quiet .story:has(>.ba){padding-top:clamp(44px,5vw,80px)}

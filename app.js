@@ -201,7 +201,7 @@
     });
     for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { drag = null; });
     set(v);
-    // on the quiet page the slider plays once by itself, sketch to final, unless someone takes over first
+    // the slider plays once by itself, sketch to final, unless someone takes over first
     if (cmp.closest('.quiet') && !still.matches) {
       let touched = false;
       for (const t of ['pointerdown', 'keydown']) cmp.addEventListener(t, () => { touched = true; cancelAnimationFrame(raf); }, { capture: true });
@@ -222,9 +222,9 @@
     }
   }
 
-  // quiet page: each motion shows a result once, when it comes into view
-  const quiet = document.querySelector('.quiet');
-  if (quiet && !still.matches) {
+  // case studies: each motion shows a result once, when it comes into view
+  if (!still.matches) {
+    const quiet = document;
     const slow = 'cubic-bezier(.22,1,.36,1)';
     const once = (el, at, prep, run) => {
       if (!el) return;
@@ -247,6 +247,26 @@
     for (const c of quiet.querySelectorAll('.dec .c')) {
       const img = c.querySelector('img');
       once(c, .3, hide([img], 'transform:translateY(22%);'), () => img.animate([{ transform: 'translateY(22%)' }, { transform: 'none' }], { duration: 1100, easing: slow }));
+    }
+    // capstone charts: bars grow from zero
+    for (const ch of quiet.querySelectorAll('.quiet .charts .panel')) {
+      const bars = [...ch.querySelectorAll('.bar i')];
+      once(ch.querySelector('.bar'), 1, hide(bars, 'clip-path:inset(0 100% 0 0);'), () => bars.forEach((i, k) => i.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 1100, delay: k * 90, easing: slow, fill: 'backwards' })));
+    }
+    // growth numbers climb from where they started
+    for (const b of quiet.querySelectorAll('[data-from]')) {
+      const end = b.textContent, [, pre, num, post] = end.match(/^(\D*)([\d.]+)(.*)$/), from = +b.dataset.from, dp = (num.split('.')[1] || '').length;
+      const show = (x) => { b.textContent = pre + x.toFixed(dp) + post; };
+      once(b, 1, () => { show(from); return () => {}; }, () => {
+        const t0 = performance.now();
+        const tick = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / 1200)); if (p === 1) { b.textContent = end; return; } show(from + (num - from) * (1 - (1 - p) ** 3)); requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    }
+    // rounds of a design arrive in the order they were made
+    for (const g of quiet.querySelectorAll('.quiet .rounds, .quiet .iter, .quiet .vs, .quiet .slides')) {
+      const its = [...g.children];
+      once(its[0], .3, hide(its, 'opacity:0;'), () => its.forEach((i, k) => i.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: k * 220, easing: slow, fill: 'backwards' })));
     }
     // usability test: one dot per student who found a place
     for (const d of quiet.querySelectorAll('.dots')) {
