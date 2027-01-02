@@ -305,3 +305,29 @@
   addEventListener('scroll', settle, { passive: true });
   size();
 }
+
+// rows of work that scroll sideways get previous and next buttons
+document.querySelectorAll('.grid.keep,.grid.strip,.shots').forEach((row) => {
+  const nav = document.createElement('div');
+  nav.className = 'rn';
+  if (row.hasAttribute('data-more')) nav.setAttribute('data-more', '');
+  const name = row.closest('.group,section')?.querySelector('h3,h2')?.textContent || 'work';
+  nav.innerHTML = [['Previous', 'M15 5l-7 7 7 7'], ['Next', 'M9 5l7 7-7 7']].map(([t, d]) => `<button type="button" aria-label="${t}, ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join('');
+  const [back, next] = nav.children;
+  const sync = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    nav.classList.toggle('on', max > 8);
+    back.disabled = row.scrollLeft < 8;
+    next.disabled = row.scrollLeft > max - 8;
+  };
+  const go = (dir) => {
+    const step = row.children[1] ? row.children[1].offsetLeft - row.children[0].offsetLeft : row.clientWidth;
+    const n = Math.max(1, Math.floor(row.clientWidth / step) - 1);
+    row.scrollBy({ left: dir * n * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  back.onclick = () => go(-1);
+  next.onclick = () => go(1);
+  row.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(row);
+  row.after(nav);
+});

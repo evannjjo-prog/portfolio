@@ -233,7 +233,7 @@ nav .me img{width:64px;height:auto;filter:brightness(0)}
 .next h2{font-size:var(--t3);margin-top:24px}
 /* the color blocks meet the next one with no seam, and PIE's blue block needs a different footer */
 .next,.ch.pc{margin-bottom:-1px}main:not([hidden])[data-view=pie]~footer,body:has(main[data-view=pie]:not([hidden])) footer{background:var(--ink)}
-@media(min-width:1100px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
+@media(min-width:900px){.ch.pc h1{max-width:15ch}.ch.pc p{max-width:34ch}.ch.pc{padding-bottom:28px}.ch.pc+.blue{display:flow-root}.ch.pc+.blue .cs-demo{justify-content:flex-end;margin-top:calc(-1*clamp(260px,22vw,330px));padding-top:0;position:relative;pointer-events:none}.ch.pc+.blue .demo{width:min(52%,640px);pointer-events:auto}}
 /* About: yellow, and the NUR quote in NUR red */
 .ab{--c:var(--yellow);--f:var(--ink)}.bio.ab,.q-sec{background:var(--c);color:var(--f);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}
 .bio.ab{padding-block:clamp(28px,3vw,52px) 0}.bio>.t{padding-bottom:clamp(40px,5vw,80px)}.bio .wd{font-size:clamp(88px,15vw,212px);margin:0 0 clamp(20px,2.4vw,36px) -.012em;line-height:.82;letter-spacing:-.055em}
@@ -532,3 +532,16 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 @media(max-width:640px){.grid.slides{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:380px){.ch.pc .wd{font-size:14.6vw}}
 @media(max-width:360px){.sec>h2,.narrow>h2{font-size:10.4vw}.p-type .t{font-size:25px!important}}
+
+/* rows of work scroll sideways like the homepage, so each piece is big enough to read */
+.rn{display:flex;gap:8px;margin-top:20px!important}.rn button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:52px;height:52px;border:2px solid currentColor;cursor:pointer;transition:opacity .2s ease-out}
+.rn button:hover{background:var(--ink);border-color:var(--ink);color:#fff}.rn button:disabled{opacity:.3;cursor:default;background:none;color:inherit;border-color:currentColor}.rn button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.rn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5}.rn:not(.on){display:none}
+@media(min-width:641px){
+.grid.keep,.grid.iter,.grid.strip[style*="--n:5"],.shots{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;gap:clamp(14px,1.8vw,28px);margin-right:calc(50% - 50vw);padding-right:max(var(--g),50vw - 680px + var(--g))}
+:is(.grid.keep,.grid.iter,.grid.strip,.shots)::-webkit-scrollbar{display:none}
+:is(.grid.keep,.grid.strip[style*="--n:5"],.grid.iter)>*{flex:none;width:min(37vw,400px);scroll-snap-align:start}
+.grid.iter{padding-bottom:28px}.shots{padding-block:6px;margin-bottom:0}.shots li{flex:none;width:min(31vw,300px);scroll-snap-align:start}.shots .phone{border-radius:34px;box-shadow:0 0 0 6px var(--device)}.shots+.rn{margin-bottom:clamp(40px,5vw,72px)}
+.stackm{--n:2!important}.stackm>:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){.rn{display:none!important}}
