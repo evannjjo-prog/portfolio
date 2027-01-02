@@ -41,11 +41,11 @@
   let art = null;
   const hang = (img) => {
     art = img; back = img;
-    lbImg.src = img.dataset.s || img.src; lbImg.alt = img.alt; lbImg.width = img.width; lbImg.height = img.height;
+    lbImg.src = img.dataset.s || img.src; lbImg.alt = img.alt; lbImg.width = 1000; lbImg.height = Math.round(1000 / img.dataset.r);
     const big = new Image(); big.src = img.dataset.full;
     big.decode().then(() => { if (art === img) lbImg.src = big.src; }).catch(() => {});
-    lbImg.style.setProperty('--r', img.width / img.height);
-    lbCap.innerHTML = img.nextElementSibling.innerHTML;
+    lbImg.style.setProperty('--r', img.dataset.r);
+    lbCap.innerHTML = `${img.nextElementSibling.innerHTML} <small>${works.indexOf(img) + 1} of ${works.length}</small>`;
     lb.classList.add('on', 'art'); const w = getComputedStyle(img.parentElement).getPropertyValue('--c').trim(); lb.style.setProperty('--c', w || 'var(--ink)'); lb.classList.toggle('dk', img.parentElement.matches('.y,.o'));
   };
   const step = (n) => { hang(works[(works.indexOf(art) + n + works.length) % works.length]); art.scrollIntoView({ block: 'nearest', behavior: 'instant' }); fadeIn(`translateX(${n * 28}px)`); };
@@ -54,7 +54,7 @@
     hang(img); lbBtn.focus();
     if (calm.matches) return;
     const t = lbImg.getBoundingClientRect();
-    lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${f.width / t.width})` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,.7,.1,1)' });
+    lbImg.animate([{ transform: `translate(${f.x + f.width / 2 - t.x - t.width / 2}px,${f.y + f.height / 2 - t.y - t.height / 2}px) scale(${Math.min(f.width / t.width, f.height / t.height)})` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,.7,.1,1)' });
     lb.animate([{ backgroundColor: 'transparent' }, {}], { duration: 420, easing: 'ease-out' });
   };
   lb.addEventListener('click', (e) => {
