@@ -546,6 +546,12 @@ p,dd,figcaption,li{text-wrap:pretty}.hang .cover img{object-fit:cover}.tl.cap>.i
 }
 @media(max-width:640px){.rn{display:none!important}}
 
-/* category label on every case study */
-.ct{display:block;width:max-content;margin-bottom:10px;padding:4px 9px 5px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:0}
-.ch .ct{margin-bottom:clamp(18px,2vw,28px);padding:6px 12px 7px;background:#fff;color:var(--ink);font-size:16px}
+/* category on every case study: bold lettering in the project's color */
+.ct{display:block;--k:var(--ink);color:var(--k);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pc .ct{--k:var(--blue)}:is(.cap,.nur) .ct{--k:var(--red)}:is(.tasa,.pie) .ct{--k:var(--brown)}
+.pn .ct{margin-bottom:8px;font-size:clamp(25px,2vw,32px)}
+.tt .ct{margin-bottom:3px;font-size:17px;letter-spacing:-.015em}.tt .ct+h2{font-size:22px;letter-spacing:-.025em;line-height:1.1}.tt .ct+h2+p{margin-top:7px}
+.ch .ct{margin-bottom:clamp(8px,1vw,14px);font-size:clamp(22px,2vw,30px)}
+.ch:is(.pc,.nur) .ct{--k:var(--yellow)}.ch.pie .ct{--k:#fff}
+.pn.dr .ct{--k:var(--green)}
+@media(max-width:767px){.ch:is(.nur,.tasa,.pie) .ct{margin-bottom:18px}}
