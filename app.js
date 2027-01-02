@@ -7,7 +7,7 @@
   };
   // #playground is the old name of the drawings page
   const alias = { playground: 'drawings' };
-  const navFor = { home: '', drawings: '#drawings', about: '#about', resume: '#about' };
+  const navFor = { home: '', drawings: '#drawings', about: '#about', resume: 'Evan_Jo_Resume.pdf' };
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button'), lbCap = lb.querySelector('p');
   let back = null;
   // Back returns to the project you left on the homepage; the signature starts it over
